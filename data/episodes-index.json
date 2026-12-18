@@ -1,6 +1,12 @@
 {
   "episodes": [
     {
+      "number": 136,
+      "date": "December 18th, 2026",
+      "title": "What the heck is going on in Cybersecurity right now?",
+      "file": "Episode0136.json"
+    },
+    {
       "number": 135,
       "date": "December 4th, 2026",
       "title": "Where're Gladys and Sarah?",
