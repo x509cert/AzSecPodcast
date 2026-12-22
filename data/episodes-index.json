@@ -1,6 +1,12 @@
 {
   "episodes": [
     {
+      "number": 137,
+      "date": "December 22nd, 2026",
+      "title": "What the heck is going on in Post Quantum Cryptography right now?",
+      "file": "Episode0137.json"
+    },
+    {
       "number": 136,
       "date": "December 18th, 2026",
       "title": "What the heck is going on in Cybersecurity right now?",
