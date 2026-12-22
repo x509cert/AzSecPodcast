@@ -270,7 +270,7 @@ function Write-EpisodeLinkPage {
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
    <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=4">
+   <link rel="stylesheet" href="../css/styles.css?v=6">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
 </head>
 <body>
@@ -587,7 +587,14 @@ if ($newsDescription) {
 [void]$sb.Append("`n`n                  <br><br>`n`n")
 
 # Player embed
-[void]$sb.Append("                  <iframe loading=`"lazy`" src=`"https://player.rss.com/azsecpodcast/${rssId}?theme=light`" class=`"podcast-player`" title=`"The Azure Security Podcast`" frameborder=`"0`"><a href=`"https://rss.com/podcasts/azsecpodcast/${rssId}/`">${rssShortName}</a></iframe>`n`n")
+$player = @"
+                  <span class="podcast-player-wrap">
+                     <a class="podcast-home" href="https://azuresecuritypodcast.azurewebsites.net/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
+                     <a class="podcast-feed" href="https://media.rss.com/azsecpodcast/feed.xml" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
+                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/${rssId}?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/${rssId}/">${rssShortName}</a></iframe>
+                  </span>
+"@
+[void]$sb.Append("$player`n`n")
 
 # Links section
 [void]$sb.Append("                  <h5>Links</h5>`n")
