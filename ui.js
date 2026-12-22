@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function() {
    }
 
    function fetchJson(url) {
-      return fetch(url).then(function(r) {
+      return fetch(url, { cache: "no-cache" }).then(function(r) {
          if (!r.ok) throw new Error("HTTP " + r.status);
          return r.json();
       });
