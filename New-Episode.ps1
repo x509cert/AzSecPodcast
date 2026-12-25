@@ -301,6 +301,7 @@ function Get-EpisodeIsoDate {
 }
 
 function Get-RecordingUrl($Episode) {
+    if ($Episode.PSObject.Properties['placeholder'] -and $Episode.placeholder) { return $null }
     if ($Episode.contentHtml -match 'https://(?:player\.rss\.com/|rss\.com/podcasts/)azsecpodcast/(\d+)') {
         return "https://rss.com/podcasts/azsecpodcast/$($Matches[1])/"
     }
@@ -320,6 +321,7 @@ function Update-EpisodeAudio([object[]]$Episodes) {
 
     foreach ($episode in $Episodes) {
         $recording = Get-RecordingUrl $episode
+        if (-not $recording) { continue }
         $item = $items[$recording.TrimEnd('/')]
         if (-not $item) {
             Write-Warning "Recording $recording not in feed. Keeping existing audio or RSS player. Retry with sync -RefreshAudio."
@@ -367,8 +369,12 @@ function Get-LibraryEntry($Episode) {
         file = Get-EpisodeFileName $Episode.number
         byline = Get-Byline $Episode
         summary = Get-EpisodeSummary $Episode.contentHtml
-        recording = $recording
     }
+    if (-not $recording) {
+        $entry.placeholder = $true
+        return $entry
+    }
+    $entry.recording = $recording
     if ($Episode.PSObject.Properties['teaser']) { $entry.teaser = $Episode.teaser }
     if ($Episode.PSObject.Properties['audioUrl']) {
         $entry.audioUrl = $Episode.audioUrl
@@ -483,13 +489,17 @@ function Write-EpisodeLinkPage {
         image         = "$siteUrl/images/podcast-cover.png"
         inLanguage    = "en"
     }
-    $isoDate = Get-EpisodeIsoDate -DisplayDate ([string]$Episode.date)
+    $isoDate = if ($episodeDate) { Get-EpisodeIsoDate -DisplayDate ([string]$Episode.date) }
     if ($isoDate) {
         $structuredData.datePublished = $isoDate
         $shortDate = ([datetime]::ParseExact($isoDate, 'yyyy-MM-dd', $null)).ToString('MMM d, yyyy', [cultureinfo]::InvariantCulture)
         $episodeDate = "<time datetime=""$isoDate"">$shortDate</time>"
     }
-    $structuredData.sameAs = $Entry.recording
+    $recordingLink = ''
+    if ($Entry.Contains('recording')) {
+        $structuredData.sameAs = $Entry.recording
+        $recordingLink = "<a class=""recording"" href=""$($Entry.recording)"">Listen on RSS.com ↗</a>"
+    }
     $media = [ordered]@{ "@type" = "AudioObject" }
     if ($episodeContent -match 'https://player\.rss\.com/azsecpodcast/\d+') {
         $media.embedUrl = $Matches[0]
@@ -545,7 +555,7 @@ function Write-EpisodeLinkPage {
          <div class="actions">
             $transcript
             <button class="share" hidden>Share episode</button>
-            <a class="recording" href="$($Entry.recording)">Listen on RSS.com ↗</a>
+            $recordingLink
          </div>
          <section class="notes">
             <h2>Show notes</h2>
@@ -571,7 +581,8 @@ function Write-EpisodeListPage {
     $items = foreach ($episode in $Episodes) {
         $title = [System.Net.WebUtility]::HtmlEncode([string]$episode.title)
         $date = [System.Net.WebUtility]::HtmlEncode([string]$episode.date)
-        "            <li><a href=""$(Get-EpisodePageName -EpisodeNumber $episode.number)"">Episode $($episode.number): $title</a> <time>$date</time></li>"
+        $time = if ($date) { " <time>$date</time>" }
+        "            <li><a href=""$(Get-EpisodePageName -EpisodeNumber $episode.number)"">Episode $($episode.number): $title</a>$time</li>"
     }
     $itemsHtml = $items -join [Environment]::NewLine
 

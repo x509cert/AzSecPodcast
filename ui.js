@@ -192,7 +192,9 @@ function createRow(ep, latest) {
    title.href = new URL("episodes/" + ep.file.replace(/\.json$/, ".html"), document.baseURI).href;
    title.textContent = ep.title;
    row.querySelector(".meta b").textContent = "EP " + ep.number;
-   row.querySelector("time").textContent = ep.date.replace(/(\d+)(?:st|nd|rd|th)\b/, "$1").replace(/\b([A-Z][a-z]{2})[a-z]+/, "$1");
+   const date = row.querySelector("time");
+   if (ep.date) date.textContent = ep.date.replace(/(\d+)(?:st|nd|rd|th)\b/, "$1").replace(/\b([A-Z][a-z]{2})[a-z]+/, "$1");
+   else date.remove();
    const runtime = row.querySelector(".runtime");
    if (ep.duration) runtime.textContent = clock(ep.duration);
    else runtime.remove();
@@ -206,7 +208,8 @@ function createRow(ep, latest) {
    const drawer = row.querySelector(".drawer");
    drawer.id = "Content-" + row.id;
    drawer.querySelector("p").textContent = ep.teaser || ep.summary;
-   drawer.querySelector(".more").href = title.href;
+   const more = drawer.querySelector(".more");
+   more.href = title.href;
    const transcript = drawer.querySelector(".transcript");
    if (ep.transcript) transcript.href = ep.transcript;
    else transcript.remove();
@@ -216,6 +219,10 @@ function createRow(ep, latest) {
    toggle.setAttribute("aria-controls", drawer.id);
    toggle.setAttribute("aria-label", "Details for episode " + ep.number);
    const play = row.querySelector(".play");
+   if (ep.placeholder) {
+      play.remove();
+      more.textContent = "Episode details →";
+   }
    play.setAttribute("aria-label", "Play episode " + ep.number);
    let audio;
    let togglePlayback;
@@ -264,6 +271,10 @@ async function loadLibrary(container) {
       episodes = await fetchEpisodes("episodes.json");
       for (const ep of episodes) {
          ep.file = `Episode${String(ep.number).padStart(ep.number >= 100 ? 4 : 3, "0")}.json`;
+         if (ep.placeholder) {
+            ep.summary = ep.contentHtml;
+            continue;
+         }
          ep.byline = ep.guests?.length ? "With " + ep.guests.map(guest => guest.name).join(" and ") : ep.hosts;
          ep.summary = ep.title;
          const id = ep.contentHtml.match(/rss\.com\/(?:podcasts\/)?azsecpodcast\/(\d+)/)?.[1];

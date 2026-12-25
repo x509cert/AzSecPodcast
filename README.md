@@ -11,6 +11,8 @@ Run `.\New-Episode.ps1` in PowerShell 7 to add an episode, or `.\New-Episode.ps1
 
 `data\episodes.json` is the source of truth. Keep it newest-first. `guests` contains names and optional LinkedIn links; `hosts` supplies the byline for episodes without guests. An optional `teaser` overrides the summary in the expanded library row. After editing the data or the shared header and sidebar in `index.html`, run `.\New-Episode.ps1 sync` from the repository root. This does not need network access.
 
+Episode 22 (`Never Recorded`) is a numbered placeholder with `"placeholder": true` and an empty date. It counts toward the library total but has no recording and is skipped during audio refresh.
+
 Publish the generated JSON, `episodes\` pages (including the archive and updated neighboring links), and `sitemap.xml` together. Edit the generator rather than individual episode pages. Preview the library using an HTTP server at the repository root, not a `file:` URL. The [episode archive](https://azuresecuritypodcast.azurewebsites.net/episodes/) and native audio controls work without JavaScript.
 
 If the public hostname changes, update `$siteUrl` in `New-Episode.ps1`, `index.html`, `bios.html`, `robots.txt`, and existing player homepage links in `data\episodes.json` before running `sync`.

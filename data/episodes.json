@@ -1748,6 +1748,13 @@
       "hasTranscript": true
     },
     {
+      "number": 22,
+      "date": "",
+      "title": "Never Recorded",
+      "placeholder": true,
+      "contentHtml": "We skipped Episode 22. Yes, it’s a bug!"
+    },
+    {
       "number": 21,
       "date": "February 3rd, 2021",
       "title": "Azure Sentinel",

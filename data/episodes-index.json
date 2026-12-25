@@ -1381,6 +1381,15 @@
       "transcript": "https://rss.com/podcasts/azsecpodcast/150522/#transcript"
     },
     {
+      "number": 22,
+      "date": "",
+      "title": "Never Recorded",
+      "file": "Episode022.json",
+      "byline": "",
+      "summary": "We skipped Episode 22. Yes, it’s a bug!",
+      "placeholder": true
+    },
+    {
       "number": 21,
       "date": "February 3rd, 2021",
       "title": "Azure Sentinel",
