@@ -7,8 +7,10 @@ ES: https://azsecuritypodcast.net/es
 
 ## Publishing episodes
 
-Run `.\New-Episode.ps1` to add an episode, or `.\New-Episode.ps1 edit` to add a news link. After editing `data\episodes.json` directly, keep it newest-first and run `.\New-Episode.ps1 sync` from the repository root.
+Run `.\New-Episode.ps1` in PowerShell 7 to add an episode, or `.\New-Episode.ps1 edit` to add a news link. The script uses the numeric RSS.com ID to look up the audio URL, duration in seconds and transcript availability. If the feed does not contain the episode yet, the episode page keeps the RSS.com player. Run `.\New-Episode.ps1 sync -RefreshAudio` once the recording appears, or to refresh existing recordings from the feed.
 
-Publish the generated JSON, `episodes\` pages (including the archive and updated neighboring links), and `sitemap.xml` together. Edit the generator rather than individual episode pages. The [episode archive](https://azuresecuritypodcast.azurewebsites.net/episodes/) works without JavaScript.
+`data\episodes.json` is the source of truth. Keep it newest-first. `guests` contains names and optional LinkedIn links; `hosts` supplies the byline for episodes without guests. An optional `teaser` overrides the summary in the expanded library row. After editing the data or the shared header and sidebar in `index.html`, run `.\New-Episode.ps1 sync` from the repository root. This does not need network access.
+
+Publish the generated JSON, `episodes\` pages (including the archive and updated neighboring links), and `sitemap.xml` together. Edit the generator rather than individual episode pages. Preview the library using an HTTP server at the repository root, not a `file:` URL. The [episode archive](https://azuresecuritypodcast.azurewebsites.net/episodes/) and native audio controls work without JavaScript.
 
 If the public hostname changes, update `$siteUrl` in `New-Episode.ps1`, `index.html`, `bios.html`, `robots.txt`, and existing player homepage links in `data\episodes.json` before running `sync`.

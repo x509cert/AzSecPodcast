@@ -10,49 +10,68 @@
    <meta property="og:description" content="Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko who focuses on cybersecurity in the Asia-Pacific region for Microsoft.">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode006.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 6: Incident Response and Compromise Recovery - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko who focuses on cybersecurity in the Asia-Pacific region for Microsoft.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode006.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Incident Response and Compromise Recovery","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode006.html","episodeNumber":6,"description":"Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko who focuses on cybersecurity in the Asia-Pacific region for Microsoft.","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2020-07-08","sameAs":"https://rss.com/podcasts/azsecpodcast/56797/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Incident Response and Compromise Recovery","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode006.html","episodeNumber":6,"description":"Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko who focuses on cybersecurity in the Asia-Pacific region for Microsoft.","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2020-07-08","sameAs":"https://rss.com/podcasts/azsecpodcast/56797/","associatedMedia":{"@type":"AudioObject","contentUrl":"https://content.rss.com/episodes/8411/56797/azsecpodcast/20200709_235922_28482e80d46a5efd2dd8d58800f0d48a.mp3","duration":"PT1944S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 6</span> - <time datetime="2020-07-08">July 8th, 2020</time> - [Incident Response and Compromise Recovery]
-                     <a href="../#ep006" aria-label="View episode 6 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko&nbsp;(<a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/jay-y-a973464/'><i class="fa-brands fa-linkedin"></i></a>) who focuses on cybersecurity in the Asia-Pacific region for Microsoft.
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep006">← All episodes</a>
+         <div class="meta"><b>Episode 6</b><time datetime="2020-07-08">Jul 8, 2020</time><span>32:24</span></div>
+         <h1>Incident Response and Compromise Recovery</h1>
+         <p class="byline">With <a href="https://www.linkedin.com/in/jay-y-a973464/">Jay Yuzwenko <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/56797/azsecpodcast/20200709_235922_28482e80d46a5efd2dd8d58800f0d48a.mp3" data-duration="1944" aria-label="Episode 6"></audio>
+         <div class="actions">
+
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/56797/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko&nbsp;(<a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/jay-y-a973464/'><i class="fa-brands fa-linkedin"></i></a>) who focuses on cybersecurity in the Asia-Pacific region for Microsoft.
                <br>
                In this episode we cover the latest Azure security news and then Sarah dives right in and discusses incident response and compromise recovery with respect to Azure, hybrid and on-prem scenarios.
-               <br><br>
-               <h5>Links</h5> 
-               <ul>
+
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><ul>
                   <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/56797/'>Episode #6 Recording</a>&nbsp;&nbsp;<i class="fa-solid fa-rss"></i></li>
                   <li><a target="_blank" rel="noreferrer" href='../misc/SarahNewMic.mp3'>BLOOPER: Sarah has a new microphone with a mute button!</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/cosmosdb-tls-12-enforcement/'>Azure Cosmos DB transport layer security (TLS) 1.2 enforcement starts on July 29, 2020</a></li>
@@ -68,17 +87,13 @@ Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko&nbsp;(<
                   <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/azure/active-directory/users-groups-roles/directory-admin-roles-secure'>Securing privileged access for hybrid and cloud deployments in Azure AD</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material'>Active Directory administrative tier model</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://www.microsoft.com/security/blog/2018/02/21/how-to-mitigate-rapid-cyberattacks-such-as-petya-and-wannacrypt/'>How to mitigate rapid cyberattacks such as Petya and WannaCrypt</a></li>
-               </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode005.html">&larr; Episode 5: Azure Security Questions</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode007.html">Episode 7: Identity &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+               </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode005.html">&larr; Episode 5: Azure Security Questions</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode007.html">Episode 7: Identity &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>

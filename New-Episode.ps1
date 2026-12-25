@@ -7,7 +7,7 @@
     RSS ID, and links), then can prepend the episode to data\episodes.json
     and optionally commit and push the generated episode files to GitHub.
     The script also refreshes data\episodes-index.json and data\EpisodeNNN.json
-    files used by the site for lazy-loading episode content.
+    files and includes audio metadata from the RSS feed for new episodes.
 
     Pass the optional edit argument to add one news link to an existing
     episode in data\episodes.json, or sync to regenerate episode data,
@@ -21,13 +21,17 @@
 
 .EXAMPLE
     .\New-Episode.ps1 sync
+
+.EXAMPLE
+    .\New-Episode.ps1 sync -RefreshAudio
 #>
 
 param(
     [ValidateSet("edit", "sync")]
     [string]$Mode,
 
-    [switch]$Help
+    [switch]$Help,
+    [switch]$RefreshAudio
 )
 
 if ($Help) {
@@ -37,6 +41,7 @@ if ($Help) {
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+if ($RefreshAudio -and $Mode -ne 'sync') { throw 'Use -RefreshAudio with sync.' }
 
 $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -295,6 +300,89 @@ function Get-EpisodeIsoDate {
     return $null
 }
 
+function Get-RecordingUrl($Episode) {
+    if ($Episode.contentHtml -match 'https://(?:player\.rss\.com/|rss\.com/podcasts/)azsecpodcast/(\d+)') {
+        return "https://rss.com/podcasts/azsecpodcast/$($Matches[1])/"
+    }
+    throw "No RSS.com recording ID for episode $($Episode.number)."
+}
+
+function Update-EpisodeAudio([object[]]$Episodes) {
+    # Match by RSS ID, not feed position or episode number (some items omit it).
+    $response = Invoke-WebRequest -Uri $feedUrl -TimeoutSec 30
+    $feed = [xml]::new()
+    $feed.Load($response.RawContentStream)
+    $items = @{}
+    foreach ($item in $feed.SelectNodes('/rss/channel/item')) {
+        $items[$item.link.TrimEnd('/')] = $item
+    }
+    if (-not $items.Count) { throw "No podcast items in $feedUrl." }
+
+    foreach ($episode in $Episodes) {
+        $recording = Get-RecordingUrl $episode
+        $item = $items[$recording.TrimEnd('/')]
+        if (-not $item) {
+            Write-Warning "Recording $recording not in feed. Keeping existing audio or RSS player. Retry with sync -RefreshAudio."
+            continue
+        }
+        $url = $item.enclosure.url
+        $seconds = [int]$item.SelectSingleNode('*[local-name()="duration"]').InnerText
+        if ($url -notmatch '^https://content\.rss\.com/\S+$' -or $seconds -le 0) {
+            throw "Unexpected audio URL or duration for $recording."
+        }
+        $episode | Add-Member -Force -NotePropertyMembers ([ordered]@{
+            audioUrl = $url
+            duration = $seconds
+            hasTranscript = $null -ne $item.SelectSingleNode('*[local-name()="transcript"]')
+        })
+    }
+}
+
+function Get-Byline($Episode, [switch]$Html) {
+    if (-not $Episode.PSObject.Properties['guests'] -or -not $Episode.guests.Count) {
+        if (-not $Episode.PSObject.Properties['hosts']) { return '' }
+        if ($Html) { return [Net.WebUtility]::HtmlEncode($Episode.hosts) }
+        return $Episode.hosts
+    }
+
+    $names = @(foreach ($guest in $Episode.guests) {
+        if (-not $Html) { $guest.name; continue }
+        $name = [Net.WebUtility]::HtmlEncode($guest.name)
+        if ($guest.PSObject.Properties['linkedin'] -and $guest.linkedin -and (Test-HttpUrl $guest.linkedin)) {
+            "<a href=""$([Net.WebUtility]::HtmlEncode($guest.linkedin))"">$name <i class=""fa-brands fa-linkedin"" aria-hidden=""true""></i></a>"
+        } else {
+            "<strong>$name</strong>"
+        }
+    })
+    if ($names.Count -eq 1) { return "With $($names[0])" }
+    return 'With ' + ($names[0..($names.Count - 2)] -join ', ') + ' and ' + $names[-1]
+}
+
+function Get-LibraryEntry($Episode) {
+    $recording = Get-RecordingUrl $Episode
+    $entry = [ordered]@{
+        number = $Episode.number
+        date = $Episode.date
+        title = $Episode.title
+        file = Get-EpisodeFileName $Episode.number
+        byline = Get-Byline $Episode
+        summary = Get-EpisodeSummary $Episode.contentHtml
+        recording = $recording
+    }
+    if ($Episode.PSObject.Properties['teaser']) { $entry.teaser = $Episode.teaser }
+    if ($Episode.PSObject.Properties['audioUrl']) {
+        $entry.audioUrl = $Episode.audioUrl
+        $entry.duration = $Episode.duration
+    }
+    $hasTranscript = if ($Episode.PSObject.Properties['hasTranscript']) {
+        $Episode.hasTranscript
+    } else {
+        $Episode.contentHtml -match '>Transcript\b'
+    }
+    if ($hasTranscript) { $entry.transcript = "${recording}#transcript" }
+    return $entry
+}
+
 function Write-SitePage {
     # Shared shell (metadata, header) for the generated pages under episodes\.
     param(
@@ -330,42 +418,32 @@ function Write-SitePage {
    <meta property="og:description" content="$encodedDescription">
    <meta property="og:type" content="$OpenGraphType">
    <meta property="og:url" content="$Url">
-   <meta property="og:image" content="$siteUrl/images/Logo2.png">
+   <meta property="og:image" content="$siteUrl/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="$encodedTitle">
    <meta name="twitter:description" content="$encodedDescription">
-   <meta name="twitter:image" content="$siteUrl/images/Logo2.png">
+   <meta name="twitter:image" content="$siteUrl/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="$Url">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="$feedUrl">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
+   <script src="../ui.js?v=10" defer></script>
    <script type="application/ld+json">$jsonLd</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
-         </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
+$sharedLayout
 $BodyHtml
-      </section>
    </main>
 </body>
 </html>
 "@
 
+    $pageHtml = $pageHtml -replace '(?m)[ \t]+(?=\r?$)', ''
     Set-Content (Join-Path $pageDirectory $FileName) -Value $pageHtml -Encoding utf8
 }
 
@@ -373,6 +451,8 @@ function Write-EpisodeLinkPage {
     param(
         [Parameter(Mandatory = $true)]
         [object]$Episode,
+
+        [Parameter(Mandatory = $true)] [System.Collections.IDictionary]$Entry,
 
         [object]$OlderEpisode,
 
@@ -387,7 +467,7 @@ function Write-EpisodeLinkPage {
     $episodeDate = [System.Net.WebUtility]::HtmlEncode([string]$Episode.date)
     $episodeUrl = "$siteUrl/episodes/$pageFileName"
     $homepageUrl = "../#$anchorId"
-    $summary = Get-EpisodeSummary -ContentHtml ([string]$Episode.contentHtml)
+    $summary = $Entry.summary
     if (-not $summary) { $summary = "Episode ${episodeNumber} of The Azure Security Podcast: $($Episode.title)" }
 
     # contentHtml is written relative to the home page; these pages live one level down.
@@ -400,21 +480,42 @@ function Write-EpisodeLinkPage {
         url           = $episodeUrl
         episodeNumber = $episodeNumber
         description   = $summary
-        image         = "$siteUrl/images/Logo2.png"
+        image         = "$siteUrl/images/podcast-cover.png"
         inLanguage    = "en"
     }
     $isoDate = Get-EpisodeIsoDate -DisplayDate ([string]$Episode.date)
     if ($isoDate) {
         $structuredData.datePublished = $isoDate
-        $episodeDate = "<time datetime=""$isoDate"">$episodeDate</time>"
+        $shortDate = ([datetime]::ParseExact($isoDate, 'yyyy-MM-dd', $null)).ToString('MMM d, yyyy', [cultureinfo]::InvariantCulture)
+        $episodeDate = "<time datetime=""$isoDate"">$shortDate</time>"
     }
-    $player = [regex]::Match($episodeContent, 'https://player\.rss\.com/azsecpodcast/(\d+)')
-    if ($player.Success) {
-        $structuredData.associatedMedia = [ordered]@{ "@type" = "AudioObject"; embedUrl = $player.Value }
-        $structuredData.sameAs = "https://rss.com/podcasts/azsecpodcast/$($player.Groups[1].Value)/"
-    } elseif ($episodeContent -match 'https://rss\.com/podcasts/azsecpodcast/\d+') {
-        # Early episodes link directly to the recording instead of embedding a player.
-        $structuredData.sameAs = "$($Matches[0])/"
+    $structuredData.sameAs = $Entry.recording
+    $media = [ordered]@{ "@type" = "AudioObject" }
+    if ($episodeContent -match 'https://player\.rss\.com/azsecpodcast/\d+') {
+        $media.embedUrl = $Matches[0]
+    }
+    $runtime = ''
+    $playerHtml = ''
+    if ($Entry.Contains('audioUrl')) {
+        $media.contentUrl = $Entry.audioUrl
+        $media.duration = "PT$($Entry.duration)S"
+        $runtime = '<span>{0}:{1:00}</span>' -f [math]::Floor($Entry.duration / 60), ($Entry.duration % 60)
+        $audioUrl = [Net.WebUtility]::HtmlEncode($Entry.audioUrl)
+        $playerHtml = "<audio controls preload=""none"" src=""$audioUrl"" data-duration=""$($Entry.duration)"" aria-label=""Episode $episodeNumber""></audio>"
+        $episodeContent = $episodeContent -replace '(?s)<span class="podcast-player-wrap">.*?</span>', ''
+    }
+    if ($media.Count -gt 1) { $structuredData.associatedMedia = $media }
+
+    $transcript = ''
+    if ($Entry.Contains('transcript')) {
+        $transcript = "<a class=""transcript"" href=""$($Entry.transcript)"">Transcript ↗</a>"
+    }
+    $episodeContent = $episodeContent -replace '(?is)<li>\s*<a [^>]*>\s*Transcript\b.*?</li>', ''
+    $parts = $episodeContent -split '<h5>Links</h5>', 2
+    $notes = $parts[0].Trim() -replace '(?:<br\s*/?>\s*|<!--[^>]*-->\s*)+$', ''
+    $resources = ''
+    if ($parts.Count -eq 2 -and $parts[1] -match '<li\b') {
+        $resources = "<section class=""resources""><h2>Links from the episode</h2>$($parts[1].Trim())</section>"
     }
     $structuredData.partOfSeries = [ordered]@{
         "@type" = "PodcastSeries"
@@ -432,25 +533,29 @@ function Write-EpisodeLinkPage {
     if ($NewerEpisode) {
         $navLinks += "<a rel=""next"" href=""$(Get-EpisodePageName -EpisodeNumber $NewerEpisode.number)"">Episode $($NewerEpisode.number): $([System.Net.WebUtility]::HtmlEncode([string]$NewerEpisode.title)) &rarr;</a>"
     }
-    $navHtml = $navLinks -join "$([Environment]::NewLine)                     "
+    $navHtml = $navLinks -join "$([Environment]::NewLine)            "
 
     $bodyHtml = @"
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode $episodeNumber</span> - $episodeDate - [$episodeTitle]
-                     <a href="$homepageUrl" aria-label="View episode $episodeNumber on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-$episodeContent
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     $navHtml
-                  </nav>
-               </div>
-            </div>
-         </article>
+      <article class="episode">
+         <a class="back" href="$homepageUrl">← All episodes</a>
+         <div class="meta"><b>Episode $episodeNumber</b>$episodeDate$runtime</div>
+         <h1>$episodeTitle</h1>
+         <p class="byline">$(Get-Byline $Episode -Html)</p>
+         $playerHtml
+         <div class="actions">
+            $transcript
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="$($Entry.recording)">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            $notes
+         </section>
+         $resources
+         <nav class="episode-nav" aria-label="More episodes">
+            $navHtml
+         </nav>
+      </article>
 "@
 
     Write-SitePage -FileName $pageFileName -Url $episodeUrl -OpenGraphType "article" -Title "Episode ${episodeNumber}: $($Episode.title) - The Azure Security Podcast" -Description $summary -StructuredData $structuredData -BodyHtml $bodyHtml
@@ -466,19 +571,18 @@ function Write-EpisodeListPage {
     $items = foreach ($episode in $Episodes) {
         $title = [System.Net.WebUtility]::HtmlEncode([string]$episode.title)
         $date = [System.Net.WebUtility]::HtmlEncode([string]$episode.date)
-        "                     <li><a href=""$(Get-EpisodePageName -EpisodeNumber $episode.number)"">Episode $($episode.number): $title</a> - $date</li>"
+        "            <li><a href=""$(Get-EpisodePageName -EpisodeNumber $episode.number)"">Episode $($episode.number): $title</a> <time>$date</time></li>"
     }
     $itemsHtml = $items -join [Environment]::NewLine
 
     $bodyHtml = @"
-         <div class="row add-bottom">
-            <div class="nine columns offset-2">
-               <h1 class="Heading">All Episodes</h1>
-               <ul>
+      <section class="archive">
+         <a class="back" href="../">← Search the library</a>
+         <h1>All episodes<sup>$($Episodes.Count)</sup></h1>
+         <ul>
 $itemsHtml
-               </ul>
-            </div>
-         </div>
+         </ul>
+      </section>
 "@
 
     $url = "$siteUrl/episodes/"
@@ -517,6 +621,15 @@ function Sync-EpisodeDataFiles {
     $json = Get-Content $jsonPath -Raw -Encoding utf8 | ConvertFrom-Json
     $episodes = @($json.episodes)
 
+    if ($RefreshAudio) {
+        Update-EpisodeAudio $episodes
+        $json | ConvertTo-Json -Depth 10 | Set-Content $jsonPath -Encoding utf8
+    }
+    $homeHtml = Get-Content (Join-Path $repoRoot 'index.html') -Raw -Encoding utf8
+    $sharedLayout = [regex]::Match($homeHtml, '(?s)<header class="wrap">.*?</aside>').Value
+    if (-not $sharedLayout) { throw 'Missing shared header or sidebar in index.html.' }
+    $sharedLayout = '   ' + ($sharedLayout -replace 'href="\./"', 'href="../"' -replace '(href|src)="(bios\.html|images/)', '$1="../$2')
+
     $indexEpisodes = for ($i = 0; $i -lt $episodes.Count; $i++) {
         $episode = $episodes[$i]
         $episodeNumber = [int]$episode.number
@@ -526,14 +639,9 @@ function Sync-EpisodeDataFiles {
         # episodes.json is newest-first
         $newerEpisode = if ($i -gt 0) { $episodes[$i - 1] } else { $null }
         $olderEpisode = if ($i -lt $episodes.Count - 1) { $episodes[$i + 1] } else { $null }
-        Write-EpisodeLinkPage -Episode $episode -OlderEpisode $olderEpisode -NewerEpisode $newerEpisode
-
-        [PSCustomObject]@{
-            number = $episodeNumber
-            date   = $episode.date
-            title  = $episode.title
-            file   = $episodeFileName
-        }
+        $entry = Get-LibraryEntry $episode
+        Write-EpisodeLinkPage -Episode $episode -Entry $entry -OlderEpisode $olderEpisode -NewerEpisode $newerEpisode
+        $entry
     }
 
     [PSCustomObject]@{ episodes = @($indexEpisodes) } | ConvertTo-Json -Depth 10 | Set-Content $indexPath -Encoding utf8
@@ -602,12 +710,12 @@ function Add-NewsItemToEpisodesJson {
     Sync-EpisodeDataFiles
 
     Write-Host ""
-    Write-Host "✓ Added news item to data\episodes.json and refreshed lazy-load data files" -ForegroundColor Green
+    Write-Host "✓ Added news item to data\episodes.json and refreshed the episode library" -ForegroundColor Green
 }
 
 if ($Mode -eq "sync") {
     Sync-EpisodeDataFiles
-    Write-Host "Refreshed lazy-load data files, episode pages and sitemap.xml." -ForegroundColor Green
+    Write-Host "Refreshed the episode library, episode pages and sitemap.xml." -ForegroundColor Green
     return
 }
 
@@ -649,7 +757,7 @@ Write-Host ""
 Write-Host "── Which hosts are on this episode? ──" -ForegroundColor Yellow
 $allHosts = @(
     @{ Name = "Michael"; Default = "Y" },
-    @{ Name = "Sarah";   Default = "Y" },
+    @{ Name = "Sarah";   Default = "N" },
     @{ Name = "Mark";    Default = "Y" },
     @{ Name = "Gladys";  Default = "N" }
 )
@@ -716,6 +824,7 @@ $newsDescription = Read-Host "...finish the sentence (or blank to skip)"
 Write-Host ""
 Write-Host "── RSS.com details ──" -ForegroundColor Yellow
 $rssId = Read-Host "RSS.com episode ID (the number from the URL)"
+if ($rssId -notmatch '^\d+$') { throw 'A numeric RSS.com episode ID is required.' }
 # Default short name: first word of each significant title word, no spaces
 $defaultShortName = ($episodeTitle -split '\s+' | Where-Object { $_.Length -gt 2 } | ForEach-Object { $_ -replace '[^a-zA-Z0-9]','' } | Select-Object -First 3) -join ''
 if (-not $defaultShortName) { $defaultShortName = "Ep$episodeNumber" }
@@ -828,6 +937,11 @@ $newEpisode = [PSCustomObject]@{
     title       = $episodeTitle
     contentHtml = $contentHtml
 }
+if ($guests.Count) {
+    $newEpisode | Add-Member -NotePropertyName guests -NotePropertyValue $guests
+} else {
+    $newEpisode | Add-Member -NotePropertyName hosts -NotePropertyValue $hostString
+}
 
 $outputFile = Join-Path $repoRoot ("data\" + (Get-EpisodeFileName -EpisodeNumber $episodeNumber))
 
@@ -837,6 +951,11 @@ if (Test-Path -LiteralPath $outputFile) {
     return
 }
 
+try {
+    Update-EpisodeAudio @($newEpisode)
+} catch [System.Net.Http.HttpRequestException], [System.Threading.Tasks.TaskCanceledException] {
+    Write-Warning "RSS feed unavailable: $_ Using the embedded player. Retry with sync -RefreshAudio."
+}
 $newEpisode | ConvertTo-Json -Depth 10 | Set-Content $outputFile -Encoding utf8
 
 Write-Host ""
@@ -862,7 +981,7 @@ if ($addToJson -eq 'y' -or $addToJson -eq 'Y') {
     [PSCustomObject]@{ episodes = $updatedEpisodes } | ConvertTo-Json -Depth 10 | Set-Content $jsonPath -Encoding utf8
     Sync-EpisodeDataFiles
     Write-Host ""
-    Write-Host "✓ Added to episodes.json and refreshed lazy-load data files" -ForegroundColor Green
+    Write-Host "✓ Added to episodes.json and refreshed the episode library" -ForegroundColor Green
     Write-Host ""
     $commitGuestNames = if ($guests.Count -gt 0) { $guestString } else { "" }
     Publish-EpisodeToGitHub -EpisodeNumber $episodeNumber -EpisodeTitle $episodeTitle -GuestNames $commitGuestNames

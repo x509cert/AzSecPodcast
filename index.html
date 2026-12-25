@@ -14,7 +14,7 @@
    <meta property="og:description" content="Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.">
    <meta property="og:type" content="website">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
 
    <!-- Twitter Card -->
@@ -22,22 +22,21 @@
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="The Azure Security Podcast">
    <meta name="twitter:description" content="Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
 
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
 
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
-   <link rel="preload" href="css/img/hero-bg.png" as="image">
+   <link rel="preload" href="images/podcast-cover.png" as="image">
 
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="css/styles.css?v=8">
+   <link rel="stylesheet" href="css/styles.css?v=10">
 
    <link rel="shortcut icon" href="images/favicon-aznew.ico" >
    
-   <script src="ui.js?v=9" defer></script>
+   <script src="ui.js?v=10" defer></script>
 
    <!-- Structured Data -->
    <script type="application/ld+json">
@@ -48,7 +47,7 @@
       "name": "The Azure Security Podcast",
       "description": "Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.",
       "url": "https://azuresecuritypodcast.azurewebsites.net/",
-      "image": "https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png",
+      "image": "https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png",
       "inLanguage": "en",
       "sameAs": [
          "https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835",
@@ -71,62 +70,81 @@
 </head>
 
 <body>
-   <!-- HEADER - DON'T TOUCH -->
-   <section id="hero">
-	   <div class="row">
-         <div class="twelve columns">
-			   <div class="hero-text">
-				   <h1>
-
-                  The Azure Security Podcast
-                     &nbsp;
-                     <a href="https://twitter.com/AzureSecPod"><i class="fa-brands fa-x-twitter"></i></a>
-                     <a href="https://media.rss.com/azsecpodcast/feed.xml" aria-label="The Azure Security Podcast RSS feed"><i class="fa-solid fa-rss"></i></a>
-                     <a href="https://github.com/x509cert/AzSecPodcast"><i class="fa-brands fa-github"></i></a>
-               </h1>
-				   <p>
-                  A twice-monthly podcast dedicated to Security, Privacy, Compliance, Governance and Reliability 
-                  on the Microsoft Cloud Platform. Hosted by Microsoft security experts 
-                  Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos. 
-                  <a href='bios.html'>Meet the hosts.</a>
-               </p>
-               <p>
-                  <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835?mt=2&app=podcast"><img width='142' src='images/apple_podcasts_badge1.png' alt='Listen on Apple Podcasts'/></a> &nbsp;
-                  <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><img src="images/listen-on-spotify-badge-300x92.jpg" width='118' alt='Listen on Spotify'/></a>&nbsp;
-                  <a href='https://media.rss.com/azsecpodcast/feed.xml'><img width='118' src="images/rss-button.png" alt='Subscribe via RSS'/></a>&nbsp;&nbsp;
-                  <a href='https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast' rel='nofollow'><img width='118' src='images/AmznPodcast.png' alt='Listen on Amazon Podcasts'/></a>&nbsp;
-               </p>
-            </div>
-		   </div>
-	   </div>
-   </section>
-   <!-- Header end-->
-
-   <main>
-   <section id='features'>
-      <div id='episodes-container'></div>
-      <noscript>
-         <div class='row add-bottom'>
-            <div class='nine columns offset-2'>
-               <p>Please enable JavaScript to view episodes here, or browse the <a href="episodes/">list of all episodes</a>.</p>
+   <!-- Shared layout: New-Episode.ps1 also uses this header and sidebar. -->
+   <header class="wrap">
+      <a class="brand" href="./">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="./">Episodes</a>
+         <a href="bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="bios.html">Meet the hosts &nbsp;→</a>
+         </div>
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+   <!-- End shared layout -->
+      <section class="library">
+         <h1>Episode library<sup id="count"></sup></h1>
+         <div id="tools" hidden>
+            <label class="search">
+               <input type="search" aria-label="Search titles, guests and topics" placeholder="Search titles, guests and topics" aria-keyshortcuts="/">
+               <kbd>/</kbd>
+            </label>
+            <div class="filters" role="group" aria-label="Filter by topic">
+               <button aria-pressed="true">All</button>
+               <button aria-pressed="false">AI</button>
+               <button aria-pressed="false">Cryptography</button>
+               <button aria-pressed="false">Identity</button>
+               <button aria-pressed="false">Zero Trust</button>
+               <select aria-label="Sort episodes">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+               </select>
             </div>
          </div>
-      </noscript>
-   </section>
+         <p role="status" id="results"></p>
+         <div id="episodes-container"><a href="episodes/">Browse all episodes</a></div>
+         <template id="row">
+            <article class="row">
+               <div class="row-head">
+                  <button class="play"></button>
+                  <div class="info">
+                     <div class="meta"><b></b><time></time><span class="runtime"></span></div>
+                     <h2><a></a></h2>
+                     <p></p>
+                  </div>
+                  <button class="toggle" aria-expanded="false"></button>
+               </div>
+               <div class="drawer" hidden>
+                  <p></p>
+                  <div class="actions">
+                     <a class="transcript">Transcript ↗</a>
+                     <button class="share">Share</button>
+                     <a class="more">Full episode &amp; links →</a>
+                  </div>
+               </div>
+            </article>
+         </template>
+      </section>
    </main>
-
-<footer>
-      <div class="row">         
-         <div class="twelve columns info">
-            <p><a href="episodes/">Browse all episodes</a></p>
-            <p>©2020-2026 Michael Howard, Sarah Young, Gladys Rodriguez, and Mark Simos.
-               <br>
-               This web site is derived from the work of <a href=http://www.Styleshout.com>http://www.Styleshout.com</a>. Thank you!
-               <br>
-               Music is from CCMixter.com used under the Creative Commons Licence, from artist <a target="_blank" rel="noreferrer" href='http://beta.ccmixter.org/people/Whitewolf225'>WhiteWolf</a>. Thank you!
-         </p>
-         </div>
-      </div>
-      </footer>
-   </body>
+   <footer class="wrap">
+      <p><a href="episodes/">All episodes</a> · <a href="https://twitter.com/AzureSecPod">@AzureSecPod</a></p>
+      <p>©2020-2026 Michael Howard, Sarah Young, Gladys Rodriguez, and Mark Simos.<br>
+         Original site by <a href="https://www.styleshout.com/">Styleshout</a>. Music from ccMixter by <a href="https://ccmixter.org/people/Whitewolf225">WhiteWolf</a> under Creative Commons.</p>
+   </footer>
+</body>
 </html>

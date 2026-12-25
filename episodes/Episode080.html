@@ -10,84 +10,91 @@
    <meta property="og:description" content="Michael and Sarah talk with guest Matt Zorich about Microsoft&#39;s Incident Reponse process and services.">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode080.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 80: Incident Response - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael and Sarah talk with guest Matt Zorich about Microsoft&#39;s Incident Reponse process and services.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode080.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Incident Response","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode080.html","episodeNumber":80,"description":"Michael and Sarah talk with guest Matt Zorich about Microsoft's Incident Reponse process and services.","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2023-07-14","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/1037834"},"sameAs":"https://rss.com/podcasts/azsecpodcast/1037834/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Incident Response","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode080.html","episodeNumber":80,"description":"Michael and Sarah talk with guest Matt Zorich about Microsoft's Incident Reponse process and services.","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2023-07-14","sameAs":"https://rss.com/podcasts/azsecpodcast/1037834/","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/1037834","contentUrl":"https://content.rss.com/episodes/8411/1037834/azsecpodcast/2023_07_14_18_39_02_d65ab465-b173-4cc2-9227-4fc44307b2c9.mp3","duration":"PT2033S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 80</span> - <time datetime="2023-07-14">July 14th, 2023</time> - [Incident Response]
-                     <a href="../#ep080" aria-label="View episode 80 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-In this episode Michael and Sarah talk with guest Matt Zorich&nbsp;
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep080">← All episodes</a>
+         <div class="meta"><b>Episode 80</b><time datetime="2023-07-14">Jul 14, 2023</time><span>33:53</span></div>
+         <h1>Incident Response</h1>
+         <p class="byline">With <a href="https://www.linkedin.com/in/matthewzorich/">Matt Zorich <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/1037834/azsecpodcast/2023_07_14_18_39_02_d65ab465-b173-4cc2-9227-4fc44307b2c9.mp3" data-duration="2033" aria-label="Episode 80"></audio>
+         <div class="actions">
+            <a class="transcript" href="https://rss.com/podcasts/azsecpodcast/1037834/#transcript">Transcript ↗</a>
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/1037834/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            In this episode Michael and Sarah talk with guest Matt Zorich&nbsp;
                   (
                      <a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/matthewzorich/'><i class="fa-brands fa-linkedin"></i></a>
                      <a target="_blank" rel="noreferrer" href='https://twitter.com/reprise_99'><i class="fa-brands fa-x-twitter"></i></a>
-                  ) 
+                  )
                   about Microsoft's Incident Reponse process and services.
 
                   <br>
                   We also discuss Azure Security news about Azure Monitor RBAC and some Web Application Firewall (WAF) updates.
 
-                  <br><br>
 
-                  <!-- Insert episode info from rss.com into NNNNNN and TTTTTT which is the episode number and the title -->
-                  <span class="podcast-player-wrap">
-                     <a class="podcast-home" href="https://azuresecuritypodcast.azurewebsites.net/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
-                     <a class="podcast-feed" href="https://media.rss.com/azsecpodcast/feed.xml" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
-                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/1037834?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/1037834/">MattZ</a></iframe>
-                  </span>
-
-                  <h5>Links</h5> 
-                  <!-- Links to transcription and news articles -->
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><!-- Links to transcription and news articles -->
                   <ul>
-                     <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/1037834/'>Transcript <i class="fa-solid fa-book"></i></a></li>
-                     
+
+
                      <li><a target="_blank" rel="noreferrer" href="https://azure.microsoft.com/en-us/updates/public-preview-azure-monitor-logs-improved-tablelevel-rbac/">Public Preview: Azure Monitor Logs improved table-level RBAC</a></li>
                      <li><a target="_blank" rel="noreferrer" href="https://azure.microsoft.com/en-us/updates/public-preview-sensitive-data-protection-for-application-gateway-web-application-firewall-logs/">Public preview: Sensitive Data Protection for Application Gateway Web Application Firewall logs</a></li>
                      <li><a target="_blank" rel="noreferrer" href="https://azure.microsoft.com/en-us/updates/preview-default-rule-set-21-for-regional-waf-with-application-gateway/">Public Preview: Default Rule Set 2.1 for Regional WAF with Application Gateway</a></li>
                      <li><a target="_blank" rel="noreferrer" href="https://www.microsoft.com/en-us/security/business/microsoft-incident-response">Microsoft Incident Response</a></li>
                      <li><a target="_blank" rel="noreferrer" href="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Blade008_infograhic?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=1000&qlt=100">Why the cyber resilience bell curve matters</a></li>
                      <li><a target="_blank" rel="noreferrer" href="https://www.microsoft.com/en-us/security/business/microsoft-digital-defense-report-2022">Microsoft Digital Defense Report 2022</a></li>
-                  </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode079.html">&larr; Episode 79: Threat Intelligence with MSTICPy</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode081.html">Episode 81: Auditing in Azure SQL Database &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+                  </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode079.html">&larr; Episode 79: Threat Intelligence with MSTICPy</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode081.html">Episode 81: Auditing in Azure SQL Database &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>

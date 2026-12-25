@@ -4,817 +4,1615 @@
       "number": 137,
       "date": "December 22nd, 2026",
       "title": "What the heck is going on in Post Quantum Cryptography right now?",
-      "file": "Episode0137.json"
+      "file": "Episode0137.json",
+      "byline": "With Jack Richins and Sahar Manusevich",
+      "summary": "Michael and Mark talk with guests Jack Richins and Sahar Manusevich about the recent 2027 PQC timelines announced by Microsoft as well as a background on what is new in the world of PQC.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3458281/",
+      "teaser": "What does Microsoft’s 2027 timeline mean for the move to post-quantum cryptography?",
+      "audioUrl": "https://content.rss.com/episodes/8411/3458281/azsecpodcast/2026_12_22_15_14_43_0aae6c17-6b78-4878-8ad0-e60676150b7e.mp3",
+      "duration": 1221,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3458281/#transcript"
     },
     {
       "number": 136,
       "date": "December 18th, 2026",
       "title": "What the heck is going on in Cybersecurity right now?",
-      "file": "Episode0136.json"
+      "file": "Episode0136.json",
+      "byline": "With Ron Arestia",
+      "summary": "Michael and Mark talk with guest Ron Arestia about threat actors increasingly using AI to accelerate reconnaissance, intrusion, and post-compromise activity.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3444868/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3444868/azsecpodcast/2026_12_18_16_30_15_c5213dea-a4fe-4b97-b320-e447be9aa4c1.mp3",
+      "duration": 2183,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3444868/#transcript"
     },
     {
       "number": 135,
       "date": "December 4th, 2026",
       "title": "Where're Gladys and Sarah?",
-      "file": "Episode0135.json"
+      "file": "Episode0135.json",
+      "byline": "Michael Howard and Mark Simos",
+      "summary": "Michael and Mark talk about what is happening to the podcast and, more importantly, where're Gladys and Sarah?",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3347930/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3347930/azsecpodcast/2026_11_23_22_13_28_17202a11-5d7f-4667-89f8-5135dc3ab25a.mp3",
+      "duration": 2061,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3347930/#transcript"
     },
     {
       "number": 134,
       "date": "November 6th, 2026",
       "title": "Post Quantum Crypto TLS 1.3 in Azure Front Door",
-      "file": "Episode0134.json"
+      "file": "Episode0134.json",
+      "byline": "With Vlad Polyakov and Kunal Samant",
+      "summary": "Michael and Mark talk with guests Vlad Polyakov and Kunal Samant about Post Quantum Cryptography TLS 1.3 support in Azure Front Door.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3299478/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3299478/azsecpodcast/2026_11_06_14_55_07_648a230f-7612-49a9-9a78-37a2813c9bc2.mp3",
+      "duration": 1238,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3299478/#transcript"
     },
     {
       "number": 133,
       "date": "September 22nd, 2026",
       "title": "News about the Azure Key Vault Family",
-      "file": "Episode0133.json"
+      "file": "Episode0133.json",
+      "byline": "With Keith Prunella",
+      "summary": "Michael and Mark talk with guest Keith Prunella about the latest news out of the Azure Key Vault family of services.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3174540/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3174540/azsecpodcast/2026_09_22_20_30_40_17b1515c-e510-4610-8c24-eedc8ebbf224.mp3",
+      "duration": 2034,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3174540/#transcript"
     },
     {
       "number": 132,
       "date": "August 26th, 2026",
       "title": "Windows Server 2025 Security",
-      "file": "Episode0132.json"
+      "file": "Episode0132.json",
+      "byline": "With Orin Thomas",
+      "summary": "Michael and Sarah talk with guest Orin Thomas about the latest security improvements in Windows Server 2025.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3098075/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3098075/azsecpodcast/2026_08_26_16_25_02_8ebf3efc-0f4a-4c7e-bfff-4e5b881f8274.mp3",
+      "duration": 2430,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3098075/#transcript"
     },
     {
       "number": 131,
       "date": "July 27th, 2026",
       "title": "What is MDASH?",
-      "file": "Episode0131.json"
+      "file": "Episode0131.json",
+      "byline": "With Taesoo Kim",
+      "summary": "Michael, Sarah and Mark talk with guest Taesoo Kim about the new MDASH.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/3026203/",
+      "audioUrl": "https://content.rss.com/episodes/8411/3026203/azsecpodcast/2026_07_27_21_28_49_073a1894-e0d9-46fc-ac77-7cc6c8986f7b.mp3",
+      "duration": 2049,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/3026203/#transcript"
     },
     {
       "number": 130,
       "date": "July 9th, 2026",
       "title": "Microsoft Security Adoption Framework (SAF)",
-      "file": "Episode0130.json"
+      "file": "Episode0130.json",
+      "byline": "With Mark Simos",
+      "summary": "Michael and Mark talk with guest Mark Simos about new updates to the Microsoft Security Adpoption Framework We also discuss Azure Security news about Secure Boot for Trusted Launch VMs...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2975502/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2975502/azsecpodcast/2026_07_10_03_12_31_002c9559-be9a-44b9-ae8b-116c93a1c3f7.mp3",
+      "duration": 2180,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2975502/#transcript"
     },
     {
       "number": 129,
       "date": "June 12th, 2026",
       "title": "John Savill's Top of Mind",
-      "file": "Episode0129.json"
+      "file": "Episode0129.json",
+      "byline": "With John Savill",
+      "summary": "Michael and Sarah talk with guest John Savill about a few security items that are top of mind for him, and what he is hearing from customers.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2910710/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2910710/azsecpodcast/2026_06_12_16_58_46_40d99bed-47cb-4138-aae6-bcd979fc09f2.mp3",
+      "duration": 2555,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2910710/#transcript"
     },
     {
       "number": 128,
       "date": "June 2nd, 2026",
       "title": "Post-Quantum Cryptography",
-      "file": "Episode0128.json"
+      "file": "Episode0128.json",
+      "byline": "With Jack Richins and Michael Howard",
+      "summary": "Mark talks with guest Jack Richins and co-host Michael Howard about post quantum cryptography and the looming Q-Day.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2879528/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2879528/azsecpodcast/2026_06_02_15_12_51_fc47b782-e9fb-4e31-b2af-234c505d0a62.mp3",
+      "duration": 3321,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2879528/#transcript"
     },
     {
       "number": 127,
       "date": "April 30th, 2026",
       "title": "Threat intel update and AI",
-      "file": "Episode0127.json"
+      "file": "Episode0127.json",
+      "byline": "With Sherrod DeGrippo",
+      "summary": "Michael, Sarah and Mark talk with guest Sherrod DeGrippo about some of the latest tactics and strategies used by modern threat actors, we also wander into the AI security weeds!",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2781746/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2781746/azsecpodcast/2026_04_30_15_18_31_c7ba707d-25a5-43a9-9dfc-1cdbe10521d0.mp3",
+      "duration": 2142,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2781746/#transcript"
     },
     {
       "number": 126,
       "date": "March 27th, 2026",
       "title": "Microsoft Baseline Security Mode",
-      "file": "Episode0126.json"
+      "file": "Episode0126.json",
+      "byline": "With Sophie Ke and Dave Minasyan",
+      "summary": "Michael and Sarah talk with guests Sophie Ke and Dave Minasyan about Microsoft Baseline Security Mode, a new feature to help ease security settings.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2646282/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2646282/azsecpodcast/2026_03_20_21_38_28_1fc81c1c-0dde-41e5-933c-d37ab8e13091.mp3",
+      "duration": 2161,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2646282/#transcript"
     },
     {
       "number": 125,
       "date": "February 27th, 2026",
       "title": "Origins: MITRE ATT&CK",
-      "file": "Episode0125.json"
+      "file": "Episode0125.json",
+      "byline": "With Blake Strom",
+      "summary": "Michael and Mark talk with guest Blake Strom about the origins of the MITRE ATT&CK framework, how it was developed, and how it has evolved over time.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2584945/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2584945/azsecpodcast/2026_02_27_19_17_48_06ebef7d-30de-4cd2-87ae-f9bf1c024dad.mp3",
+      "duration": 2079,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2584945/#transcript"
     },
     {
       "number": 124,
       "date": "January 31st, 2026",
       "title": "Microsoft Security Response Center for AI",
-      "file": "Episode0124.json"
+      "file": "Episode0124.json",
+      "byline": "With Raji Vanninathan",
+      "summary": "Michael talks with guest Raji Vanninathan about the Microsoft Security Response Center for AI, how it works, what types of issues it handles, and how to report AI security vulnerabilities.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2508155/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2508155/azsecpodcast/2026_01_30_22_26_23_7faf62d1-d0f2-4b30-925e-5c24dbf4004e.mp3",
+      "duration": 1745,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2508155/#transcript"
     },
     {
       "number": 123,
       "date": "January 21st, 2026",
       "title": "Agentic Identity",
-      "file": "Episode0123.json"
+      "file": "Episode0123.json",
+      "byline": "With Mark Wryter",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Mark Wryter about agentic identity, what it is, why it matters, and how to secure it.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2475840/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2475840/azsecpodcast/2026_01_21_20_58_02_2dc09243-3f64-459d-9cfe-989d55c052cf.mp3",
+      "duration": 2177,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2475840/#transcript"
     },
     {
       "number": 122,
       "date": "December 15th, 2025",
       "title": "Microsoft Ignite 2025 Security Wrapup",
-      "file": "Episode0122.json"
+      "file": "Episode0122.json",
+      "byline": "Michael Howard, Sarah Young and Mark Simos",
+      "summary": "Michael, Sarah and Mark talk about the Microsoft Ignite 2025 conference and the topics we found of interest about security.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2391313/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2391313/azsecpodcast/2025_12_15_15_19_27_53e4098e-441a-4f28-a8e7-010e362275b6.mp3",
+      "duration": 1974,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2391313/#transcript"
     },
     {
       "number": 121,
       "date": "November 21st, 2025",
       "title": "The Open Group Security Documentation",
-      "file": "Episode0121.json"
+      "file": "Episode0121.json",
+      "byline": "With Mark Simos",
+      "summary": "Michael and Sarah talk with co-host Mark Simos about new material from The Open Group. It's a long episode but worth it!",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2340871/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2340871/azsecpodcast/2025_11_21_20_24_08_606f5fd0-b77b-4bea-b4c9-17698901ec7c.mp3",
+      "duration": 2872,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2340871/#transcript"
     },
     {
       "number": 120,
       "date": "October 29th, 2025",
       "title": "Zero Trust Workshop",
-      "file": "Episode0120.json"
+      "file": "Episode0120.json",
+      "byline": "With Merill Fernando",
+      "summary": "Michael talks with guest Merill Fernando about the Zero Trust Workshop, but we also spend time talking about all things identity! Merill's final thought is pure gold.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2297382/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2297382/azsecpodcast/2025_10_29_15_58_22_0c9eb163-916f-4513-aee0-a3393c93ee57.mp3",
+      "duration": 3531,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2297382/#transcript"
     },
     {
       "number": 119,
       "date": "October 9th, 2025",
       "title": "Pedantic Security Wording and Taxonomies",
-      "file": "Episode0119.json"
+      "file": "Episode0119.json",
+      "byline": "With Ryen Macababbad",
+      "summary": "Michael, Sarah and Mark talk with guest Ryen Macababbad, Principal Security Program Manager at Microsoft about her current work on standardizing security terminology and taxonomy across...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2263345/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2263345/azsecpodcast/2025_10_09_21_01_51_0127ecf5-30c7-4779-9ebc-7535bb8eed80.mp3",
+      "duration": 2399,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2263345/#transcript"
     },
     {
       "number": 118,
       "date": "September 16th, 2025",
       "title": "Quantum Computing with Mark Russinovich",
-      "file": "Episode0118.json"
+      "file": "Episode0118.json",
+      "byline": "With Mark Russinovich",
+      "summary": "Michael and Mark talk with guest Mark Russinovich Technical Fellow, Deputy CISO and Chief Technology Officer of Microsoft Azure about quantum computing and its implications for security...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2223654/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2223654/azsecpodcast/2025_09_19_18_00_23_6b7f0664-25a3-42c4-8da6-b17e17bce259.mp3",
+      "duration": 2011,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2223654/#transcript"
     },
     {
       "number": 117,
       "date": "28th August, 2025",
       "title": "Gaming Security",
-      "file": "Episode0117.json"
+      "file": "Episode0117.json",
+      "byline": "With Russ Rogers",
+      "summary": "Michael and Sarah talk with guest Russ Rogers about gaming security, especially as it pertains to the cloud. We also discuss Azure Security news about lots!! See the list below!",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2190394/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2190394/azsecpodcast/2025_08_29_19_14_03_50cfd336-3118-4ba4-a298-deda2432c9b9.mp3",
+      "duration": 2609,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2190394/#transcript"
     },
     {
       "number": 116,
       "date": "July 31st, 2025",
       "title": "Microsoft Sentinel Data Lake",
-      "file": "Episode0116.json"
+      "file": "Episode0116.json",
+      "byline": "With Mark Kendrick",
+      "summary": "Michael, Sarah and Mark talk with guest Mark Kendrick about a new feature Microsoft Sentinel Data Lake that is presently in public preview.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2145941/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2145941/azsecpodcast/2025_07_31_19_21_53_ae2d7b65-6d04-483d-8b2c-f093a0880f65.mp3",
+      "duration": 2403,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2145941/#transcript"
     },
     {
       "number": 115,
       "date": "July 10th, 2025",
       "title": "MCP Security",
-      "file": "Episode0115.json"
+      "file": "Episode0115.json",
+      "byline": "With Den Delimarksy",
+      "summary": "In this episode, Michael, Sarah and Mark talk to Den Delimarksy about the current posture of Model Context Protocol (MCP). Den serves on the committee that oversees MCP.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2109364/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2109364/azsecpodcast/2025_07_10_21_11_38_9e7f43bb-67ca-439a-a12e-e91bb50093d0.mp3",
+      "duration": 3118,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2109364/#transcript"
     },
     {
       "number": 114,
       "date": "June 5th, 2025",
       "title": "SQL Server 2025 Security Improvements",
-      "file": "Episode0114.json"
+      "file": "Episode0114.json",
+      "byline": "With Pieter Vanhove and Pratim Dasgupta",
+      "summary": "Michael talks with guests Pieter Vanhove and Pratim Dasgupta about security updates in SQL Server 2025.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2065864/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2065864/azsecpodcast/2025_06_09_17_42_11_aa62638d-ffe5-4900-a04e-66e80163566e.mp3",
+      "duration": 1521,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2065864/#transcript"
     },
     {
       "number": 113,
       "date": "May 16th, 2025",
       "title": "Microsoft Red Team",
-      "file": "Episode0113.json"
+      "file": "Episode0113.json",
+      "byline": "With Craig Nelson",
+      "summary": "Michael, Sarah and Mark talk with guest Craig Nelson VP of the Microsoft Red Team about how the Red Team works to help secure Microsoft and its customers.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2029276/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2029276/azsecpodcast/2025_05_16_18_50_23_1a783a9c-dc3f-46bf-a15e-9956061b8a2c.mp3",
+      "duration": 2148,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2029276/#transcript"
     },
     {
       "number": 112,
       "date": "May 13th, 2025",
       "title": "Security Copilot",
-      "file": "Episode0112.json"
+      "file": "Episode0112.json",
+      "byline": "With Ran Munsch",
+      "summary": "Michael talks with guest Ran Munsch about Security Copilot and agents.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/2027240/",
+      "audioUrl": "https://content.rss.com/episodes/8411/2027240/azsecpodcast/2025_05_13_19_19_36_524db45e-3de1-4d49-b30d-4d1b2de5934e.mp3",
+      "duration": 1793,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/2027240/#transcript"
     },
     {
       "number": 111,
       "date": "April 17th, 2025",
       "title": "Securing Agentic AI",
-      "file": "Episode0111.json"
+      "file": "Episode0111.json",
+      "byline": "With Amanda Minnich",
+      "summary": "Michael and Sarah talk with guest Amanda Minnich about securing agentic AI systems, and the new security challenges they face.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1991677/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1991677/azsecpodcast/2025_04_17_19_39_08_7201fb22-323a-4fe0-a25d-5e3237442dd8.mp3",
+      "duration": 1406,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1991677/#transcript"
     },
     {
       "number": 110,
       "date": "April 1st, 2025",
       "title": "Securing Gen AI Apps with Entra 3/4",
-      "file": "Episode0110.json"
+      "file": "Episode0110.json",
+      "byline": "With Sharon Chahal",
+      "summary": "Michael and Gladys talk with guest Sharon Chahal about monitoring and auditing when building GenAI applications. We also cover other related topics.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1968211/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1968211/azsecpodcast/2025_04_01_17_47_19_a73b9340-3ba0-4ac7-a407-4f02082e5606.mp3",
+      "duration": 2414,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1968211/#transcript"
     },
     {
       "number": 109,
       "date": "February 17th, 2025",
       "title": "Securing Gen AI Apps with Entra 2/4",
-      "file": "Episode0109.json"
+      "file": "Episode0109.json",
+      "byline": "With Bailey Bercik",
+      "summary": "Michael, Gladys and Mark talk with guest Bailey Bercik about how to use Microsoft Entra Permissions Management to identify and manage over-permissioned identities in multi-cloud...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1902670/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1902670/azsecpodcast/2025_02_17_22_51_13_0c186138-dc4d-45cd-9118-17d45fa6892c.mp3",
+      "duration": 2277,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1902670/#transcript"
     },
     {
       "number": 108,
       "date": "January 20th, 2025",
       "title": "Securing Gen AI Apps with Entra 1/4",
-      "file": "Episode0108.json"
+      "file": "Episode0108.json",
+      "byline": "With Diana Vicezar",
+      "summary": "Michael, Gladys, Mark and Sarah talk to guest Diana Vicezar from the Microsoft Entra team about security Generative AI applications.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1856867/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1856867/azsecpodcast/2025_01_20_22_55_33_ad93aac9-b4d6-4771-82ce-28e8079e739b.mp3",
+      "duration": 1347,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1856867/#transcript"
     },
     {
       "number": 107,
       "date": "January 7th, 2025",
       "title": "Secure by default and Copilot Overshare Blueprints",
-      "file": "Episode0107.json"
+      "file": "Episode0107.json",
+      "byline": "With Maxime Bombardier and Emily Blundo",
+      "summary": "Happy New Year! In this episode Michael, Sarah, and Mark talk with guests Maxime Bombardier and Emily Blundo about the Secure by default and Copilot overshare blueprints We also cover...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1835044/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1835044/azsecpodcast/2025_01_06_21_16_43_2d7937a6-d25d-4190-a2bb-b7bf94b2f4c6.mp3",
+      "duration": 2239,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1835044/#transcript"
     },
     {
       "number": 106,
       "date": "December 10th, 2024",
       "title": "Microsoft Ignite Wrapup (Security)",
-      "file": "Episode0106.json"
+      "file": "Episode0106.json",
+      "byline": "Michael Howard, Sarah Young and Mark Simos",
+      "summary": "Michael, Sarah, and Mark talk about the latest security news from Microsoft Ignite. We each go through items that we found of interest in the Book of News.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1795671/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1795671/azsecpodcast/2024_12_10_21_45_46_806e6e8b-2012-4dd9-bae4-023709a2b38a.mp3",
+      "duration": 2663,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1795671/#transcript"
     },
     {
       "number": 105,
       "date": "November 15th, 2024",
       "title": "Entra ID Tools",
-      "file": "Episode0105.json"
+      "file": "Episode0105.json",
+      "byline": "With Merill Fernando",
+      "summary": "Michael, Sarah, and Mark talk with guest Merill Fernando who is a Principal Product Manager at Microsoft about Entra ID and some of the tools he has worked on over the years.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1766672/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1766672/azsecpodcast/2024_11_22_14_55_14_1a4b633a-69ae-4151-8a03-3d2ff62a40a3.mp3",
+      "duration": 2219,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1766672/#transcript"
     },
     {
       "number": 104,
       "date": "November 11th, 2024",
       "title": "Post Bluehat Wrap-up",
-      "file": "Episode0104.json"
+      "file": "Episode0104.json",
+      "byline": "With Nic Filinghamm",
+      "summary": "In this special episode Michael talks with guest Nic Filinghamm about what went down at the recent Microsoft Bluehat conference in Redmond, WA.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1743667/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1743667/azsecpodcast/2024_11_08_22_29_02_637d071d-a1f5-48f6-b51f-7700f67e2900.mp3",
+      "duration": 2237,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1743667/#transcript"
     },
     {
       "number": 103,
       "date": "October 17th, 2024",
       "title": "Microsoft Bluehat",
-      "file": "Episode0103.json"
+      "file": "Episode0103.json",
+      "byline": "With Nic Filinghamm",
+      "summary": "Michael and Sarah talk with guest Nic Filinghamm about some of the most important security conferences around the globe with a special focus on Microsoft's annual Bluehat conference.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1707968/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1707968/azsecpodcast/2024_10_17_14_49_36_4dbb2b28-1b36-4a10-bf7f-bbfc04fe316c.mp3",
+      "duration": 2897,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1707968/#transcript"
     },
     {
       "number": 102,
       "date": "October 7th, 2024",
       "title": "Entra ID Purple-teaming with Dr Azure AD",
-      "file": "Episode0102.json"
+      "file": "Episode0102.json",
+      "byline": "With Dr. Nestori Syynimaa",
+      "summary": "Michael and Sarah talk with guest Dr. Nestori Syynimaa [Dr Azure AD] about Entra ID security and his purple-team tool, AADInternals.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1689814/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1689814/azsecpodcast/2024_10_07_18_25_02_fd111ac7-9331-487d-9a33-36927e2ca66d.mp3",
+      "duration": 2202,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1689814/#transcript"
     },
     {
       "number": 101,
       "date": "September 20th, 2024",
       "title": "GHOST Threat Hunting",
-      "file": "Episode0101.json"
+      "file": "Episode0101.json",
+      "byline": "With Waymon Ho and Matt Zorich",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guests Waymon Ho and Matt Zorich about the GHOST team at Microsoft and how they help protect Microsoft and Microsoft customers from attacks.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1665515/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1665515/azsecpodcast/2024_09_20_22_13_06_27b4acef-4f6a-4d0a-a999-0e20b0e9eb54.mp3",
+      "duration": 1359,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1665515/#transcript"
     },
     {
       "number": 100,
       "date": "August 29th, 2024",
       "title": "Our Stories!",
-      "file": "Episode0100.json"
+      "file": "Episode0100.json",
+      "byline": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
+      "summary": "Michael, Sarah, Gladys and Mark talk about our careers so far, explain some funny stories and our wishes for a more secure future.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1634520/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1634520/azsecpodcast/2024_08_29_19_56_03_f2092c6b-2ea1-41bb-aa23-647be8b7f46c.mp3",
+      "duration": 2936,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1634520/#transcript"
     },
     {
       "number": 99,
       "date": "August 16th, 2024",
       "title": "Securing Copilot Data and Purview",
-      "file": "Episode099.json"
+      "file": "Episode099.json",
+      "byline": "With Andrew McMurray",
+      "summary": "In this (late) episode Michael, Sarah, Gladys and Mark talk with guest Andrew McMurray a Principal Product Manager at Microsoft about securing Copilot AI data and the role Purview can...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1615088/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1615088/azsecpodcast/2024_08_16_20_06_14_7efa94b9-1502-473e-9ada-501d35450424.mp3",
+      "duration": 2249,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1615088/#transcript"
     },
     {
       "number": 98,
       "date": "June 20th, 2024",
       "title": "Secure Future Initiative and Rust at Microsoft",
-      "file": "Episode098.json"
+      "file": "Episode098.json",
+      "byline": "With Dave Weston",
+      "summary": "Michael and Gladys talk with guest Dave Weston about Secure Future Initiative and the growing use of the Rust programming language at Microsoft.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1534191/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1534191/azsecpodcast/2024_06_21_18_30_54_a837ce7e-4d89-417d-901e-52e3e2b217e4.mp3",
+      "duration": 2239,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1534191/#transcript"
     },
     {
       "number": 97,
       "date": "June 6th, 2024",
       "title": "Securing AI",
-      "file": "Episode097.json"
+      "file": "Episode097.json",
+      "byline": "With Richard Diver",
+      "summary": "Michael and Sarah talk with guest Richard Diver about securing solutions that use AI and LLMs.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1513747/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1513747/azsecpodcast/2024_06_06_17_56_35_d8e9fbe8-8f41-41be-b9c2-0ca19bcfd4d0.mp3",
+      "duration": 2388,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1513747/#transcript"
     },
     {
       "number": 96,
       "date": "May 3rd, 2024",
       "title": "CNAPP - Cloud Native Applications Protection Platform",
-      "file": "Episode096.json"
+      "file": "Episode096.json",
+      "byline": "With Yuri Diogenes",
+      "summary": "Michael, Sarah, and Mark talk with guest (and good friend of the podcast) Yuri Diogenes about CNAPP - Cloud Native Applications Protection Platform and announce the release of a CNAPP...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1464445/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1464445/azsecpodcast/2024_05_03_19_22_18_1031dd0a-e2c0-41c0-b105-dd7731bdf4d9.mp3",
+      "duration": 1283,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1464445/#transcript"
     },
     {
       "number": 95,
       "date": "April 25th, 2024",
       "title": "Threat Intelligence",
-      "file": "Episode095.json"
+      "file": "Episode095.json",
+      "byline": "With Sherrod DeGrippo",
+      "summary": "Michael, Sarah and Mark talk with guest Sherrod DeGrippo Director of Threat Intelligence Strategy at Microsoft about the current state of Threat Intelligence.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1452892/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1452892/azsecpodcast/2024_04_25_16_08_17_18357e3b-0d26-432e-9758-b7d9af36cc02.mp3",
+      "duration": 1888,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1452892/#transcript"
     },
     {
       "number": 94,
       "date": "April 1st, 2024",
       "title": "Copilot for Security",
-      "file": "Episode094.json"
+      "file": "Episode094.json",
+      "byline": "With Ryan Munsch",
+      "summary": "Michael, Sarah and Mark talk with guest Ryan Munsch about the newly released Copilot for Security.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1416208/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1416208/azsecpodcast/2024_04_01_15_22_49_8ad026b7-c880-41e0-a319-cb86a24aedff.mp3",
+      "duration": 2150,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1416208/#transcript"
     },
     {
       "number": 93,
       "date": "March 25th, 2024",
       "title": "Continuous SDL",
-      "file": "Episode093.json"
+      "file": "Episode093.json",
+      "byline": "With Tony Rice and David Ornstein",
+      "summary": "Michael, Sarah and Mark talk with guests Tony Rice and David Ornstein about advances in Continuous SDL (Security Development Lifecycle).",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1406870/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1406870/azsecpodcast/2024_03_25_18_15_14_f91f8205-d396-4ea7-a19b-4281c6663096.mp3",
+      "duration": 2352,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1406870/#transcript"
     },
     {
       "number": 92,
       "date": "March 15th, 2024",
       "title": "Global Azure (Security)",
-      "file": "Episode092.json"
+      "file": "Episode092.json",
+      "byline": "With Martin Abbott",
+      "summary": "Michael and Sarah talk with guest Martin Abbott about the Global Azure event that starts soon.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1391626/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1391626/azsecpodcast/2024_03_15_15_44_17_ab4c32ff-2fd1-4bf5-9c8a-b042f2f8ad64.mp3",
+      "duration": 2527,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1391626/#transcript"
     },
     {
       "number": 91,
       "date": "February 13th, 2024",
       "title": "Chaos Studio",
-      "file": "Episode091.json"
+      "file": "Episode091.json",
+      "byline": "With Rigel Carlson",
+      "summary": "Michael talks with guest Rigel Carlson about Azure Chaos Studio. We also discuss Azure Security news about Midnight Blizzard and Michael has some advice about using Azure's...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1344333/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1344333/azsecpodcast/2024_02_13_19_03_46_f3ceb638-c548-436a-8d2d-5c536ebb108b.mp3",
+      "duration": 1970,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1344333/#transcript"
     },
     {
       "number": 90,
       "date": "January 24th, 2024",
       "title": "AI red teaming",
-      "file": "Episode090.json"
+      "file": "Episode090.json",
+      "byline": "With Dr. Amanda Minnich and Pete Bryan",
+      "summary": "Michael, Sarah and Mark talk with guests Dr. Amanda Minnich and Pete Bryan about AI Red Teaming.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1321810/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1321810/azsecpodcast/2024_01_29_18_01_56_7af35a14-9c2b-464e-8941-3d6016f68171.mp3",
+      "duration": 2334,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1321810/#transcript"
     },
     {
       "number": 89,
       "date": "December 18th, 2023",
       "title": "Our Year-end Thoughts",
-      "file": "Episode089.json"
+      "file": "Episode089.json",
+      "byline": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
+      "summary": "Michael, Sarah, Gladys and Mark discuss what is top of mind as we draw to the end of 2023. Topics include what work we've done over the year, as well as items from Ignite.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1270426/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1270426/azsecpodcast/2023_12_18_19_56_48_b088cc79-091d-4751-bf1b-9f171b6eab89.mp3",
+      "duration": 2456,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1270426/#transcript"
     },
     {
       "number": 88,
       "date": "December 1st, 2023",
       "title": "Attacker's Guide to Securing SQL Server",
-      "file": "Episode088.json"
+      "file": "Episode088.json",
+      "byline": "With Sharath Unni and Raul Garcia",
+      "summary": "Michael talks with guests Sharath Unni and Raul Garcia about securing Azure SQL DB, SQL MI and SQL Server through the eyes of an attacker.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1247652/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1247652/azsecpodcast/2023_12_01_17_13_29_95bcb417-0ef3-4fe1-80c0-8c3f2d8233a8.mp3",
+      "duration": 2753,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1247652/#transcript"
     },
     {
       "number": 87,
       "date": "November 15th, 2023",
       "title": "Advances in Always Encrypted and Transparent Data Encryption",
-      "file": "Episode087.json"
+      "file": "Episode087.json",
+      "byline": "With Pieter Vanhove and Mirek Sztajno",
+      "summary": "Michael talk with colleagues Pieter Vanhove and Mirek Sztajno about recent updates to Always Encrypted and Transparent Data Encryption (TDE) in SQL Server 2022 and Azure SQL DB.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1222106/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1222106/azsecpodcast/2023_11_14_19_26_24_6237b632-cf71-4f17-a141-451fb13f8fc1.mp3",
+      "duration": 1267,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1222106/#transcript"
     },
     {
       "number": 86,
       "date": "October 30th, 2023",
       "title": "Zero Trust Playbook",
-      "file": "Episode086.json"
+      "file": "Episode086.json",
+      "byline": "With Nikhil Kumar and Mark Simos",
+      "summary": "Michael talks with guest Nikhil Kumar and our own Mark Simos about a new book they have co-authored named \"Zero Trust Playbook Series Zero Trust Overview and Playbook Introduction...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1196146/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1196146/azsecpodcast/2023_10_31_01_01_43_bd14c590-073d-480e-b579-98a5f8c23d55.mp3",
+      "duration": 2060,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1196146/#transcript"
     },
     {
       "number": 85,
       "date": "October 11th, 2023",
       "title": "Security Response and Bug Bounties",
-      "file": "Episode085.json"
+      "file": "Episode085.json",
+      "byline": "With Madeline Eckert",
+      "summary": "Michael and Sarah talk with guest Madeline Eckert about Security Bug Bounties.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1168100/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1168100/azsecpodcast/2023_10_11_22_08_42_fe900f5c-1b53-47e1-a3e3-269de25e7753.mp3",
+      "duration": 1487,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1168100/#transcript"
     },
     {
       "number": 84,
       "date": "September 22nd, 2023",
       "title": "Attack Simulation",
-      "file": "Episode084.json"
+      "file": "Episode084.json",
+      "byline": "With Roberto Rodriguez",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Roberto Rodriguez about attack simulation, Cloud Katana and AI.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1137933/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1137933/azsecpodcast/2023_09_22_16_52_38_ea12e0e6-4d60-463c-b452-dfc5556be6d7.mp3",
+      "duration": 2650,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1137933/#transcript"
     },
     {
       "number": 83,
       "date": "August 14th, 2023",
       "title": "PowerShell Automation and Scripting for Cybersecurity",
-      "file": "Episode083.json"
+      "file": "Episode083.json",
+      "byline": "With Miriam Wiesner",
+      "summary": "Michael and Sarah with guest Miriam Wiesner about her new book, \"PowerShell Automation and Scripting for Cybersecurity\" which comes out soon.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1075150/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1075150/azsecpodcast/2023_08_14_14_41_01_95f9579d-050d-4ff1-9f49-ab12e7ea9c70.mp3",
+      "duration": 2208,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1075150/#transcript"
     },
     {
       "number": 82,
       "date": "August 8th, 2023",
       "title": "Modern Security Strategy",
-      "file": "Episode082.json"
+      "file": "Episode082.json",
+      "byline": "With Truls Dahlsveen",
+      "summary": "Michael and Mark talk with Microsoft Security MVP Truls Dahlsveen about modern security strategy.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1064208/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1064208/azsecpodcast/2023_08_08_12_48_24_c1c5166e-4d80-494d-8f72-a70fc0e7ff8c.mp3",
+      "duration": 2135,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1064208/#transcript"
     },
     {
       "number": 81,
       "date": "July 28th, 2023",
       "title": "Auditing in Azure SQL Database",
-      "file": "Episode081.json"
+      "file": "Episode081.json",
+      "byline": "With Sravani Saluru",
+      "summary": "In this special episode Michael talks to prior podcast guest and Azure SQL DB colleague Sravani Saluru about how to configure, monitor and manage audit logging in Azure SQL Database.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1055720/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1055720/azsecpodcast/2023_07_28_19_10_24_ad788469-b4bb-4f28-bc51-d3fe41613089.mp3",
+      "duration": 1593,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1055720/#transcript"
     },
     {
       "number": 80,
       "date": "July 14th, 2023",
       "title": "Incident Response",
-      "file": "Episode080.json"
+      "file": "Episode080.json",
+      "byline": "With Matt Zorich",
+      "summary": "Michael and Sarah talk with guest Matt Zorich about Microsoft's Incident Reponse process and services.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/1037834/",
+      "audioUrl": "https://content.rss.com/episodes/8411/1037834/azsecpodcast/2023_07_14_18_39_02_d65ab465-b173-4cc2-9227-4fc44307b2c9.mp3",
+      "duration": 2033,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/1037834/#transcript"
     },
     {
       "number": 79,
       "date": "June 13th, 2023",
       "title": "Threat Intelligence with MSTICPy",
-      "file": "Episode079.json"
+      "file": "Episode079.json",
+      "byline": "With Thomas Roccia",
+      "summary": "Michael and Sarah talk with guest Thomas Roccia about threat intelligence and MSTICPy and more.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/996266/",
+      "audioUrl": "https://content.rss.com/episodes/8411/996266/azsecpodcast/2023_06_13_18_02_32_1fe4f992-d6ac-40dc-aa21-18538d384993.mp3",
+      "duration": 1690,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/996266/#transcript"
     },
     {
       "number": 78,
       "date": "June 2nd, 2023",
       "title": "Entra Permissions Management",
-      "file": "Episode078.json"
+      "file": "Episode078.json",
+      "byline": "With Marcelo di lorio and Neil Walker",
+      "summary": "Michael and Gladys talk with guests Marcelo di lorio and Neil Walker about all the latest news in Microsoft Entra Permissions Management.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/978323/",
+      "audioUrl": "https://content.rss.com/episodes/8411/978323/azsecpodcast/2023_06_02_17_12_31_945ccd0d-ccc0-4c05-8cb7-4085f09bcb78.mp3",
+      "duration": 1933,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/978323/#transcript"
     },
     {
       "number": 77,
       "date": "May 19th, 2023",
       "title": "Securing Infrastructure as Code (IaC)",
-      "file": "Episode077.json"
+      "file": "Episode077.json",
+      "byline": "With Anthony Shaw",
+      "summary": "Michael, Gladys and Mark talk with guest Anthony Shaw about what he looks for when reviewing Infrastructure as Code files, and some of the best practices he has learned over the years.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/958103/",
+      "audioUrl": "https://content.rss.com/episodes/8411/958103/azsecpodcast/2023_05_19_16_29_28_e80cf3bc-1b97-4c08-a9d3-95c246ecda60.mp3",
+      "duration": 2457,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/958103/#transcript"
     },
     {
       "number": 76,
       "date": "May 3rd, 2023",
       "title": "Microsoft Security Research",
-      "file": "Episode076.json"
+      "file": "Episode076.json",
+      "byline": "With Negar Shabab",
+      "summary": "Michael, Sarah, and Mark talk with guest Negar Shabab about her work in Microsoft's Security Research group.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/935817/",
+      "audioUrl": "https://content.rss.com/episodes/8411/935817/azsecpodcast/2023_05_03_20_24_53_01a940b8-5940-422d-8c55-72b7546d74d7.mp3",
+      "duration": 1602,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/935817/#transcript"
     },
     {
       "number": 75,
       "date": "April 13th, 2023",
       "title": "Latest Microsoft Defender for Cloud News",
-      "file": "Episode075.json"
+      "file": "Episode075.json",
+      "byline": "With Yuri Diogenes",
+      "summary": "Michael, Sarah, Gladys and Mark talk with a good friend of the Podcast, Yuri Diogenes about the latest Microsoft Defender for Cloud news.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/908409/",
+      "audioUrl": "https://content.rss.com/episodes/8411/908409/azsecpodcast/2023_04_14_18_00_49_703b982c-0c2d-4a10-bf52-1af2d749a201.mp3",
+      "duration": 2162,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/908409/#transcript"
     },
     {
       "number": 74,
       "date": "April 7th, 2023",
       "title": "What's New in Azure Policy",
-      "file": "Episode074.json"
+      "file": "Episode074.json",
+      "byline": "With Kemley Nieva",
+      "summary": "Michael and Mark talk with guest Kemley Nieva about the latest news in Azure Policy.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/899368/",
+      "audioUrl": "https://content.rss.com/episodes/8411/899368/azsecpodcast/2023_04_07_20_15_07_24354c00-e9ba-4c94-845b-bdcbee2a65ee.mp3",
+      "duration": 2102,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/899368/#transcript"
     },
     {
       "number": 73,
       "date": "March 17th 2023",
       "title": "Microsoft Defender for Cloud as Code",
-      "file": "Episode073.json"
+      "file": "Episode073.json",
+      "byline": "With Sean Wesonga and Bojan Magusic",
+      "summary": "Michael and Gladys talk with guests Sean Wesonga and Bojan Magusic about using Infrastructure as Code (IaC) with Microsoft Defender for Cloud.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/878794/",
+      "audioUrl": "https://content.rss.com/episodes/8411/878794/azsecpodcast/2023_03_23_19_57_52_8b6311e1-852a-4a24-a76d-c1ca3d9ccc48.mp3",
+      "duration": 1662,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/878794/#transcript"
     },
     {
       "number": 72,
       "date": "February 28th, 2023",
       "title": "The team reflects after almost three years",
-      "file": "Episode072.json"
+      "file": "Episode072.json",
+      "byline": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
+      "summary": "Michael, Sarah, Gladys and Mark interview each other! The Podcast is almost three years old, and things have changed for each of us, so we thought we'd re-introduce ourselves, reflect...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/857369/",
+      "audioUrl": "https://content.rss.com/episodes/8411/857369/azsecpodcast/2023_03_08_16_10_36_d35359bd-f7fd-4586-8ead-db2ad009e517.mp3",
+      "duration": 3685,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/857369/#transcript"
     },
     {
       "number": 71,
       "date": "February 15th, 2023",
       "title": "ANNOUNCEMENT: Azure SQL DB, Always Encrypted with VBS Secure Enclaves",
-      "file": "Episode071.json"
+      "file": "Episode071.json",
+      "byline": "With Pieter Vanhove",
+      "summary": "Michael talks with guest Pieter Vanhove about a new addition to the Always Encrypted family: Always Encrypted with Virtualization-Based Security (VBS) Enclaves.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/827379/",
+      "audioUrl": "https://content.rss.com/episodes/8411/827379/azsecpodcast/2023_02_15_18_50_40_3a4bbd19-80d5-4350-ad31-95264f5bc710.mp3",
+      "duration": 1693,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/827379/#transcript"
     },
     {
       "number": 70,
       "date": "February 9th, 2023",
       "title": "Microsoft Purview",
-      "file": "Episode070.json"
+      "file": "Episode070.json",
+      "byline": "With Beau Faull and Lou Mercuri",
+      "summary": "Michael and Sarah talk with guests Beau Faull and Lou Mercuri about Microsoft Purview. Beau and Lou are also co-hosts of the Coast2Coast Podcast.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/824630/",
+      "audioUrl": "https://content.rss.com/episodes/8411/824630/azsecpodcast/2023_02_13_23_15_20_11558742-7112-4a64-8dc7-8183be4b6481.mp3",
+      "duration": 2045,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/824630/#transcript"
     },
     {
       "number": 69,
       "date": "January 29th, 2023",
       "title": "Secure Software Supply Chain and SBOM",
-      "file": "Episode069.json"
+      "file": "Episode069.json",
+      "byline": "With Adrian Diglio",
+      "summary": "Michael and Mark talk with guest Adrian Diglio about Secure Software Supply Chain and Software Bill of Materials or SBOM.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/807902/",
+      "audioUrl": "https://content.rss.com/episodes/8411/807902/azsecpodcast/2023_02_02_19_30_51_45373dc6-4ae3-47af-b4fa-a75ce15f775a.mp3",
+      "duration": 1640,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/807902/#transcript"
     },
     {
       "number": 68,
       "date": "December 7nd, 2022",
       "title": "SQL Server 2022",
-      "file": "Episode068.json"
+      "file": "Episode068.json",
+      "byline": "With Ajay Jagannathan",
+      "summary": "Michael sits down with Ajay Jagannathan to talk about the recent release of SQL Server 2022 especially some of the new security features and hooks into Azure.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/735488/",
+      "audioUrl": "https://content.rss.com/episodes/8411/735488/azsecpodcast/2022_12_07_23_30_23_a2e83283-5d72-4968-815e-da4d94c16221.mp3",
+      "duration": 1987,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/735488/#transcript"
     },
     {
       "number": 67,
       "date": "November 24th, 2022",
       "title": "Privileged Access",
-      "file": "Episode067.json"
+      "file": "Episode067.json",
+      "byline": "With Bronwyn Mercer",
+      "summary": "Michael and Sarah talk with guest Bronwyn Mercer about Privilegd Access. We also discuss Azure Security news about Defender for DevOps, ARM, Application Gateway, and Managed HSM.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/708141/",
+      "audioUrl": "https://content.rss.com/episodes/8411/708141/azsecpodcast/2022_11_24_14_25_50_f1a0c453-7e0c-461a-b044-ee55e8b5dc18.mp3",
+      "duration": 1924,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/708141/#transcript"
     },
     {
       "number": 66,
       "date": "November 11th, 2022",
       "title": "Workload Identities",
-      "file": "Episode066.json"
+      "file": "Episode066.json",
+      "byline": "With Joey Snow",
+      "summary": "Michael, Sarah and Mark talk with guest Joey Snow about Workload Identities.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/692255/",
+      "audioUrl": "https://content.rss.com/episodes/8411/692255/azsecpodcast/2022_11_11_18_09_52_aab496c3-fa9b-4eb5-a57c-22f9a82ce90e.mp3",
+      "duration": 1917,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/692255/#transcript"
     },
     {
       "number": 65,
       "date": "November 4th, 2022",
       "title": "Microsoft Defender for Threat Intelligence",
-      "file": "Episode065.json"
+      "file": "Episode065.json",
+      "byline": "With Rijuta Kapoor and Brandon Dixon",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guests Rijuta Kapoor and Brandon Dixon about Microsoft Defender for Threat Intelligence.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/683340/",
+      "audioUrl": "https://content.rss.com/episodes/8411/683340/azsecpodcast/2022_11_06_16_22_47_9c4502fc-62cb-4e5b-9c5f-08078e231363.mp3",
+      "duration": 2294,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/683340/#transcript"
     },
     {
       "number": 64,
       "date": "October 14th, 2022",
       "title": "SQL Server Permission Model",
-      "file": "Episode064.json"
+      "file": "Episode064.json",
+      "byline": "With Andreas Wolter",
+      "summary": "Michael talks with guest Andreas Wolter about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place!",
+      "recording": "https://rss.com/podcasts/azsecpodcast/656745/",
+      "audioUrl": "https://content.rss.com/episodes/8411/656745/azsecpodcast/2022_10_15_00_42_59_1c29b7cc-c940-4175-b9ff-908a1e62fa6f.mp3",
+      "duration": 2775,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/656745/#transcript"
     },
     {
       "number": 63,
       "date": "Oct 7th, 2022",
       "title": "Entra Permissions Management",
-      "file": "Episode063.json"
+      "file": "Episode063.json",
+      "byline": "With Nick Wryter",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Nick Wryter about Entra Permissions Management. We also discuss Azure Security news about",
+      "recording": "https://rss.com/podcasts/azsecpodcast/647581/",
+      "audioUrl": "https://content.rss.com/episodes/8411/647581/azsecpodcast/2022_10_07_21_07_26_b9323e6a-a256-4304-84b3-34696db21e74.mp3",
+      "duration": 2108,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/647581/#transcript"
     },
     {
       "number": 62,
       "date": "September 28th, 2022",
       "title": "Microsoft Defender for Endpoint Tamper Protection",
-      "file": "Episode062.json"
+      "file": "Episode062.json",
+      "byline": "With Josh Bregman",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Josh Bregman who is a Principal Product Manager at Microsoft about Microsoft Defender for Endpoint and a feature that makes it harder for...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/635034/",
+      "audioUrl": "https://content.rss.com/episodes/8411/635034/azsecpodcast/2022_09_28_15_02_53_569f42ca-2b38-4ec2-9b4d-57526f604ca3.mp3",
+      "duration": 1755,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/635034/#transcript"
     },
     {
       "number": 61,
       "date": "August 26th, 2022",
       "title": "Operational Technology (OT) Security",
-      "file": "Episode061.json"
+      "file": "Episode061.json",
+      "byline": "With Elizabeth Stephens",
+      "summary": "Michael, Sarah and Mark talk with guest Elizabeth Stephens about securing operational technology - OT.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/596748/",
+      "audioUrl": "https://content.rss.com/episodes/8411/596748/azsecpodcast/20220826_100829_c1ead6cb20945a01d5104e459cfacee2.mp3",
+      "duration": 2060,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/596748/#transcript"
     },
     {
       "number": 60,
       "date": "August 23th, 2022",
       "title": "Defender for Cloud",
-      "file": "Episode060.json"
+      "file": "Episode060.json",
+      "byline": "With Safeena Begum",
+      "summary": "Michael, Gladys and Mark talk with guest Safeena Begum about current Microsoft Defender for Cloud news as well as using it to monitor AWS and GCP.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/592974/",
+      "audioUrl": "https://content.rss.com/episodes/8411/592974/azsecpodcast/20220823_110821_54e85932fe6c13fbaf8f579007d2ec29.mp3",
+      "duration": 2702,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/592974/#transcript"
     },
     {
       "number": 59,
       "date": "August 9th, 2022",
       "title": "CISO Workshop",
-      "file": "Episode059.json"
+      "file": "Episode059.json",
+      "byline": "Michael Howard, Sarah Young and Mark Simos",
+      "summary": "Michael and Sarah talk to Mark about the updated Chief Information Security Officer (CISO) Workshop.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/578624/",
+      "audioUrl": "https://content.rss.com/episodes/8411/578624/azsecpodcast/20220809_060852_f479c8e91e466e585077509f2951b7d3.mp3",
+      "duration": 2223,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/578624/#transcript"
     },
     {
       "number": 58,
       "date": "July 22nd, 2022",
       "title": "Latest Innovations in Azure Confidential Computing",
-      "file": "Episode058.json"
+      "file": "Episode058.json",
+      "byline": "With Vikas Bhatia and Run Cai",
+      "summary": "Michael geeks out with guests Vikas Bhatia and Run Cai about some of the recent announcements about Azure Confidential Computing.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/560700/",
+      "audioUrl": "https://content.rss.com/episodes/8411/560700/azsecpodcast/20220722_040747_7b77d1e8f405529a563e2cded9457929.mp3",
+      "duration": 1768,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/560700/#transcript"
     },
     {
       "number": 57,
       "date": "July 12th, 2022",
       "title": "Microsoft Sentinel Content Hub",
-      "file": "Episode057.json"
+      "file": "Episode057.json",
+      "byline": "With Roey Ben Chaim",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Roey Ben Chaim about the plethor of material available as part of the Microsoft Sentinel Content Hub.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/550714/",
+      "audioUrl": "https://content.rss.com/episodes/8411/550714/azsecpodcast/20220712_090724_fa3e605071194baeaaa7408e795ffca9.mp3",
+      "duration": 1319,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/550714/#transcript"
     },
     {
       "number": 56,
       "date": "July 8th, 2022",
       "title": "Microsoft Defender Advanced Hunting",
-      "file": "Episode056.json"
+      "file": "Episode056.json",
+      "byline": "With Michael Melone",
+      "summary": "Michael talks with guest Michael Melone a Principal Product Manager in the Microsoft 365 Defender team about tips tricks and tools available to help hunt adversaries using Microsoft 365...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/546594/",
+      "audioUrl": "https://content.rss.com/episodes/8411/546594/azsecpodcast/20220708_060738_c16e8ba6f49cd271256de3b7f5939b49.mp3",
+      "duration": 1277,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/546594/#transcript"
     },
     {
       "number": 55,
       "date": "June 28th, 2022",
       "title": "Practical Zero Trust",
-      "file": "Episode055.json"
+      "file": "Episode055.json",
+      "byline": "With Matt Soseman",
+      "summary": "Michael and Sarahtalk with guest Matt Soseman about Practical Zero Trust. Michael goes off the deep-end about Zero Trust and Assume Breach!",
+      "recording": "https://rss.com/podcasts/azsecpodcast/534354/",
+      "audioUrl": "https://content.rss.com/episodes/8411/534354/azsecpodcast/20220628_070639_67997d38f0d9e5d73c401b95f4c48996.mp3",
+      "duration": 2535,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/534354/#transcript"
     },
     {
       "number": 54,
       "date": "June 14th, 2022",
       "title": "Azure SQL MI Windows Authentication",
-      "file": "Episode054.json"
+      "file": "Episode054.json",
+      "byline": "With Sravani Saluru",
+      "summary": "Michael talks with guest Sravani Saluru about Windows authentication support for Azure SQL Managed Instance.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/519825/",
+      "audioUrl": "https://content.rss.com/episodes/8411/519825/azsecpodcast/20220614_020638_51c57bf4f2c270b7d8f5dc38804a95e5.mp3",
+      "duration": 1668,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/519825/#transcript"
     },
     {
       "number": 53,
       "date": "May 24th, 2022",
       "title": "Azure SQL Database Ledger",
-      "file": "Episode053.json"
+      "file": "Episode053.json",
+      "byline": "With Pieter Vanhove",
+      "summary": "In this special episode Michael and Sarah talk with guest Pieter Vanhove about Azure SQL DB Ledger functionality that was released today at the Microsoft BUILD Conference.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/497207/",
+      "audioUrl": "https://content.rss.com/episodes/8411/497207/azsecpodcast/20220524_010505_bb766ce092162a004de76a29295e14eb.mp3",
+      "duration": 1491,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/497207/#transcript"
     },
     {
       "number": 52,
       "date": "May 18th 2022",
       "title": "Microsoft Defender for Containers",
-      "file": "Episode052.json"
+      "file": "Episode052.json",
+      "byline": "With Shay Amar",
+      "summary": "Michael, Sarah and Mark talk with guest Shay Amar about Microsoft Defender for Containers.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/491204/",
+      "audioUrl": "https://content.rss.com/episodes/8411/491204/azsecpodcast/20220518_080533_36d0c95c73cc752968d16807504ffaba.mp3",
+      "duration": 2591,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/491204/#transcript"
     },
     {
       "number": 51,
       "date": "April 18th, 2022",
       "title": "Updated CosmosDB Security",
-      "file": "Episode051.json"
+      "file": "Episode051.json",
+      "byline": "With Thomas Weiss",
+      "summary": "Michael, Gladys and Mark talk with guest Thomas Weiss about some of the new security capabilities in CosmosDB.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/459322/",
+      "audioUrl": "https://content.rss.com/episodes/8411/459322/azsecpodcast/20220418_060403_ef5d14ebf2f737c4935958b256b5c0b3.mp3",
+      "duration": 2596,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/459322/#transcript"
     },
     {
       "number": 50,
       "date": "April 4th, 2022",
       "title": "Microsoft Cybersecurity Reference Architectures (MCRA)",
-      "file": "Episode050.json"
+      "file": "Episode050.json",
+      "byline": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
+      "summary": "This special episode is a little different; Michael, Sarah, and Gladys talk to Mark about the Microsoft Cybersecurity Reference Architectures (MCRA) and the Cloud Adoption Framework (CAF)...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/443899/",
+      "audioUrl": "https://content.rss.com/episodes/8411/443899/azsecpodcast/20220404_090448_05e86a02de799809c249e8f0c2220280.mp3",
+      "duration": 2823,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/443899/#transcript"
     },
     {
       "number": 49,
       "date": "March 23rd, 2022",
       "title": "RiskIQ",
-      "file": "Episode049.json"
+      "file": "Episode049.json",
+      "byline": "With Jason Zann",
+      "summary": "Michael and Gladys talk with guest Jason Zann the Vice President, Head of Platform at RiskIQ, a Microsoft subsidiary, about the role of RiskIQ within Microsoft products.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/430180/",
+      "audioUrl": "https://content.rss.com/episodes/8411/430180/azsecpodcast/20220323_040307_78ec07d237a80cb7bc0f6f79719b3fa0.mp3",
+      "duration": 2780,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/430180/#transcript"
     },
     {
       "number": 48,
       "date": "March 11th, 2022",
       "title": "Microsoft Compliance Manager and Security Score",
-      "file": "Episode048.json"
+      "file": "Episode048.json",
+      "byline": "With Al Eardley",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Al Eardley about Secure Score and Micrsoft Compliance Manager.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/417020/",
+      "audioUrl": "https://content.rss.com/episodes/8411/417020/azsecpodcast/20220311_060349_3c38ed7a4f11e9b09ab3928a31a86d90.mp3",
+      "duration": 2814,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/417020/#transcript"
     },
     {
       "number": 47,
       "date": "February 22nd, 2022",
       "title": "Microsoft Defender for IoT",
-      "file": "Episode047.json"
+      "file": "Episode047.json",
+      "byline": "With Chris Hallum",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Chris Hallum who is a Senior Product Managed in the Microsoft Defender for IoT team, about everything you didn't know about the product.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/399967/",
+      "audioUrl": "https://content.rss.com/episodes/8411/399967/azsecpodcast/20220222_110239_82f5f01c3d0c66f26abda1acc16bde3b.mp3",
+      "duration": 3550,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/399967/#transcript"
     },
     {
       "number": 46,
       "date": "February 11th, 2022",
       "title": "Azure Sentinel Extensions",
-      "file": "Episode046.json"
+      "file": "Episode046.json",
+      "byline": "With Matt Egen",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Matt Egen about Azure Sentinel Extensions inlcuding the new Codeless Connectors that are in preview.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/389459/",
+      "audioUrl": "https://content.rss.com/episodes/8411/389459/azsecpodcast/20220211_070256_efaff7adfd9f37611ab02958f8354e63.mp3",
+      "duration": 2676,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/389459/#transcript"
     },
     {
       "number": 45,
       "date": "January 26th, 2022",
       "title": "Zero Trust and the SOC",
-      "file": "Episode045.json"
+      "file": "Episode045.json",
+      "byline": "With Kristin Burke",
+      "summary": "Michael, Sarah and Mark talk with guest Kristin Burke about supporting Zero Trust in the Security Operations Center (SOC).",
+      "recording": "https://rss.com/podcasts/azsecpodcast/373319/",
+      "audioUrl": "https://content.rss.com/episodes/8411/373319/azsecpodcast/20220126_100108_838e1a5b553a611d151b08892ffdb3ef.mp3",
+      "duration": 2179,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/373319/#transcript"
     },
     {
       "number": 44,
       "date": "January 12th, 2022",
       "title": "Security - The Boring Bits",
-      "file": "Episode044.json"
+      "file": "Episode044.json",
+      "byline": "With Jess Dodson",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Jess Dodson about some of the basic and most fundamental practices organizations should take to secure their Azure and on-prem solutions.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/362261/",
+      "audioUrl": "https://content.rss.com/episodes/8411/362261/azsecpodcast/20220114_090135_ec5fe2322a1dd61d4ca563679bcaea0f.mp3",
+      "duration": 3113,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/362261/#transcript"
     },
     {
       "number": 43,
       "date": "December 28th, 2021",
       "title": "Deep Dive into Azure Policy",
-      "file": "Episode043.json"
+      "file": "Episode043.json",
+      "byline": "With Liz Kim",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Liz Kim about Azure Policy. We cover topics such as best practices to safely deploy Policy and some of the new features coming soon.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/350402/",
+      "audioUrl": "https://content.rss.com/episodes/8411/350402/azsecpodcast/20211229_051201_853d0d7b404d90cbc4e80462fcb03c7b.mp3",
+      "duration": 2517,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/350402/#transcript"
     },
     {
       "number": 42,
       "date": "December 7th, 2021",
       "title": "Inside Azure Monitor",
-      "file": "Episode042.json"
+      "file": "Episode042.json",
+      "byline": "With Dave Lubash",
+      "summary": "Michael and Mark talk with guest Dave Lubash about some little known parts of Azure Monitor.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/337824/",
+      "audioUrl": "https://content.rss.com/episodes/8411/337824/azsecpodcast/20211210_021248_bfe5410366692c3cecea8fe9ed4f78ea.mp3",
+      "duration": 2620,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/337824/#transcript"
     },
     {
       "number": 41,
       "date": "November 13th, 2021",
       "title": "Security Highlights from Ignite",
-      "file": "Episode041.json"
+      "file": "Episode041.json",
+      "byline": "With Abbas Kudrati",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Abbas Kudrati about some of the recent security news and announcements from the November 2021 Microsoft Ignite event.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/319908/",
+      "audioUrl": "https://content.rss.com/episodes/8411/319908/azsecpodcast/20211116_202136_55b3e479ee82329143a4725ea20a9536.mp3",
+      "duration": 1670,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/319908/#transcript"
     },
     {
       "number": 40,
       "date": "November 4th, 2021",
       "title": "Incident Response with Jupyter Notebooks",
-      "file": "Episode040.json"
+      "file": "Episode040.json",
+      "byline": "With Julie Koesmarno",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Julie Koesmarno a Principal Program Manager in the Azure Data Team about how you can use Jupyter Notebooks to aid with incident response.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/312235/",
+      "audioUrl": "https://content.rss.com/episodes/8411/312235/azsecpodcast/20211105_172120_cbb559b9877ada36fc81b7ad268eb14a.mp3",
+      "duration": 2289
     },
     {
       "number": 39,
       "date": "October 21st, 2021",
       "title": "Microsoft Digital Defense Reports",
-      "file": "Episode039.json"
+      "file": "Episode039.json",
+      "byline": "With Mark McIntyre",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Mark McIntyre about the recently released Microsoft Digital Defense Report (MDDR).",
+      "recording": "https://rss.com/podcasts/azsecpodcast/302381/",
+      "audioUrl": "https://content.rss.com/episodes/8411/302381/azsecpodcast/20211022_215825_dcb9494f7965aee9935a14f1978386e9.mp3",
+      "duration": 2707,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/302381/#transcript"
     },
     {
       "number": 38,
       "date": "October 1st, 2021",
       "title": "Azure Active Directory Conditional Access",
-      "file": "Episode038.json"
+      "file": "Episode038.json",
+      "byline": "With Daniel Wood",
+      "summary": "Michael, Gladys and Mark talk with Daniel Wood about Azure Active Directory Conditional Access, how it works, example scenarios and what's new. He also hints at new features coming soon.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/290733/",
+      "audioUrl": "https://content.rss.com/episodes/8411/290733/azsecpodcast/20211006_175638_675358b88748d5f731059176746183f9.mp3",
+      "duration": 1758,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/290733/#transcript"
     },
     {
       "number": 37,
       "date": "September 15th, 2021",
       "title": "Adversary Tradecraft - Simuland",
-      "file": "Episode037.json"
+      "file": "Episode037.json",
+      "byline": "With Roberto Rodriguez",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Roberto Rodriguez about Simuland, an open-source initiative by Microsoft to help security researchers around the world deploy lab...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/280700/",
+      "audioUrl": "https://content.rss.com/episodes/8411/280700/azsecpodcast/20210922_215137_dc769b8d5c39733d6cbfe2fd7ab52b35.mp3",
+      "duration": 2532,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/280700/#transcript"
     },
     {
       "number": 36,
       "date": "September 1st, 2021",
       "title": "Azure Defender for SQL - Vulnerability Assessment",
-      "file": "Episode036.json"
+      "file": "Episode036.json",
+      "byline": "With David Trigano",
+      "summary": "Michael, Gladys and Mark talk with guest David Trigano about Azure Defender for SQL Vulnerability Assessment.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/272571/",
+      "audioUrl": "https://content.rss.com/episodes/8411/272571/azsecpodcast/20210910_224031_befc642546240a99c75dde6ddf756fd4.mp3",
+      "duration": 2639,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/272571/#transcript"
     },
     {
       "number": 35,
       "date": "August 18th, 2021",
       "title": "Azure Defender for SQL - Threat Protection",
-      "file": "Episode035.json"
+      "file": "Episode035.json",
+      "byline": "With Michael Makhlevich",
+      "summary": "Michael, Gladys and Mark talk with guest Michael Makhlevich about Azure Defender for SQL - Threat Protection.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/261425/",
+      "audioUrl": "https://content.rss.com/episodes/8411/261425/azsecpodcast/20210824_200855_e82275b29c78a22e0c3b2c8df537052b.mp3",
+      "duration": 2010,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/261425/#transcript"
     },
     {
       "number": 34,
       "date": "August 2nd, 2021",
       "title": "Study Guide for SC-200: Microsoft Security Operations Analyst",
-      "file": "Episode034.json"
+      "file": "Episode034.json",
+      "byline": "With Yuri Diogenes",
+      "summary": "This episode is a little different; no news! Michael talks with Yuri Diogenes and Sarah about the various Azure Security certifications, and Sarah and Yuri talk about their upcoming study...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/248603/",
+      "audioUrl": "https://content.rss.com/episodes/8411/248603/azsecpodcast/20210802_210342_b449e3999bd8e4d1c2ebe7ccc3b78753.mp3",
+      "duration": 1598,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/248603/#transcript"
     },
     {
       "number": 33,
       "date": "July 25th, 2021",
       "title": "Zero Trust",
-      "file": "Episode033.json"
+      "file": "Episode033.json",
+      "byline": "With Carmichael Patton",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Carmichael Patton, a Senior Security Architect in the Digital Security and Resiliency group at Microsoft about Microsoft's journey to Zero...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/245805/",
+      "audioUrl": "https://content.rss.com/episodes/8411/245805/azsecpodcast/20210728_223937_d617cb2157c08ebd57919eeaba66cfa4.mp3",
+      "duration": 2778,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/245805/#transcript"
     },
     {
       "number": 32,
       "date": "July 7th, 2021",
       "title": "Azure Sentinel SOC Process Framework",
-      "file": "Episode032.json"
+      "file": "Episode032.json",
+      "byline": "With Rin Ure",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Rin Ure about the Azure Sentinel SOC Process Framework Workbook.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/232915/",
+      "audioUrl": "https://content.rss.com/episodes/8411/232915/azsecpodcast/20210707_032725_d4f9fddee999bcf82d696c782a191b79.mp3",
+      "duration": 2235,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/232915/#transcript"
     },
     {
       "number": 31,
       "date": "June 23rd, 2021",
       "title": "Automating Security",
-      "file": "Episode031.json"
+      "file": "Episode031.json",
+      "byline": "With Nicholas DiCola",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Nicholas DiCola about Security automation in Azure.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/228749/",
+      "audioUrl": "https://content.rss.com/episodes/8411/228749/azsecpodcast/20210629_231639_bff8b2d6f565316e9099005142326e7b.mp3",
+      "duration": 2401,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/228749/#transcript"
     },
     {
       "number": 30,
       "date": "June 9th, 2021",
       "title": "Microsoft Threat Intelligence Center - MSTIC",
-      "file": "Episode030.json"
+      "file": "Episode030.json",
+      "byline": "With Pete Bryan",
+      "summary": "In this episode we interview Pete Bryan from the Microsoft Threat Intelligence Center - MSTIC - about lessons learned from the recent highly-public nation-state attacks on US...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/219557/",
+      "audioUrl": "https://content.rss.com/episodes/8411/219557/azsecpodcast/20210615_191249_e413bdc51da5e6b43bbaa77571b3084d.mp3",
+      "duration": 2496,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/219557/#transcript"
     },
     {
       "number": 29,
       "date": "June 1st, 2021",
       "title": "Azure Data Explorer",
-      "file": "Episode029.json"
+      "file": "Episode029.json",
+      "byline": "With Minni Walia",
+      "summary": "Michael, Sarah, Gladys and Mark talk with Minni Walia about Azure Data Explorer, a fast and highly scalable big data analytics service for any types of logs and telemetry data.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/212723/",
+      "audioUrl": "https://content.rss.com/episodes/8411/212723/azsecpodcast/20210604_191742_8d41046592affc2a739785197f634e10.mp3",
+      "duration": 2041,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/212723/#transcript"
     },
     {
       "number": 28,
       "date": "May 12th, 2021",
       "title": "Azure Purview",
-      "file": "Episode028.json"
+      "file": "Episode028.json",
+      "byline": "With Gopal Shankar and Arvind Chandaka",
+      "summary": "Michael, Gladys and Mark talk with guests Gopal Shankar and Arvind Chandaka from the Azure Purview and Azure Information Protection team about a new governance product, Azure Purview.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/203354/",
+      "audioUrl": "https://content.rss.com/episodes/8411/203354/azsecpodcast/20210521_025827_97f72e9ef38ddfca5b5aaf494c3729fc.mp3",
+      "duration": 2093,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/203354/#transcript"
     },
     {
       "number": 27,
       "date": "April 28th, 2021",
       "title": "Applied Data Science, AI and Machine Learning in Security",
-      "file": "Episode027.json"
+      "file": "Episode027.json",
+      "byline": "With Sharon Xia",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Sharon Xia about applied Artificial intelligence and Machine Learning in Cybersecurity.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/192557/",
+      "audioUrl": "https://content.rss.com/episodes/8411/192557/azsecpodcast/20210505_154448_10b56b759c1b01f4fb2468cf99995fc5.mp3",
+      "duration": 2491,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/192557/#transcript"
     },
     {
       "number": 26,
       "date": "April 14th, 2021",
       "title": "Azure Bastion",
-      "file": "Episode026.json"
+      "file": "Episode026.json",
+      "byline": "With Tanu Balla",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Tanu Balla about Azure Bastion. Tanu is a Program Manager in the Azure Bastion team based in Redmond, WA.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/181322/",
+      "audioUrl": "https://content.rss.com/episodes/8411/181322/azsecpodcast/20210419_223313_ab30488cebd9e4dee84162cfb553bfd0.mp3",
+      "duration": 1610,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/181322/#transcript"
     },
     {
       "number": 25,
       "date": "March 31st, 2021",
       "title": "Azure Security Questions",
-      "file": "Episode025.json"
+      "file": "Episode025.json",
+      "byline": "With Chuck Enstall",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Chuck Enstall about common security questions he's hearing from Azure customers and we delve into some practices around Azure Active...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/171083/",
+      "audioUrl": "https://content.rss.com/episodes/8411/171083/azsecpodcast/20210405_230453_57d0916d9849c5a929a329703ed43248.mp3",
+      "duration": 2662,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/171083/#transcript"
     },
     {
       "number": 24,
       "date": "March 17th, 2021",
       "title": "Security News Dump from Ignite",
-      "file": "Episode024.json"
+      "file": "Episode024.json",
+      "byline": "Michael Howard and Sarah Young",
+      "summary": "This episode is a little different, Sarah and Michael discuss the security news and updates from the Microsoft Ignite conference.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/162642/",
+      "audioUrl": "https://content.rss.com/episodes/8411/162642/azsecpodcast/20210324_015837_75f7e03e1e94b4f0dc1bb5e3ada88364.mp3",
+      "duration": 1562,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/162642/#transcript"
     },
     {
       "number": 23,
       "date": "March 5th, 2021",
       "title": "Network Security",
-      "file": "Episode023.json"
+      "file": "Episode023.json",
+      "byline": "With Anthony Roman",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Anthony Roman who is a Senior Program Manager in the Azure Networking Security team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/150522/",
+      "audioUrl": "https://content.rss.com/episodes/8411/150522/azsecpodcast/20210305_233057_a99ad85ead810138c60c5bab98c38c3a.mp3",
+      "duration": 2425,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/150522/#transcript"
     },
     {
       "number": 21,
       "date": "February 3rd, 2021",
       "title": "Azure Sentinel",
-      "file": "Episode021.json"
+      "file": "Episode021.json",
+      "byline": "With Ofer Shezaf",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf about Azure Sentinel.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/133124/",
+      "audioUrl": "https://content.rss.com/episodes/8411/133124/azsecpodcast/20210208_170306_ff1513216a96f6bdd5b7f1d0540a3711.mp3",
+      "duration": 3202,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/133124/#transcript"
     },
     {
       "number": 20,
       "date": "January 20th, 2021",
       "title": "An Inside look at Securing Azure",
-      "file": "Episode020.json"
+      "file": "Episode020.json",
+      "byline": "With Alex DeDonker",
+      "summary": "Michael, Sarah, Gladys and Mark talk with guest Alex DeDonker about his team's role in helping secure the Microsoft Azure cloud platform.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/123448/",
+      "audioUrl": "https://content.rss.com/episodes/8411/123448/azsecpodcast/20210122_234105_a5df852c83612f31c94931b009ae8fce.mp3",
+      "duration": 2030,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/123448/#transcript"
     },
     {
       "number": 19,
       "date": "January 6th, 2021",
       "title": "Azure Firewall",
-      "file": "Episode019.json"
+      "file": "Episode019.json",
+      "byline": "With Suren Jamiyanaa",
+      "summary": "Michael Howard, Gladys Rodriguez and Mark Simos with guest Suren Jamiyanaa who is a Program Manager (PM) in the Azure Firewall team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/115761/",
+      "audioUrl": "https://content.rss.com/episodes/8411/115761/azsecpodcast/20210108_215103_526e62c8a3387cc7fd983d8331896fee.mp3",
+      "duration": 1591,
+      "transcript": "https://rss.com/podcasts/azsecpodcast/115761/#transcript"
     },
     {
       "number": 18,
       "date": "December 10th, 2020",
       "title": "Security and Compliance with Microsoft 365",
-      "file": "Episode018.json"
+      "file": "Episode018.json",
+      "byline": "With Miriam Wiesner",
+      "summary": "In this episode we chat to Miriam Wiesner who is a Program Manager in the Microsoft 365 team, about security, compliance and management using Microsoft 365.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/103838/",
+      "audioUrl": "https://content.rss.com/episodes/8411/103838/azsecpodcast/20201211_021828_35af3bc5cd5fcc20462e2c3fffd19e0b.mp3",
+      "duration": 2352
     },
     {
       "number": 17,
       "date": "November 25th, 2020",
       "title": "Azure Datacenters",
-      "file": "Episode017.json"
+      "file": "Episode017.json",
+      "byline": "With Gary Buckmaster",
+      "summary": "Michael and Sarah talk to Gary Buckmaster a Senior Architect in the Microsoft Technology Center in Sydney, Australia, about Azure Datacenter security, compliance and reliability.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/99402/",
+      "audioUrl": "https://content.rss.com/episodes/8411/99402/azsecpodcast/20201130_205732_508454fb574020bd266f4452c628db4d.mp3",
+      "duration": 1590
     },
     {
       "number": 16,
       "date": "November 11th, 2020",
       "title": "Azure Policy",
-      "file": "Episode016.json"
+      "file": "Episode016.json",
+      "byline": "With Nick Fadziewicz",
+      "summary": "Michael Howard, Sarah Young and Mark Simos with guest Nick Fadziewicz who is a Principal Consultant at Microsoft working in the Azure and AI team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/93831/",
+      "audioUrl": "https://content.rss.com/episodes/8411/93831/azsecpodcast/20201114_061911_27f4cfadcf54e15fab366f7068f94555.mp3",
+      "duration": 2707
     },
     {
       "number": 15,
       "date": "October 28th, 2020",
       "title": "Azure Top 10 Security Practices",
-      "file": "Episode015.json"
+      "file": "Episode015.json",
+      "byline": "With Tom Quinn",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Tom Quinn who is a Principal Technical Specialist in Azure to about the Azure Top 10 Security Practices.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/89275/",
+      "audioUrl": "https://content.rss.com/episodes/8411/89275/azsecpodcast/20201030_180111_f8e767ab940ada1ccf90aee8648b2eca.mp3",
+      "duration": 2483
     },
     {
       "number": 14,
       "date": "October 14th, 2020",
       "title": "Azure Security Benchmark",
-      "file": "Episode014.json"
+      "file": "Episode014.json",
+      "byline": "With Amrita Satapathy",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Amrita Satapathy who works in the Azure Security team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/84916/",
+      "audioUrl": "https://content.rss.com/episodes/8411/84916/azsecpodcast/20201016_184656_7e84677af91d370647ee6f19fa1e86f9.mp3",
+      "duration": 1516
     },
     {
       "number": 13,
       "date": "October 7th, 2020",
       "title": "Azure Security News from Microsoft IGNITE 2020",
-      "file": "Episode013.json"
+      "file": "Episode013.json",
+      "byline": "",
+      "summary": "In this special episode we cover the Azure security, compliance and governance news that came out of Microsoft Ignite 2020.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/82108/",
+      "audioUrl": "https://content.rss.com/episodes/8411/82108/azsecpodcast/20201007_220912_c4207e111f0d3e48a912075d60f3feeb.mp3",
+      "duration": 2193
     },
     {
       "number": 12,
       "date": "September 30th, 2020",
       "title": "Confidential Computing",
-      "file": "Episode012.json"
+      "file": "Episode012.json",
+      "byline": "With Aeva Black",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black who is an Open Source Program Manager in the Confidential Computing group at Microsoft.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/80509/",
+      "audioUrl": "https://content.rss.com/episodes/8411/80509/azsecpodcast/20201002_191816_1027db77e6c9a4c0f67de7a9d5b4e7f0.mp3",
+      "duration": 2211
     },
     {
       "number": 11,
       "date": "September 16th, 2020",
       "title": "Microsoft Graph",
-      "file": "Episode011.json"
+      "file": "Episode011.json",
+      "byline": "With Yina Arenas",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Yina Arenas who is a Principal Group Program Manager in the Microsoft Graph Team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/76020/",
+      "audioUrl": "https://content.rss.com/episodes/8411/76020/azsecpodcast/20200917_212313_f5c34dada278188dcb699ca8de97b2fc.mp3",
+      "duration": 2085
     },
     {
       "number": 10,
       "date": "September 2nd, 2020",
       "title": "Threat Hunting with Microsoft Threat Protection",
-      "file": "Episode010.json"
+      "file": "Episode010.json",
+      "byline": "With Tali Ash",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Tali Ash who works in the Microsoft Threat Protection team in Israel.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/71431/",
+      "audioUrl": "https://content.rss.com/episodes/8411/71431/azsecpodcast/20200904_195202_3d252ee8c1c64b3322853c0ad19daffe.mp3",
+      "duration": 2109
     },
     {
       "number": 9,
       "date": "August 19th, 2020",
       "title": "Cybersecurity Maturity Model Certification",
-      "file": "Episode009.json"
+      "file": "Episode009.json",
+      "byline": "With Maryam Rahmani",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Maryam Rahmani who works with the Microsoft Security Partner Development Team, helping partners secure public...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/67491/",
+      "audioUrl": "https://content.rss.com/episodes/8411/67491/azsecpodcast/20200821_182116_4456ca81e81b5e119f8f7693c0d20ea5.mp3",
+      "duration": 1657
     },
     {
       "number": 8,
       "date": "August 5th, 2020",
       "title": "Azure Network Isolation",
-      "file": "Episode008.json"
+      "file": "Episode008.json",
+      "byline": "With Randy Campbell",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Randy Campbell a Principal Consultant at Microsoft with a long history working in networking on Azure.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/63940/",
+      "audioUrl": "https://content.rss.com/episodes/8411/63940/azsecpodcast/20200807_201620_76adaac3e3d023fd74ae0ad96775133e.mp3",
+      "duration": 1736
     },
     {
       "number": 7,
       "date": "July 22nd, 2020",
       "title": "Identity",
-      "file": "Episode007.json"
+      "file": "Episode007.json",
+      "byline": "With Ryen Macababbad",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Ryen Macababbad a Senior Security Architect Manager at Microsoft.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/60037/",
+      "audioUrl": "https://content.rss.com/episodes/8411/60037/azsecpodcast/20200723_195340_78897c6e69be68033c34812c015847a4.mp3",
+      "duration": 1792
     },
     {
       "number": 6,
       "date": "July 8th, 2020",
       "title": "Incident Response and Compromise Recovery",
-      "file": "Episode006.json"
+      "file": "Episode006.json",
+      "byline": "With Jay Yuzwenko",
+      "summary": "Michael Howard, Sarah Young and Gladys Rodriguez with guest Jay Yuzwenko who focuses on cybersecurity in the Asia-Pacific region for Microsoft.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/56797/",
+      "audioUrl": "https://content.rss.com/episodes/8411/56797/azsecpodcast/20200709_235922_28482e80d46a5efd2dd8d58800f0d48a.mp3",
+      "duration": 1944
     },
     {
       "number": 5,
       "date": "June 24th, 2020",
       "title": "Azure Security Questions",
-      "file": "Episode005.json"
+      "file": "Episode005.json",
+      "byline": "With David Sanchez",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest David Sanchez In this episode we speak to David Sanchez, an Azure Global Black Belt, about recent security issues...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/53189/",
+      "audioUrl": "https://content.rss.com/episodes/8411/53189/azsecpodcast/20200626_192836_46dfa952b658fb5d8e765a115c0b61d3.mp3",
+      "duration": 1960
     },
     {
       "number": 4,
       "date": "June 10th, 2020",
       "title": "CosmosDB Security",
-      "file": "Episode004.json"
+      "file": "Episode004.json",
+      "byline": "With Thomas Weiss and Tony Voellm",
+      "summary": "Michael Howard, Sarah Young and Mark Simos with guests Thomas Weiss and Tony Voellm from the CosmosDB Security team.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/49202/",
+      "audioUrl": "https://content.rss.com/episodes/8411/49202/azsecpodcast/20200611_200429_0302b0b5d5389964b1ff373cb21ba6d9.mp3",
+      "duration": 2771
     },
     {
       "number": 3,
       "date": "May 27th, 2020",
       "title": "Azure Security Center",
-      "file": "Episode003.json"
+      "file": "Episode003.json",
+      "byline": "With Yuri Diogenes",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos and guest Yuri Diogenese.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/45855/",
+      "audioUrl": "https://content.rss.com/episodes/8411/45855/azsecpodcast/20200528_193547_255b69b57ef65f3054eb65da1da55a9f.mp3",
+      "duration": 1796
     },
     {
       "number": 2,
       "date": "May 13th, 2020",
       "title": "Container Security",
-      "file": "Episode002.json"
+      "file": "Episode002.json",
+      "byline": "With Michael Withrow",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos and guest Michael Withrow. In this episode Sarah chats to Michael Withrow about in-depth container security on Azure.",
+      "recording": "https://rss.com/podcasts/azsecpodcast/42739/",
+      "audioUrl": "https://content.rss.com/episodes/8411/42739/azsecpodcast/20200514_193352_1159747d5251cf780f4925c25766ed4b.mp3",
+      "duration": 2491
     },
     {
       "number": 1,
       "date": "April 30th, 2020",
       "title": "Hello, World!",
-      "file": "Episode001.json"
+      "file": "Episode001.json",
+      "byline": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
+      "summary": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos. In this episode, we introduce the hosts and discuss Azure Security Center's ability to scan containers for malware as well as...",
+      "recording": "https://rss.com/podcasts/azsecpodcast/39799/",
+      "audioUrl": "https://content.rss.com/episodes/8411/39799/azsecpodcast/20200502_233000_13e5a75c398256090df94b58e8099db7.mp3",
+      "duration": 2183
     }
   ]
 }

@@ -1,227 +1,339 @@
-document.addEventListener("DOMContentLoaded", function() {
+"use strict";
 
-   var container = document.getElementById("episodes-container");
-   if (!container) return;
+const menu = document.querySelector(".menu");
+menu.hidden = false;
+menu.addEventListener("click", () => {
+   menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
+});
 
-   var podcastTitle = "The Azure Security Podcast";
-   var episodesByNumber = {};
-   var fullEpisodesPromise = null;
+const listen = document.querySelector("#listen");
+if (listen) {
+   const dialog = document.createElement("dialog");
+   dialog.setAttribute("aria-label", "Subscribe to the podcast");
+   dialog.innerHTML = '<form method="dialog"><button aria-label="Close">×</button></form>';
+   const services = listen.cloneNode(true);
+   services.removeAttribute("id");
+   services.className = "services";
+   dialog.append(services);
+   document.body.append(dialog);
+   document.querySelector(".subscribe").addEventListener("click", event => {
+      event.preventDefault();
+      menu.setAttribute("aria-expanded", "false");
+      dialog.showModal();
+   });
+}
 
-   function padEpisodeNumber(n) {
-      return n >= 100 ? String(n).padStart(4, '0') : String(n).padStart(3, '0');
-   }
-
-   function getEpisodeFile(ep) {
-      return ep.file || ('Episode' + padEpisodeNumber(ep.number) + '.json');
-   }
-
-   function getEpisodePage(ep) {
-      return 'episodes/' + getEpisodeFile(ep).replace(/\.json$/i, '.html');
-   }
-
-   function toAttributeText(html) {
-      return html.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
-   }
-
-   function renderEpisode(ep) {
-      var n = ep.number;
-      var p = padEpisodeNumber(n);
-      var headingId = 'Ep' + p;
-      var anchorId = 'ep' + p;
-      var contentId = 'Content-' + headingId;
-
-      return '<article>'
-         + '<div class="row add-bottom">'
-         + '<div class="nine columns offset-2">'
-         + '<h3 class="Heading" id="' + headingId + '">'
-         + '<button type="button" class="EpisodeToggle" aria-expanded="false" aria-controls="' + contentId + '">'
-         + '&nbsp;<img id="ColExp-' + headingId + '" class="ColExpIcon" width="16" height="16" src="images/Expand.png" alt=""> '
-         + '<span style="font-weight:bold">Episode ' + n + '</span> - ' + ep.date + ' - [<span id="' + anchorId + '">' + ep.title + '</span>] '
-         + '</button>'
-         + '<a href="' + getEpisodePage(ep) + '" title="Link to episode ' + n + '" aria-label="Episode ' + n + ': ' + toAttributeText(ep.title) + '"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>'
-         + '</h3>'
-         + '<div class="EpisodeContent" id="' + contentId + '" hidden></div>'
-         + '</div></div></article>';
-   }
-
-   function scrollToHash() {
-      var hash = window.location.hash;
-      if (hash) {
-         var target = document.getElementById(hash.substring(1));
-         if (target) target.scrollIntoView();
-      }
-   }
-
-   function fetchJson(url) {
-      return fetch(url, { cache: "no-cache" }).then(function(r) {
-         if (!r.ok) throw new Error("HTTP " + r.status);
-         return r.json();
-      });
-   }
-
-   function loadFullEpisodes() {
-      if (!fullEpisodesPromise) {
-         fullEpisodesPromise = fetchJson("data/episodes.json").then(function(data) {
-            (data.episodes || []).forEach(function(ep) {
-               episodesByNumber[ep.number] = ep;
-            });
-            return data.episodes || [];
-         });
-      }
-
-      return fullEpisodesPromise;
-   }
-
-   function loadEpisode(ep) {
-      if (ep.contentHtml) return Promise.resolve(ep);
-      if (ep.loadPromise) return ep.loadPromise;
-
-      ep.loadPromise = fetchJson("data/" + getEpisodeFile(ep))
-         .then(function(fullEpisode) {
-            episodesByNumber[fullEpisode.number] = fullEpisode;
-            ep.contentHtml = fullEpisode.contentHtml;
-            return ep;
-         })
-         .catch(function(err) {
-            console.warn("Falling back to episodes.json for episode " + ep.number + ":", err);
-            return loadFullEpisodes().then(function() {
-               var fullEpisode = episodesByNumber[ep.number];
-               if (!fullEpisode || !fullEpisode.contentHtml) {
-                  throw new Error("Episode " + ep.number + " content was not found.");
-               }
-
-               ep.contentHtml = fullEpisode.contentHtml;
-               return ep;
-            });
-         });
-
-      return ep.loadPromise;
-   }
-
-   function getEpisodeFromHeading(h3) {
-      var number = parseInt(h3.id.replace(/^Ep/, ''), 10);
-      return episodesByNumber[number];
-   }
-
-   function updatePageTitle() {
-      var title = podcastTitle;
-      var hash = window.location.hash;
-
-      if (hash) {
-         var target = document.getElementById(hash.substring(1));
-         var heading = target && target.closest("h3.Heading");
-         var ep = heading && getEpisodeFromHeading(heading);
-         if (ep) title += " - Episode " + ep.number + " - " + ep.title;
-      }
-
-      document.title = title;
-
-      var openGraphTitle = document.querySelector('meta[property="og:title"]');
-      var twitterTitle = document.querySelector('meta[name="twitter:title"]');
-      if (openGraphTitle) openGraphTitle.setAttribute("content", title);
-      if (twitterTitle) twitterTitle.setAttribute("content", title);
-   }
-
-   function openEpisode(h3) {
-      var content = document.getElementById("Content-" + h3.id);
-      var icon = document.getElementById("ColExp-" + h3.id);
-      var toggle = h3.querySelector("button.EpisodeToggle");
-      var ep = getEpisodeFromHeading(h3);
-      if (!content || !ep) return Promise.resolve();
-
-      if (toggle) toggle.setAttribute("aria-expanded", "true");
-
-      if (content.dataset.loaded === "true") {
-         content.hidden = false;
-         if (icon) icon.src = "images/Collapse.png";
-         return Promise.resolve();
-      }
-
-      content.innerHTML = '<p>Loading episode...</p>';
-      content.hidden = false;
-      if (icon) icon.src = "images/Collapse.png";
-
-      return loadEpisode(ep)
-         .then(function(fullEpisode) {
-            content.innerHTML = fullEpisode.contentHtml;
-            content.dataset.loaded = "true";
-
-            var iframe = content.querySelector('iframe');
-            if (iframe && h3 === container.querySelector('h3.Heading')) {
-               iframe.removeAttribute('loading');
-            }
-         })
-         .catch(function(err) {
-            console.error("Failed to load episode:", err);
-            content.innerHTML = '<p>Failed to load this episode. Please refresh.</p>';
-         });
-   }
-
-   function closeEpisode(h3) {
-      var content = document.getElementById("Content-" + h3.id);
-      var icon = document.getElementById("ColExp-" + h3.id);
-      var toggle = h3.querySelector("button.EpisodeToggle");
-      if (content) content.hidden = true;
-      if (icon) icon.src = "images/Expand.png";
-      if (toggle) toggle.setAttribute("aria-expanded", "false");
-   }
-
-   function getInitialHeading() {
-      var hash = window.location.hash;
-      if (hash) {
-         var target = document.getElementById(hash.substring(1));
-         if (target) {
-            var heading = target.closest("h3.Heading");
-            if (heading) return heading;
+function shareEpisode(button, url, title) {
+   button.hidden = false;
+   button.addEventListener("click", async () => {
+      if (navigator.share) {
+         try {
+            await navigator.share({ title, url });
+            return;
+         } catch (error) {
+            if (error.name === "AbortError") return;
+            console.warn("Sharing failed. Trying clipboard instead.", error);
          }
       }
-
-      return container.querySelector("h3.Heading");
-   }
-
-   // Event delegation: single listener handles all expand/collapse clicks
-   container.addEventListener("click", function(e) {
-      var toggle = e.target.closest("button.EpisodeToggle");
-      if (!toggle) return;
-
-      var h3 = toggle.closest("h3.Heading");
-      var content = document.getElementById("Content-" + h3.id);
-      if (!content) return;
-
-      if (content.hidden) {
-         openEpisode(h3);
-      } else {
-         closeEpisode(h3);
+      try {
+         await navigator.clipboard.writeText(url);
+         const label = button.textContent;
+         button.textContent = "Link copied";
+         button.disabled = true;
+         setTimeout(() => {
+            button.textContent = label;
+            button.disabled = false;
+         }, 2000);
+      } catch (error) {
+         console.warn("Could not copy episode link.", error);
+         window.prompt("Copy this episode link:", url);
       }
    });
+}
 
-   fetchJson("data/episodes-index.json")
-      .catch(function(err) {
-         console.warn("Falling back to full episodes list:", err);
-         return loadFullEpisodes().then(function(episodes) {
-            return { episodes: episodes };
-         });
-      })
-      .then(function(data) {
-         var episodes = data.episodes || [];
-         if (episodes.length === 0) return;
+function clock(seconds) {
+   return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+}
 
-         episodes.forEach(function(ep) {
-            episodesByNumber[ep.number] = ep;
-         });
+let playing;
 
-         container.innerHTML = episodes.map(renderEpisode).join('\n');
-         updatePageTitle();
+function setupPlayer(audio, play, recording) {
+   const controls = document.createElement("div");
+   controls.className = "player";
+   controls.innerHTML = `
+      <button type="button" class="skip" aria-label="Back 15 seconds">↶<small>15</small></button>
+      <button type="button" class="skip" aria-label="Forward 15 seconds">↷<small>15</small></button>
+      <span class="elapsed"></span>
+      <div class="timeline">
+         <div class="wave" aria-hidden="true"></div>
+         <input type="range" min="0" value="0" aria-label="Playback position">
+      </div>
+      <span class="total"></span>
+      <button type="button" class="speed" aria-label="Playback speed: 1×">1×</button>
+      <button type="button" class="mute" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>`;
+   if (!play) {
+      play = document.createElement("button");
+      play.className = "play";
+      controls.prepend(play);
+      play.addEventListener("click", togglePlayback);
+   }
 
-         var initialHeading = getInitialHeading();
-         if (initialHeading) {
-            openEpisode(initialHeading).then(scrollToHash);
-         }
-      })
-      .catch(function(err) {
-         console.error("Failed to load episodes:", err);
-         container.innerHTML = '<div class="row add-bottom"><div class="nine columns offset-2"><p>Failed to load episodes. Please refresh.</p></div></div>';
-      });
+   const elapsed = controls.querySelector(".elapsed");
+   const total = controls.querySelector(".total");
+   const seek = controls.querySelector("input");
+   const wave = controls.querySelector(".wave");
+   const speed = controls.querySelector(".speed");
+   const mute = controls.querySelector(".mute");
+   const skips = controls.querySelectorAll(".skip");
+   const status = document.createElement("p");
+   status.setAttribute("role", "status");
+   audio.after(controls, status);
+   audio.controls = false;
 
-   window.addEventListener("hashchange", updatePageTitle);
-});
+   // Decorative bars; only the played portion reflects the recording.
+   for (let i = 0; i < 100; i++) {
+      const bar = document.createElement("span");
+      bar.style.setProperty("--start", i + "%");
+      bar.style.height = 12 + Math.abs(Math.sin(i * 4.3) * Math.cos(i * 0.35)) * 88 + "%";
+      wave.append(bar);
+   }
+
+   function updatePlay() {
+      play.classList.toggle("playing", !audio.paused);
+      play.setAttribute("aria-label", (audio.paused ? "Play " : "Pause ") + audio.getAttribute("aria-label"));
+   }
+
+   function updateTime() {
+      const duration = Number.isFinite(audio.duration) ? audio.duration : Number(audio.dataset.duration);
+      elapsed.textContent = clock(audio.currentTime);
+      total.textContent = clock(duration);
+      seek.max = Math.ceil(duration);
+      seek.value = audio.currentTime;
+      seek.setAttribute("aria-valuetext", `${elapsed.textContent} of ${total.textContent}`);
+      wave.style.setProperty("--played", `${100 * audio.currentTime / duration}%`);
+   }
+
+   function failure() {
+      status.textContent = "Audio unavailable. ";
+      const link = document.createElement("a");
+      link.href = recording;
+      link.textContent = "Listen on RSS.com ↗";
+      status.append(link);
+      updatePlay();
+   }
+
+   audio.addEventListener("error", failure);
+   audio.addEventListener("play", () => {
+      if (playing && playing !== audio) playing.pause();
+      playing = audio;
+      status.textContent = "";
+      updatePlay();
+   });
+   audio.addEventListener("pause", updatePlay);
+   audio.addEventListener("timeupdate", updateTime);
+   audio.addEventListener("durationchange", updateTime);
+   async function togglePlayback() {
+      if (!audio.paused) return audio.pause();
+      try {
+         if (audio.error) audio.load();
+         await audio.play();
+      } catch (error) {
+         if (error.name !== "AbortError") failure();
+      }
+   }
+
+   function jump(position) {
+      if (!audio.readyState) audio.preload = "metadata";
+      audio.currentTime = Math.min(position, audio.duration || Number(audio.dataset.duration));
+      updateTime();
+   }
+   seek.addEventListener("input", () => jump(seek.valueAsNumber));
+   skips[0].addEventListener("click", () => jump(Math.max(0, audio.currentTime - 15)));
+   skips[1].addEventListener("click", () => jump(audio.currentTime + 15));
+   speed.addEventListener("click", () => {
+      audio.playbackRate = audio.playbackRate >= 2 ? 0.75 : audio.playbackRate + 0.25;
+      speed.textContent = audio.playbackRate + "×";
+      speed.setAttribute("aria-label", "Playback speed: " + speed.textContent);
+   });
+   mute.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      mute.setAttribute("aria-label", audio.muted ? "Unmute" : "Mute");
+      mute.firstElementChild.className = "fa-solid " + (audio.muted ? "fa-volume-xmark" : "fa-volume-high");
+   });
+   updatePlay();
+   updateTime();
+   return togglePlayback;
+}
+
+const detail = document.querySelector(".episode");
+if (detail) {
+   const audio = detail.querySelector("audio");
+   const recording = detail.querySelector(".recording");
+   if (audio) {
+      setupPlayer(audio, null, recording.href);
+      recording.hidden = true;
+   }
+   shareEpisode(detail.querySelector(".share"), document.querySelector('link[rel="canonical"]').href, document.title);
+}
+
+const topics = {
+   AI: /\b(?:AI|artificial intelligence|machine learning|copilot|LLMs?|GPT|agentic|generative AI)\b/i,
+   Cryptography: /\b(?:crypto\w*|PQC|quantum|encryption|encrypted|TLS|key vault|certificates?|SSL)\b/i,
+   Identity: /\b(?:identit(?:y|ies)|entra|azure ad|active directory|authentication|passwordless|MFA|RBAC)\b/i,
+   "Zero Trust": /\bzero[- ]trust\b/i
+};
+
+function createRow(ep, latest) {
+   const row = document.querySelector("#row").content.firstElementChild.cloneNode(true);
+   const id = ep.file.slice("Episode".length, -".json".length);
+   row.id = "Ep" + id;
+   const title = row.querySelector("h2 a");
+   title.id = "ep" + id;
+   title.href = new URL("episodes/" + ep.file.replace(/\.json$/, ".html"), document.baseURI).href;
+   title.textContent = ep.title;
+   row.querySelector(".meta b").textContent = "EP " + ep.number;
+   row.querySelector("time").textContent = ep.date.replace(/(\d+)(?:st|nd|rd|th)\b/, "$1").replace(/\b([A-Z][a-z]{2})[a-z]+/, "$1");
+   const runtime = row.querySelector(".runtime");
+   if (ep.duration) runtime.textContent = clock(ep.duration);
+   else runtime.remove();
+   if (latest) {
+      const flag = document.createElement("span");
+      flag.className = "flag";
+      flag.textContent = "Latest";
+      row.querySelector(".meta").append(flag);
+   }
+   row.querySelector(".info p").textContent = ep.byline || "";
+   const drawer = row.querySelector(".drawer");
+   drawer.id = "Content-" + row.id;
+   drawer.querySelector("p").textContent = ep.teaser || ep.summary;
+   drawer.querySelector(".more").href = title.href;
+   const transcript = drawer.querySelector(".transcript");
+   if (ep.transcript) transcript.href = ep.transcript;
+   else transcript.remove();
+   shareEpisode(drawer.querySelector(".share"), title.href, ep.title);
+
+   const toggle = row.querySelector(".toggle");
+   toggle.setAttribute("aria-controls", drawer.id);
+   toggle.setAttribute("aria-label", "Details for episode " + ep.number);
+   const play = row.querySelector(".play");
+   play.setAttribute("aria-label", "Play episode " + ep.number);
+   let audio;
+   let togglePlayback;
+   function expand(open) {
+      toggle.setAttribute("aria-expanded", open);
+      drawer.hidden = !open;
+      if (!open) {
+         audio?.pause();
+      } else if (!audio && ep.audioUrl) {
+         audio = document.createElement("audio");
+         audio.preload = "none";
+         audio.src = ep.audioUrl;
+         audio.dataset.duration = ep.duration;
+         audio.setAttribute("aria-label", "episode " + ep.number);
+         drawer.querySelector(".actions").before(audio);
+         togglePlayback = setupPlayer(audio, play, ep.recording);
+      }
+   }
+   toggle.addEventListener("click", () => expand(drawer.hidden));
+   play.addEventListener("click", () => {
+      if (!ep.audioUrl) {
+         window.location.assign(title.href);
+         return;
+      }
+      expand(true);
+      togglePlayback();
+   });
+   const text = `${ep.number} ${ep.title} ${ep.byline || ""} ${ep.summary || ""} ${ep.teaser || ""}`;
+   return { row, expand, text: text.toLowerCase(), title: ep.title, number: ep.number };
+}
+
+async function fetchEpisodes(file) {
+   const response = await fetch("data/" + file, { cache: "no-cache" });
+   if (!response.ok) throw new Error(`Library request failed: ${response.status}`);
+   const { episodes } = await response.json();
+   if (!episodes?.length) throw new Error("No episodes in the library index.");
+   return episodes;
+}
+
+async function loadLibrary(container) {
+   let episodes;
+   try {
+      episodes = await fetchEpisodes("episodes-index.json");
+   } catch (error) {
+      console.warn("Library index unavailable. Loading full episode data.", error);
+      episodes = await fetchEpisodes("episodes.json");
+      for (const ep of episodes) {
+         ep.file = `Episode${String(ep.number).padStart(ep.number >= 100 ? 4 : 3, "0")}.json`;
+         ep.byline = ep.guests?.length ? "With " + ep.guests.map(guest => guest.name).join(" and ") : ep.hosts;
+         ep.summary = ep.title;
+         const id = ep.contentHtml.match(/rss\.com\/(?:podcasts\/)?azsecpodcast\/(\d+)/)?.[1];
+         ep.recording = id ? `https://rss.com/podcasts/azsecpodcast/${id}/` : "episodes/";
+         if (id && ep.hasTranscript) ep.transcript = ep.recording + "#transcript";
+      }
+   }
+   const rows = episodes.map((ep, i) => createRow(ep, i === 0));
+   container.replaceChildren(...rows.map(item => item.row));
+   const tools = document.querySelector("#tools");
+   tools.hidden = false;
+   const search = tools.querySelector("input");
+   const sort = tools.querySelector("select");
+   const filters = tools.querySelectorAll("button");
+   const results = document.querySelector("#results");
+   const count = document.querySelector("#count");
+   let topic;
+
+   function filter() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      let visible = 0;
+      for (const { row, text } of rows) {
+         row.hidden = (topic && !topic.test(text)) || !terms.every(term => text.includes(term));
+         if (row.hidden) row.querySelector("audio")?.pause();
+         else visible++;
+      }
+      count.textContent = visible;
+      results.textContent = visible ? "" : "No episodes found. Try another search or choose All.";
+   }
+   filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(other => other.setAttribute("aria-pressed", other === button));
+      topic = topics[button.textContent];
+      filter();
+   }));
+   search.addEventListener("input", filter);
+   sort.addEventListener("change", () => {
+      const ordered = sort.value === "oldest" ? [...rows].reverse() : rows;
+      for (const { row } of ordered) {
+         if (container.moveBefore) container.moveBefore(row, null);
+         else container.append(row);
+      }
+   });
+   document.addEventListener("keydown", event => {
+      if (event.key === "/" && !event.ctrlKey && !event.altKey && !event.metaKey && event.target !== search) {
+         event.preventDefault();
+         search.focus();
+      }
+   });
+   filter();
+   const siteTitle = document.title;
+   function openHash() {
+      const id = location.hash.match(/^#ep(\d+)$/i);
+      const item = id && rows.find(entry => entry.number === Number(id[1]));
+      document.title = item ? `${siteTitle} - Episode ${item.number} - ${item.title}` : siteTitle;
+      if (!item) return;
+      if (item.row.hidden) {
+         search.value = "";
+         filters[0].click();
+      }
+      item.expand(true);
+      item.row.scrollIntoView();
+   }
+   window.addEventListener("hashchange", openHash);
+   openHash();
+}
+
+const container = document.querySelector("#episodes-container");
+if (container) {
+   loadLibrary(container).catch(error => {
+      console.error("Unable to load episode library.", error);
+      document.querySelector("#results").textContent = "The interactive library is unavailable.";
+   });
+}

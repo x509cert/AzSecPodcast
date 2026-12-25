@@ -12,7 +12,7 @@
     <meta property="og:description" content="Meet The Azure Security Podcast hosts Michael Howard and Mark Simos, and alumni Sarah Young and Gladys Rodriguez.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/bios.html">
-    <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+    <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
     <meta property="og:image:alt" content="The Azure Security Podcast logo">
 
     <!-- Twitter Card -->
@@ -20,7 +20,7 @@
     <meta name="twitter:site" content="@AzureSecPod">
     <meta name="twitter:title" content="Meet the Hosts - The Azure Security Podcast">
     <meta name="twitter:description" content="Meet The Azure Security Podcast hosts Michael Howard and Mark Simos, and alumni Sarah Young and Gladys Rodriguez.">
-    <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+    <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
     <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
 
     <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/bios.html">
@@ -42,32 +42,29 @@
     </script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/styles.css?v=10">
+    <script src="ui.js?v=10" defer></script>
 	<link rel="shortcut icon" href="images/favicon-aznew.ico" >
 </head>
 
 <body>
-   <!-- HEADER - DON'T TOUCH -->
-   <section id="hero">
-	   <div class="row">
-		   <div class="twelve columns">
-			   <div class="hero-text">
-				   <h1 class="responsive-headline">
-                    The Azure Security Podcast Hosts
-                        <br><br><br>
-                    </h1>
-				   <p>
-               </p>
-            </div>
-		   </div>
-	   </div>
-   </section>
-   <!-- Header end-->
-
-   <section id="styles" style="padding: 90px 0 72px; background: #fff;">
-
-    <div class="row add-bottom">
-       <div class="nine columns add-bottom offset-2">
+   <header class="wrap">
+      <a class="brand" href="./">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a href="./">Episodes</a>
+         <a aria-current="page" href="bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="./#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro"><a href="./">← Episode library</a></div>
+      </aside>
+      <div class="hosts">
+        <h1>Meet the hosts</h1>
         <section id="current" aria-labelledby="current-heading">
         <h2 id="current-heading">Current</h2>
         <details class="person-bio" name="bios" id="michael-howard">
@@ -175,8 +172,7 @@
         </details>
         </section>
         <p><a href="./">Podcast home</a> &middot; <a href="episodes/">All episodes</a></p>
-       </div>
-    </div>
-    </section>
+      </div>
+   </main>
     </body>
 </html>

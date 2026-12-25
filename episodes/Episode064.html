@@ -10,81 +10,88 @@
    <meta property="og:description" content="Michael talks with guest Andreas Wolter about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place!">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode064.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 64: SQL Server Permission Model - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael talks with guest Andreas Wolter about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place!">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode064.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"SQL Server Permission Model","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode064.html","episodeNumber":64,"description":"Michael talks with guest Andreas Wolter about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place!","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2022-10-14","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/656745"},"sameAs":"https://rss.com/podcasts/azsecpodcast/656745/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"SQL Server Permission Model","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode064.html","episodeNumber":64,"description":"Michael talks with guest Andreas Wolter about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place!","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2022-10-14","sameAs":"https://rss.com/podcasts/azsecpodcast/656745/","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/656745","contentUrl":"https://content.rss.com/episodes/8411/656745/azsecpodcast/2022_10_15_00_42_59_1c29b7cc-c940-4175-b9ff-908a1e62fa6f.mp3","duration":"PT2775S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 64</span> - <time datetime="2022-10-14">October 14th, 2022</time> - [SQL Server Permission Model]
-                     <a href="../#ep064" aria-label="View episode 64 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-In this episode Michael talks with guest Andreas Wolter&nbsp;
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep064">← All episodes</a>
+         <div class="meta"><b>Episode 64</b><time datetime="2022-10-14">Oct 14, 2022</time><span>46:15</span></div>
+         <h1>SQL Server Permission Model</h1>
+         <p class="byline">With <a href="https://www.linkedin.com/in/andreaswolter/">Andreas Wolter <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/656745/azsecpodcast/2022_10_15_00_42_59_1c29b7cc-c940-4175-b9ff-908a1e62fa6f.mp3" data-duration="2775" aria-label="Episode 64"></audio>
+         <div class="actions">
+            <a class="transcript" href="https://rss.com/podcasts/azsecpodcast/656745/#transcript">Transcript ↗</a>
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/656745/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            In this episode Michael talks with guest Andreas Wolter&nbsp;
                         (
                            <a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/andreaswolter/'><i class="fa-brands fa-linkedin"></i></a>
                            <a target="_blank" rel="noreferrer" href='https://twitter.com/AndreasWolter'><i class="fa-brands fa-x-twitter"></i></a>
-                        ) 
+                        )
                         about SQL Server and Azure SQL Database permissions. If you have never gotten your head around SQL Server permissions, you came to right place! Andreas and Michael are colleagues in the Azure Data Platform.
-      
-                        <br><br>
-      
-                        <!-- Insert episode info from rss.com into NNNNNN and TTTTTT which is the episode number and the title -->
-                        <span class="podcast-player-wrap">
-                     <a class="podcast-home" href="https://azuresecuritypodcast.azurewebsites.net/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
-                     <a class="podcast-feed" href="https://media.rss.com/azsecpodcast/feed.xml" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
-                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/656745?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/656745/">SQLPerm</a></iframe>
-                  </span>
-      
-                        <h5>Links</h5> 
-                        <!-- Links to news articles -->
+
+
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><!-- Links to news articles -->
                         <ul>
-                           <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/656745/'>Transcript <i class="fa-solid fa-pencil"></i></a></li>
+
                            <li><a target="_blank" rel="noreferrer" href="https://techcommunity.microsoft.com/t5/azure-sql-blog/security-the-principle-of-least-privilege-polp/ba-p/2067390">Security: The Principle of Least Privilege (POLP)</a></li>
                            <li><a target="_blank" rel="noreferrer" href="https://techcommunity.microsoft.com/t5/azure-sql-blog/private-preview-controlling-access-to-azure-sql-at-scale-with/ba-p/2945491">Private Preview: controlling access to Azure SQL at scale with policies in Purview</a></li>
                            <li><a target="_blank" rel="noreferrer" href="https://techcommunity.microsoft.com/t5/azure-sql-blog/new-granular-permissions-for-sql-server-2022-and-azure-sql-to/ba-p/3607622">New granular permissions for SQL Server 2022 and Azure SQL to improve adherence with PoLP </a></li>
                            <li><a target="_blank" rel="noreferrer" href="https://techcommunity.microsoft.com/t5/azure-sql-blog/revamped-sql-permission-system-for-principle-of-least-privilege/ba-p/3639399">Revamped SQL Permission system for Principle of Least Privilege and external policies – internals</a></li>
                            <li><a target="_blank" rel="noreferrer" href="http://andreas-wolter.com/en/schema-design-for-sql-server-recommendations-for-schema-design-with-security-in-mind/">Schema-design for SQL Server: recommendations for Schema design with security in mind                     </a></li>
                            <li><a target="_blank" rel="noreferrer" href="https://learn.microsoft.com/en-us/sql/relational-databases/tutorial-ownership-chains-and-context-switching?view=sql-server-ver16">Tutorial: Ownership Chains and Context Switching</a></li>
-      
-                        </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode063.html">&larr; Episode 63: Entra Permissions Management</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode065.html">Episode 65: Microsoft Defender for Threat Intelligence &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+
+                        </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode063.html">&larr; Episode 63: Entra Permissions Management</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode065.html">Episode 65: Microsoft Defender for Threat Intelligence &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>

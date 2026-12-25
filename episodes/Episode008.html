@@ -10,45 +10,64 @@
    <meta property="og:description" content="Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Randy Campbell a Principal Consultant at Microsoft with a long history working in networking on Azure.">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode008.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 8: Azure Network Isolation - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Randy Campbell a Principal Consultant at Microsoft with a long history working in networking on Azure.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode008.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Azure Network Isolation","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode008.html","episodeNumber":8,"description":"Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Randy Campbell a Principal Consultant at Microsoft with a long history working in networking on Azure.","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2020-08-05","sameAs":"https://rss.com/podcasts/azsecpodcast/63940/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Azure Network Isolation","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode008.html","episodeNumber":8,"description":"Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Randy Campbell a Principal Consultant at Microsoft with a long history working in networking on Azure.","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2020-08-05","sameAs":"https://rss.com/podcasts/azsecpodcast/63940/","associatedMedia":{"@type":"AudioObject","contentUrl":"https://content.rss.com/episodes/8411/63940/azsecpodcast/20200807_201620_76adaac3e3d023fd74ae0ad96775133e.mp3","duration":"PT1736S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 8</span> - <time datetime="2020-08-05">August 5th, 2020</time> - [Azure Network Isolation]
-                     <a href="../#ep008" aria-label="View episode 8 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest 
-               Randy Campbell &nbsp;(<a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/randy-campbell-7831226/'><i class="fa-brands fa-linkedin"></i></a>) 
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep008">← All episodes</a>
+         <div class="meta"><b>Episode 8</b><time datetime="2020-08-05">Aug 5, 2020</time><span>28:56</span></div>
+         <h1>Azure Network Isolation</h1>
+         <p class="byline">With <a href="https://www.linkedin.com/in/randy-campbell-7831226/">Randy Campbell <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/63940/azsecpodcast/20200807_201620_76adaac3e3d023fd74ae0ad96775133e.mp3" data-duration="1736" aria-label="Episode 8"></audio>
+         <div class="actions">
+
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/63940/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest
+               Randy Campbell &nbsp;(<a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/randy-campbell-7831226/'><i class="fa-brands fa-linkedin"></i></a>)
                a Principal Consultant at Microsoft with a long history working in networking on Azure.
 
                <br>
@@ -56,10 +75,9 @@ Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest
                Michael then talks to Randy about the history of network isolation in Azure, as well as some DNS gotchas when using private endpoints.
 
                <br><br><span>If your job has been affected by COVID-19, or you know someone who has been affected, please go to the Microsoft JobSeeker link below.</span>
-               <br><br>
 
-               <h5>Links</h5> 
-               <ul>
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><ul>
                   <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/63940'>Episode 8 recording</a>&nbsp;&nbsp;<i class="fa-solid fa-rss"></i></li>
                   <li><a target="_blank" rel="noreferrer" href='https://techcommunity.microsoft.com/t5/microsoft-security-and/announcing-public-preview-of-double-key-encryption-for-microsoft/ba-p/1534451'>Double Key Encryption for Microsoft 365</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/azure-active-directory-registration-service-is-ending-support-for-tls-10-and-11/'>Azure Active Directory Registration Service is ending support for TLS 1.0 and 1.1</a></li>
@@ -74,17 +92,13 @@ Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest
                   <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview'>Virtual Network service endpoints</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview'>Virtual network service endpoint policies for Azure Storage</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-dns'>IMPORTANT: Azure Private Endpoint DNS configuration</a></li>
-               </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode007.html">&larr; Episode 7: Identity</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode009.html">Episode 9: Cybersecurity Maturity Model Certification &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+               </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode007.html">&larr; Episode 7: Identity</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode009.html">Episode 9: Cybersecurity Maturity Model Certification &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>

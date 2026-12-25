@@ -10,65 +10,79 @@
    <meta property="og:description" content="Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf about Azure Sentinel.">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode021.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 21: Azure Sentinel - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf about Azure Sentinel.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode021.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Azure Sentinel","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode021.html","episodeNumber":21,"description":"Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf about Azure Sentinel.","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2021-02-03","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/133124"},"sameAs":"https://rss.com/podcasts/azsecpodcast/133124/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Azure Sentinel","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode021.html","episodeNumber":21,"description":"Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf about Azure Sentinel.","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2021-02-03","sameAs":"https://rss.com/podcasts/azsecpodcast/133124/","associatedMedia":{"@type":"AudioObject","embedUrl":"https://player.rss.com/azsecpodcast/133124","contentUrl":"https://content.rss.com/episodes/8411/133124/azsecpodcast/20210208_170306_ff1513216a96f6bdd5b7f1d0540a3711.mp3","duration":"PT3202S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 21</span> - <time datetime="2021-02-03">February 3rd, 2021</time> - [Azure Sentinel]
-                     <a href="../#ep021" aria-label="View episode 21 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-In this episode Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf&nbsp;
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep021">← All episodes</a>
+         <div class="meta"><b>Episode 21</b><time datetime="2021-02-03">Feb 3, 2021</time><span>53:22</span></div>
+         <h1>Azure Sentinel</h1>
+         <p class="byline">With <a href="https://www.linkedin.com/in/oshezaf/">Ofer Shezaf <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/133124/azsecpodcast/20210208_170306_ff1513216a96f6bdd5b7f1d0540a3711.mp3" data-duration="3202" aria-label="Episode 21"></audio>
+         <div class="actions">
+            <a class="transcript" href="https://rss.com/podcasts/azsecpodcast/133124/#transcript">Transcript ↗</a>
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/133124/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            In this episode Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf&nbsp;
                   (
                      <a target="_blank" rel="noreferrer" href='https://www.linkedin.com/in/oshezaf/'><i class="fa-brands fa-linkedin"></i></a>
-                  ) 
-                  about Azure Sentinel. Ofer is a Principal Product Manage in the Azure Sentinel team and has years of experience building 
+                  )
+                  about Azure Sentinel. Ofer is a Principal Product Manage in the Azure Sentinel team and has years of experience building
                   Security Information and Events Management (SIEM) systems.
-                  Ofer also discusses the history of Azure Sentinel and shares some of his insightful philosophies about SIEMs. 
+                  Ofer also discusses the history of Azure Sentinel and shares some of his insightful philosophies about SIEMs.
                   <b>Make sure you stick around for his fascinating Final Thoughts.</b>
 
                   <br>
-                  We also discuss Azure Security news for the following services: Azure Security Center, HDInsight, Azure Attestation and IaaS SQL Server using Secure Enclaves.  
+                  We also discuss Azure Security news for the following services: Azure Security Center, HDInsight, Azure Attestation and IaaS SQL Server using Secure Enclaves.
                   Gladys covers some of the material she learned this week about Privileged Access Workstations (PAWs), especially in light of Solorigate. PAWs are not just for tier-0 admins, but also for developers.
                   Mark covers Azure Security Benchmarks, extending threat and vulnerability management to macOS and shares details about Cybersecurity Maturity Model Certification (CMMC) Workbook.
-                  <br><br>
-                  <span class="podcast-player-wrap">
-                     <a class="podcast-home" href="https://azuresecuritypodcast.azurewebsites.net/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
-                     <a class="podcast-feed" href="https://media.rss.com/azsecpodcast/feed.xml" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
-                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/133124?theme=light" class="podcast-player" title="rss embed thingy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><a href="https://rss.com/podcasts/azsecpodcast/133124/">Azure Sentinel | RSS.com Podcasting</a></iframe>
-                  </span>
-                  <h5>Links</h5> 
-                  <ul>
-                     <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/133124/'>Transcript <i class="fa-solid fa-pencil"></i></a></li>
+
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><ul>
+
                      <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/azure-attestation/'>Microsoft Azure Attestation is now generally available</a></li>
                      <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/confidential-computing-using-always-encrypted-with-secure-enclaves-now-in-public-preview/'>Confidential computing using Always Encrypted with secure enclaves now in public preview</a></li>
                      <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/azure-hdinsight-extends-capabilities-for-encryption-of-data-in-transit-and-at-rest/'>Azure HDInsight extends capabilities for encryption of data in transit and at rest</a></li>
@@ -80,17 +94,13 @@ In this episode Michael, Sarah, Gladys and Mark talk with guest Ofer Shezaf&nbsp
                      <li><a target="_blank" rel="noreferrer" href='https://docs.microsoft.com/en-us/azure/sentinel/whats-new'>What's new in Azure Sentinel</a></li>
                      <li><a target="_blank" rel="noreferrer" href='https://techcommunity.microsoft.com/t5/azure-sentinel/bg-p/AzureSentinelBlog'>Azure Sentinel Blog</a></li>
                      <li><a target="_blank" rel="noreferrer" href='https://techcommunity.microsoft.com/t5/azure-sentinel/become-an-azure-sentinel-ninja-the-complete-level-400-training/ba-p/1246310'>Become an Azure Sentinel Ninja: The complete level 400 training</a></li>
-                  </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode020.html">&larr; Episode 20: An Inside look at Securing Azure</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode023.html">Episode 23: Network Security &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+                  </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode020.html">&larr; Episode 20: An Inside look at Securing Azure</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode023.html">Episode 23: Network Security &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>

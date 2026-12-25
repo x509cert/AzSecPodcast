@@ -10,63 +10,81 @@
    <meta property="og:description" content="Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black who is an Open Source Program Manager in the Confidential Computing group at Microsoft.">
    <meta property="og:type" content="article">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode012.html">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="Episode 12: Confidential Computing - The Azure Security Podcast">
    <meta name="twitter:description" content="Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black who is an Open Source Program Manager in the Confidential Computing group at Microsoft.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png">
    <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/episodes/Episode012.html">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-   <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=8">
+   <link rel="stylesheet" href="../css/styles.css?v=10">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Confidential Computing","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode012.html","episodeNumber":12,"description":"Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black who is an Open Source Program Manager in the Confidential Computing group at Microsoft.","image":"https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png","inLanguage":"en","datePublished":"2020-09-30","sameAs":"https://rss.com/podcasts/azsecpodcast/80509/","partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
+   <script src="../ui.js?v=10" defer></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Confidential Computing","url":"https://azuresecuritypodcast.azurewebsites.net/episodes/Episode012.html","episodeNumber":12,"description":"Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black who is an Open Source Program Manager in the Confidential Computing group at Microsoft.","image":"https://azuresecuritypodcast.azurewebsites.net/images/podcast-cover.png","inLanguage":"en","datePublished":"2020-09-30","sameAs":"https://rss.com/podcasts/azsecpodcast/80509/","associatedMedia":{"@type":"AudioObject","contentUrl":"https://content.rss.com/episodes/8411/80509/azsecpodcast/20201002_191816_1027db77e6c9a4c0f67de7a9d5b4e7f0.mp3","duration":"PT2211S"},"partOfSeries":{"@type":"PodcastSeries","@id":"https://azuresecuritypodcast.azurewebsites.net/#series","name":"The Azure Security Podcast","url":"https://azuresecuritypodcast.azurewebsites.net/","webFeed":"https://media.rss.com/azsecpodcast/feed.xml"}}</script>
 </head>
 <body>
-   <section id="hero">
-      <div class="row">
-         <div class="twelve columns">
-            <div class="hero-text">
-               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
-            </div>
+   <header class="wrap">
+      <a class="brand" href="../">The Azure Security Podcast</a>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+      <nav id="navigation" aria-label="Main">
+         <a aria-current="page" href="../">Episodes</a>
+         <a href="../bios.html">Hosts</a>
+         <a href="https://github.com/x509cert/AzSecPodcast">GitHub ↗</a>
+         <a class="subscribe" href="#listen">Subscribe ＋</a>
+      </nav>
+   </header>
+   <main class="wrap">
+      <aside>
+         <img class="cover" src="../images/podcast-cover.png" width="800" height="800" alt="The Azure Security Podcast">
+         <div class="intro">
+            <p>Microsoft cloud security, twice a month. Hosted by <strong>Michael Howard</strong> and <strong>Mark Simos</strong>.</p>
+            <a href="../bios.html">Meet the hosts &nbsp;→</a>
          </div>
-      </div>
-   </section>
-   <main>
-      <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h1 class="Heading">
-                     <span style="font-weight:bold">Episode 12</span> - <time datetime="2020-09-30">September 30th, 2020</time> - [Confidential Computing]
-                     <a href="../#ep012" aria-label="View episode 12 on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h1>
-                  <div class="EpisodeContent">
-Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black &nbsp;
+         <section id="listen">
+            <h2>Listen on</h2>
+            <a href="https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835"><i class="fa-solid fa-podcast"></i>Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK"><i class="fa-brands fa-spotify"></i>Spotify</a>
+            <a href="https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast"><i class="fa-brands fa-amazon"></i>Amazon Music</a>
+            <a href="https://media.rss.com/azsecpodcast/feed.xml"><i class="fa-solid fa-rss"></i>RSS feed</a>
+         </section>
+      </aside>
+      <article class="episode">
+         <a class="back" href="../#ep012">← All episodes</a>
+         <div class="meta"><b>Episode 12</b><time datetime="2020-09-30">Sep 30, 2020</time><span>36:51</span></div>
+         <h1>Confidential Computing</h1>
+         <p class="byline">With <strong>Aeva Black</strong></p>
+         <audio controls preload="none" src="https://content.rss.com/episodes/8411/80509/azsecpodcast/20201002_191816_1027db77e6c9a4c0f67de7a9d5b4e7f0.mp3" data-duration="2211" aria-label="Episode 12"></audio>
+         <div class="actions">
+
+            <button class="share" hidden>Share episode</button>
+            <a class="recording" href="https://rss.com/podcasts/azsecpodcast/80509/">Listen on RSS.com ↗</a>
+         </div>
+         <section class="notes">
+            <h2>Show notes</h2>
+            Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Black &nbsp;
                (
                   <a target="_blank" rel="noreferrer" href='https://twitter.com/aevavoom'><i class="fa-brands fa-x-twitter"></i></a>
-               ) 
+               )
                who is an Open Source Program Manager in the Confidential Computing group at Microsoft.
 
                <br>
-               In this episode we discuss current Azure security news for VMs, IoT, Azure Arc, Sentinel and more. Mark gives his analysis of the latest Microsoft Digital Defense Report 
-               and then Sarah and Michael talk to Aeva about the technology, benefits and future of Confidential Computing on Azure at various levels of the hardware and software stack.  
+               In this episode we discuss current Azure security news for VMs, IoT, Azure Arc, Sentinel and more. Mark gives his analysis of the latest Microsoft Digital Defense Report
+               and then Sarah and Michael talk to Aeva about the technology, benefits and future of Confidential Computing on Azure at various levels of the hardware and software stack.
                To be honest, Michael geeks out in this one... :)
                <br><br>
                If you're new to Confidential Computing on Azure, then you should listen to this episode because Aeva does a magnificent job laying out the <b>why</b> of Confidential Computing.
 
                <br><br>
-               <b>Aeva's bio</b> Aeva Black is a radically queer geek and lifelong student of the dharma, a Linux user since the mid '90s, and has been an advocate for Open Source since 2003. They pioneered the creation of the OpenStack Bare Metal Cloud project while working at HPE, and have contributed to projects such as MySQL, Ansible, and Kubernetes. Today, they are the Open Source Program Manager for the Azure Confidential Compute team, Azure’s representative to the Confidential Computing Consortium’s Outreach Committee, and a member of the Kubernetes Code of Conduct Committee. 
+               <b>Aeva's bio</b> Aeva Black is a radically queer geek and lifelong student of the dharma, a Linux user since the mid '90s, and has been an advocate for Open Source since 2003. They pioneered the creation of the OpenStack Bare Metal Cloud project while working at HPE, and have contributed to projects such as MySQL, Ansible, and Kubernetes. Today, they are the Open Source Program Manager for the Azure Confidential Compute team, Azure’s representative to the Confidential Computing Consortium’s Outreach Committee, and a member of the Kubernetes Code of Conduct Committee.
 
-               <br><br>
 
-               <h5>Links</h5> 
-               <ul>
+         </section>
+         <section class="resources"><h2>Links from the episode</h2><ul>
                   <li><a target="_blank" rel="noreferrer" href='https://rss.com/podcasts/azsecpodcast/80509/'>Episode 12 Recording</a>&nbsp;&nbsp;<i class="fa-solid fa-rss"></i></li>
                   <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/new-azure-dedicated-hosts-capabilities/'>New Azure Dedicated Hosts capabilities</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://azure.microsoft.com/en-us/updates/azure-backup-support-for-up-to-32-disks-is-now-generally-available/'>Azure Backup support for up to 32 disks is now generally available</a></li>
@@ -87,17 +105,13 @@ Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos with guest Aeva Bla
                   <li><a target="_blank" rel="noreferrer" href='https://en.wikipedia.org/wiki/Trusted_computing_base'>Trusted computing base</a></li>
                   <li><a target="_blank" rel="noreferrer" href='https://www.youtube.com/watch?v=4uZWm3OmxK0&feature=youtu.be'>Panel: Security Is Not A Unicorn... Jay Beale, Marlow Weston, Trupti Shiralkar, Aeva Black & Sarah Young</a></li>
 
-               </ul>
-                  </div>
-                  <nav class="episode-nav" aria-label="More episodes">
-                     <a rel="prev" href="Episode011.html">&larr; Episode 11: Microsoft Graph</a>
-                     <a href="./">All episodes</a>
-                     <a rel="next" href="Episode013.html">Episode 13: Azure Security News from Microsoft IGNITE 2020 &rarr;</a>
-                  </nav>
-               </div>
-            </div>
-         </article>
-      </section>
+               </ul></section>
+         <nav class="episode-nav" aria-label="More episodes">
+            <a rel="prev" href="Episode011.html">&larr; Episode 11: Microsoft Graph</a>
+            <a href="./">All episodes</a>
+            <a rel="next" href="Episode013.html">Episode 13: Azure Security News from Microsoft IGNITE 2020 &rarr;</a>
+         </nav>
+      </article>
    </main>
 </body>
 </html>
