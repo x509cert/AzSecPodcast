@@ -16,5 +16,8 @@
   "teaser": "What does Microsoft’s 2027 timeline mean for the move to post-quantum cryptography?",
   "audioUrl": "https://content.rss.com/episodes/8411/3458281/azsecpodcast/2026_12_22_15_14_43_0aae6c17-6b78-4878-8ad0-e60676150b7e.mp3",
   "duration": 1221,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography"
+  ]
 }

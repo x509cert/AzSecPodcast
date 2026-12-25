@@ -6,5 +6,8 @@
   "hosts": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
   "audioUrl": "https://content.rss.com/episodes/8411/443899/azsecpodcast/20220404_090448_05e86a02de799809c249e8f0c2220280.mp3",
   "duration": 2823,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Zero Trust"
+  ]
 }

@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1513747/azsecpodcast/2024_06_06_17_56_35_d8e9fbe8-8f41-41be-b9c2-0ca19bcfd4d0.mp3",
   "duration": 2388,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI"
+  ]
 }

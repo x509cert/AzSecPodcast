@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/373319/azsecpodcast/20220126_100108_838e1a5b553a611d151b08892ffdb3ef.mp3",
   "duration": 2179,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Zero Trust"
+  ]
 }

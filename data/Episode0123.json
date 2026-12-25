@@ -11,5 +11,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/2475840/azsecpodcast/2026_01_21_20_58_02_2dc09243-3f64-459d-9cfe-989d55c052cf.mp3",
   "duration": 2177,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI",
+    "Identity"
+  ]
 }

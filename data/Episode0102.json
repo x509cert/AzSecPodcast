@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1689814/azsecpodcast/2024_10_07_18_25_02_fd111ac7-9331-487d-9a33-36927e2ca66d.mp3",
   "duration": 2202,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity"
+  ]
 }

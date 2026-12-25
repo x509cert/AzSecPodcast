@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/3444868/azsecpodcast/2026_12_18_16_30_15_c5213dea-a4fe-4b97-b320-e447be9aa4c1.mp3",
   "duration": 2183,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI"
+  ]
 }

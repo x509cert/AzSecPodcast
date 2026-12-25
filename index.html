@@ -32,11 +32,11 @@
    <link rel="preload" href="images/podcast-cover.png" as="image">
 
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="css/styles.css?v=10">
+   <link rel="stylesheet" href="css/styles.css?v=11">
 
    <link rel="shortcut icon" href="images/favicon-aznew.ico" >
    
-   <script src="ui.js?v=11" defer></script>
+   <script src="ui.js?v=12" defer></script>
 
    <!-- Structured Data -->
    <script type="application/ld+json">
@@ -98,18 +98,20 @@
       </aside>
    <!-- End shared layout -->
       <section class="library">
-         <h1>Episode library<sup id="count"></sup></h1>
+         <div class="library-heading">
+            <h1>Episodes</h1>
+            <span id="count" role="status" aria-atomic="true"></span>
+         </div>
          <div id="tools" hidden>
             <label class="search">
                <input type="search" aria-label="Search titles, guests and topics" placeholder="Search titles, guests and topics" aria-keyshortcuts="/">
                <kbd>/</kbd>
             </label>
-            <div class="filters" role="group" aria-label="Filter by topic">
-               <button aria-pressed="true">All</button>
-               <button aria-pressed="false">AI</button>
-               <button aria-pressed="false">Cryptography</button>
-               <button aria-pressed="false">Identity</button>
-               <button aria-pressed="false">Zero Trust</button>
+            <div class="filters">
+               <span id="topic-label">Filter by topic</span>
+               <div id="topics" role="group" aria-labelledby="topic-label">
+                  <button aria-pressed="true">All</button>
+               </div>
                <select aria-label="Sort episodes">
                   <option value="newest">Newest first</option>
                   <option value="oldest">Oldest first</option>

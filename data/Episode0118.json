@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/2223654/azsecpodcast/2025_09_19_18_00_23_6b7f0664-25a3-42c4-8da6-b17e17bce259.mp3",
   "duration": 2011,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography"
+  ]
 }

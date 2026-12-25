@@ -15,5 +15,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/49202/azsecpodcast/20200611_200429_0302b0b5d5389964b1ff373cb21ba6d9.mp3",
   "duration": 2771,
-  "hasTranscript": false
+  "hasTranscript": false,
+  "topics": [
+    "Cryptography",
+    "Identity"
+  ]
 }

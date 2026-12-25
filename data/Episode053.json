@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/497207/azsecpodcast/20220524_010505_bb766ce092162a004de76a29295e14eb.mp3",
   "duration": 1491,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography"
+  ]
 }

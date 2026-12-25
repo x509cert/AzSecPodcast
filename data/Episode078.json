@@ -15,5 +15,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/978323/azsecpodcast/2023_06_02_17_12_31_945ccd0d-ccc0-4c05-8cb7-4085f09bcb78.mp3",
   "duration": 1933,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity"
+  ]
 }

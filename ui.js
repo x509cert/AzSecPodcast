@@ -176,13 +176,6 @@ if (detail) {
    shareEpisode(detail.querySelector(".share"), document.querySelector('link[rel="canonical"]').href, document.title);
 }
 
-const topics = {
-   AI: /\b(?:AI|artificial intelligence|machine learning|copilot|LLMs?|GPT|agentic|generative AI)\b/i,
-   Cryptography: /\b(?:crypto\w*|PQC|quantum|encryption|encrypted|TLS|key vault|certificates?|SSL)\b/i,
-   Identity: /\b(?:identit(?:y|ies)|entra|azure ad|active directory|authentication|passwordless|MFA|RBAC)\b/i,
-   "Zero Trust": /\bzero[- ]trust\b/i
-};
-
 function createRow(ep, latest) {
    const row = document.querySelector("#row").content.firstElementChild.cloneNode(true);
    const id = ep.file.slice("Episode".length, -".json".length);
@@ -250,8 +243,9 @@ function createRow(ep, latest) {
       expand(true);
       togglePlayback();
    });
-   const text = `${ep.number} ${ep.title} ${ep.byline || ""} ${ep.summary || ""} ${ep.teaser || ""}`;
-   return { row, expand, text: text.toLowerCase(), title: ep.title, number: ep.number };
+   const topics = ep.topics || [];
+   const text = [ep.number, ep.title, ep.byline, ep.summary, ep.teaser, ...topics].join(" ");
+   return { row, expand, topics, text: text.toLowerCase(), title: ep.title, number: ep.number };
 }
 
 async function fetchEpisodes(file) {
@@ -288,25 +282,34 @@ async function loadLibrary(container) {
    tools.hidden = false;
    const search = tools.querySelector("input");
    const sort = tools.querySelector("select");
-   const filters = tools.querySelectorAll("button");
+   const group = tools.querySelector("#topics");
+   const topics = new Set(rows.flatMap(item => item.topics));
+   for (const name of [...topics].sort()) {
+      const button = document.createElement("button");
+      button.value = name;
+      button.textContent = name;
+      button.setAttribute("aria-pressed", "false");
+      group.append(button);
+   }
+   const filters = group.querySelectorAll("button");
    const results = document.querySelector("#results");
    const count = document.querySelector("#count");
-   let topic;
+   let topic = "";
 
    function filter() {
-      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      const terms = search.value.toLowerCase().match(/\S+/g) || [];
       let visible = 0;
-      for (const { row, text } of rows) {
-         row.hidden = (topic && !topic.test(text)) || !terms.every(term => text.includes(term));
+      for (const { row, text, topics } of rows) {
+         row.hidden = (topic !== "" && !topics.includes(topic)) || !terms.every(term => text.includes(term));
          if (row.hidden) row.querySelector("audio")?.pause();
          else visible++;
       }
-      count.textContent = visible;
+      count.textContent = topic || terms.length ? `${visible} of ${rows.length}` : `${rows.length} total`;
       results.textContent = visible ? "" : "No episodes found. Try another search or choose All.";
    }
    filters.forEach(button => button.addEventListener("click", () => {
       filters.forEach(other => other.setAttribute("aria-pressed", other === button));
-      topic = topics[button.textContent];
+      topic = button.value;
       filter();
    }));
    search.addEventListener("input", filter);

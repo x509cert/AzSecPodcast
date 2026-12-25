@@ -11,5 +11,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/3026203/azsecpodcast/2026_07_27_21_28_49_073a1894-e0d9-46fc-ac77-7cc6c8986f7b.mp3",
   "duration": 2049,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI",
+    "Cryptography"
+  ]
 }

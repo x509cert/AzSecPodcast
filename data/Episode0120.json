@@ -11,5 +11,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/2297382/azsecpodcast/2025_10_29_15_58_22_0c9eb163-916f-4513-aee0-a3393c93ee57.mp3",
   "duration": 3531,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity",
+    "Zero Trust"
+  ]
 }

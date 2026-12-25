@@ -15,5 +15,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1835044/azsecpodcast/2025_01_06_21_16_43_2d7937a6-d25d-4190-a2bb-b7bf94b2f4c6.mp3",
   "duration": 2239,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI"
+  ]
 }

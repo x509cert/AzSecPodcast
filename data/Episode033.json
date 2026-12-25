@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/245805/azsecpodcast/20210728_223937_d617cb2157c08ebd57919eeaba66cfa4.mp3",
   "duration": 2778,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Zero Trust"
+  ]
 }

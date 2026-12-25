@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/171083/azsecpodcast/20210405_230453_57d0916d9849c5a929a329703ed43248.mp3",
   "duration": 2662,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity"
+  ]
 }

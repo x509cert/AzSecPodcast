@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/692255/azsecpodcast/2022_11_11_18_09_52_aab496c3-fa9b-4eb5-a57c-22f9a82ce90e.mp3",
   "duration": 1917,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity"
+  ]
 }

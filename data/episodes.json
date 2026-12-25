@@ -18,7 +18,10 @@
       "teaser": "What does Microsoft’s 2027 timeline mean for the move to post-quantum cryptography?",
       "audioUrl": "https://content.rss.com/episodes/8411/3458281/azsecpodcast/2026_12_22_15_14_43_0aae6c17-6b78-4878-8ad0-e60676150b7e.mp3",
       "duration": 1221,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 136,
@@ -33,7 +36,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3444868/azsecpodcast/2026_12_18_16_30_15_c5213dea-a4fe-4b97-b320-e447be9aa4c1.mp3",
       "duration": 2183,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 135,
@@ -62,7 +68,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3299478/azsecpodcast/2026_11_06_14_55_07_648a230f-7612-49a9-9a78-37a2813c9bc2.mp3",
       "duration": 1238,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 133,
@@ -77,7 +86,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3174540/azsecpodcast/2026_09_22_20_30_40_17b1515c-e510-4610-8c24-eedc8ebbf224.mp3",
       "duration": 2034,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 132,
@@ -107,7 +119,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3026203/azsecpodcast/2026_07_27_21_28_49_073a1894-e0d9-46fc-ac77-7cc6c8986f7b.mp3",
       "duration": 2049,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Cryptography"
+      ]
     },
     {
       "number": 130,
@@ -156,7 +172,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2879528/azsecpodcast/2026_06_02_15_12_51_fc47b782-e9fb-4e31-b2af-234c505d0a62.mp3",
       "duration": 3321,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 127,
@@ -171,7 +190,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2781746/azsecpodcast/2026_04_30_15_18_31_c7ba707d-25a5-43a9-9dfc-1cdbe10521d0.mp3",
       "duration": 2142,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 126,
@@ -220,7 +242,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2508155/azsecpodcast/2026_01_30_22_26_23_7faf62d1-d0f2-4b30-925e-5c24dbf4004e.mp3",
       "duration": 1745,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 123,
@@ -235,7 +260,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2475840/azsecpodcast/2026_01_21_20_58_02_2dc09243-3f64-459d-9cfe-989d55c052cf.mp3",
       "duration": 2177,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Identity"
+      ]
     },
     {
       "number": 122,
@@ -245,7 +274,11 @@
       "hosts": "Michael Howard, Sarah Young and Mark Simos",
       "audioUrl": "https://content.rss.com/episodes/8411/2391313/azsecpodcast/2025_12_15_15_19_27_53e4098e-441a-4f28-a8e7-010e362275b6.mp3",
       "duration": 1974,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Cryptography"
+      ]
     },
     {
       "number": 121,
@@ -275,7 +308,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2297382/azsecpodcast/2025_10_29_15_58_22_0c9eb163-916f-4513-aee0-a3393c93ee57.mp3",
       "duration": 3531,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity",
+        "Zero Trust"
+      ]
     },
     {
       "number": 119,
@@ -305,7 +342,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2223654/azsecpodcast/2025_09_19_18_00_23_6b7f0664-25a3-42c4-8da6-b17e17bce259.mp3",
       "duration": 2011,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 117,
@@ -350,7 +390,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2109364/azsecpodcast/2025_07_10_21_11_38_9e7f43bb-67ca-439a-a12e-e91bb50093d0.mp3",
       "duration": 3118,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 114,
@@ -399,7 +442,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2027240/azsecpodcast/2025_05_13_19_19_36_524db45e-3de1-4d49-b30d-4d1b2de5934e.mp3",
       "duration": 1793,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 111,
@@ -414,7 +460,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1991677/azsecpodcast/2025_04_17_19_39_08_7201fb22-323a-4fe0-a25d-5e3237442dd8.mp3",
       "duration": 1406,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 110,
@@ -429,7 +478,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1968211/azsecpodcast/2025_04_01_17_47_19_a73b9340-3ba0-4ac7-a407-4f02082e5606.mp3",
       "duration": 2414,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Identity"
+      ]
     },
     {
       "number": 109,
@@ -444,7 +497,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1902670/azsecpodcast/2025_02_17_22_51_13_0c186138-dc4d-45cd-9118-17d45fa6892c.mp3",
       "duration": 2277,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Identity"
+      ]
     },
     {
       "number": 108,
@@ -459,7 +516,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1856867/azsecpodcast/2025_01_20_22_55_33_ad93aac9-b4d6-4771-82ce-28e8079e739b.mp3",
       "duration": 1347,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI",
+        "Identity"
+      ]
     },
     {
       "number": 107,
@@ -478,7 +539,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1835044/azsecpodcast/2025_01_06_21_16_43_2d7937a6-d25d-4190-a2bb-b7bf94b2f4c6.mp3",
       "duration": 2239,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 106,
@@ -503,7 +567,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1766672/azsecpodcast/2024_11_22_14_55_14_1a4b633a-69ae-4151-8a03-3d2ff62a40a3.mp3",
       "duration": 2219,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 104,
@@ -546,7 +613,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1689814/azsecpodcast/2024_10_07_18_25_02_fd111ac7-9331-487d-9a33-36927e2ca66d.mp3",
       "duration": 2202,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 101,
@@ -590,7 +660,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1615088/azsecpodcast/2024_08_16_20_06_14_7efa94b9-1502-473e-9ada-501d35450424.mp3",
       "duration": 2249,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 98,
@@ -620,7 +693,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1513747/azsecpodcast/2024_06_06_17_56_35_d8e9fbe8-8f41-41be-b9c2-0ca19bcfd4d0.mp3",
       "duration": 2388,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 96,
@@ -665,7 +741,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1416208/azsecpodcast/2024_04_01_15_22_49_8ad026b7-c880-41e0-a319-cb86a24aedff.mp3",
       "duration": 2150,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 93,
@@ -732,7 +811,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1321810/azsecpodcast/2024_01_29_18_01_56_7af35a14-9c2b-464e-8941-3d6016f68171.mp3",
       "duration": 2334,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 89,
@@ -779,7 +861,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1222106/azsecpodcast/2023_11_14_19_26_24_6237b632-cf71-4f17-a141-451fb13f8fc1.mp3",
       "duration": 1267,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 86,
@@ -797,7 +882,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1196146/azsecpodcast/2023_10_31_01_01_43_bd14c590-073d-480e-b579-98a5f8c23d55.mp3",
       "duration": 2060,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Zero Trust"
+      ]
     },
     {
       "number": 85,
@@ -827,7 +915,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1137933/azsecpodcast/2023_09_22_16_52_38_ea12e0e6-4d60-463c-b452-dfc5556be6d7.mp3",
       "duration": 2650,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 83,
@@ -921,7 +1012,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/978323/azsecpodcast/2023_06_02_17_12_31_945ccd0d-ccc0-4c05-8cb7-4085f09bcb78.mp3",
       "duration": 1933,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 77,
@@ -1025,7 +1119,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/827379/azsecpodcast/2023_02_15_18_50_40_3a4bbd19-80d5-4350-ad31-95264f5bc710.mp3",
       "duration": 1693,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 70,
@@ -1089,7 +1186,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/708141/azsecpodcast/2022_11_24_14_25_50_f1a0c453-7e0c-461a-b044-ee55e8b5dc18.mp3",
       "duration": 1924,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 66,
@@ -1104,7 +1204,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/692255/azsecpodcast/2022_11_11_18_09_52_aab496c3-fa9b-4eb5-a57c-22f9a82ce90e.mp3",
       "duration": 1917,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 65,
@@ -1138,7 +1241,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/656745/azsecpodcast/2022_10_15_00_42_59_1c29b7cc-c940-4175-b9ff-908a1e62fa6f.mp3",
       "duration": 2775,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 63,
@@ -1153,7 +1259,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/647581/azsecpodcast/2022_10_07_21_07_26_b9323e6a-a256-4304-84b3-34696db21e74.mp3",
       "duration": 2108,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 62,
@@ -1272,7 +1381,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/534354/azsecpodcast/20220628_070639_67997d38f0d9e5d73c401b95f4c48996.mp3",
       "duration": 2535,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Zero Trust"
+      ]
     },
     {
       "number": 54,
@@ -1287,7 +1399,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/519825/azsecpodcast/20220614_020638_51c57bf4f2c270b7d8f5dc38804a95e5.mp3",
       "duration": 1668,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 53,
@@ -1302,7 +1417,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/497207/azsecpodcast/20220524_010505_bb766ce092162a004de76a29295e14eb.mp3",
       "duration": 1491,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography"
+      ]
     },
     {
       "number": 52,
@@ -1332,7 +1450,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/459322/azsecpodcast/20220418_060403_ef5d14ebf2f737c4935958b256b5c0b3.mp3",
       "duration": 2596,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Cryptography",
+        "Identity"
+      ]
     },
     {
       "number": 50,
@@ -1342,7 +1464,10 @@
       "hosts": "Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos",
       "audioUrl": "https://content.rss.com/episodes/8411/443899/azsecpodcast/20220404_090448_05e86a02de799809c249e8f0c2220280.mp3",
       "duration": 2823,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Zero Trust"
+      ]
     },
     {
       "number": 49,
@@ -1416,7 +1541,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/373319/azsecpodcast/20220126_100108_838e1a5b553a611d151b08892ffdb3ef.mp3",
       "duration": 2179,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Zero Trust"
+      ]
     },
     {
       "number": 44,
@@ -1521,7 +1649,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/290733/azsecpodcast/20211006_175638_675358b88748d5f731059176746183f9.mp3",
       "duration": 1758,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 37,
@@ -1596,7 +1727,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/245805/azsecpodcast/20210728_223937_d617cb2157c08ebd57919eeaba66cfa4.mp3",
       "duration": 2778,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Zero Trust"
+      ]
     },
     {
       "number": 32,
@@ -1690,7 +1824,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/192557/azsecpodcast/20210505_154448_10b56b759c1b01f4fb2468cf99995fc5.mp3",
       "duration": 2491,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "AI"
+      ]
     },
     {
       "number": 26,
@@ -1720,7 +1857,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/171083/azsecpodcast/20210405_230453_57d0916d9849c5a929a329703ed43248.mp3",
       "duration": 2662,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 24,
@@ -1967,7 +2107,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/60037/azsecpodcast/20200723_195340_78897c6e69be68033c34812c015847a4.mp3",
       "duration": 1792,
-      "hasTranscript": false
+      "hasTranscript": false,
+      "topics": [
+        "Identity"
+      ]
     },
     {
       "number": 6,
@@ -2016,7 +2159,11 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/49202/azsecpodcast/20200611_200429_0302b0b5d5389964b1ff373cb21ba6d9.mp3",
       "duration": 2771,
-      "hasTranscript": false
+      "hasTranscript": false,
+      "topics": [
+        "Cryptography",
+        "Identity"
+      ]
     },
     {
       "number": 3,

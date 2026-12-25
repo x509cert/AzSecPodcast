@@ -3,7 +3,7 @@
     Adds a new episode to the Azure Security Podcast.
 
 .DESCRIPTION
-    Prompts for episode details (number, date, title, guest, description,
+    Prompts for episode details (number, date, title, topics, guest, description,
     RSS ID, and links), then can prepend the episode to data\episodes.json
     and optionally commit and push the generated episode files to GitHub.
     The script also refreshes data\episodes-index.json and data\EpisodeNNN.json
@@ -49,6 +49,23 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 # index.html, bios.html and robots.txt carry the same address by hand.
 $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
+$availableTopics = @('AI', 'Cryptography', 'Identity', 'Zero Trust')
+
+function Read-EpisodeTopics {
+    $choices = $availableTopics -join ', '
+    while ($true) {
+        $answer = Read-Host "Main topics ($choices; comma-separated, blank for none)"
+        if ([string]::IsNullOrWhiteSpace($answer)) { return }
+
+        $selected = $answer.Trim() -split '\s*,\s*'
+        $invalid = @($selected | Where-Object { $_ -notin $availableTopics })
+        if ($invalid.Count) {
+            Write-Host "Choose topics from: $choices." -ForegroundColor Red
+            continue
+        }
+        return $availableTopics | Where-Object { $_ -in $selected }
+    }
+}
 
 function Read-RequiredValue {
     param(
@@ -375,6 +392,7 @@ function Get-LibraryEntry($Episode) {
         return $entry
     }
     $entry.recording = $recording
+    if ($Episode.PSObject.Properties['topics']) { $entry.topics = $Episode.topics }
     if ($Episode.PSObject.Properties['teaser']) { $entry.teaser = $Episode.teaser }
     if ($Episode.PSObject.Properties['audioUrl']) {
         $entry.audioUrl = $Episode.audioUrl
@@ -632,6 +650,13 @@ function Sync-EpisodeDataFiles {
     $json = Get-Content $jsonPath -Raw -Encoding utf8 | ConvertFrom-Json
     $episodes = @($json.episodes)
 
+    foreach ($episode in $episodes) {
+        if (-not $episode.PSObject.Properties['topics']) { continue }
+        if ($episode.topics -isnot [array] -or @($episode.topics | Where-Object { $_ -cnotin $availableTopics }).Count) {
+            throw "Episode $($episode.number): topics must be an array of names from: $($availableTopics -join ', ')."
+        }
+    }
+
     if ($RefreshAudio) {
         Update-EpisodeAudio $episodes
         $json | ConvertTo-Json -Depth 10 | Set-Content $jsonPath -Encoding utf8
@@ -762,6 +787,7 @@ $episodeDate = if ($dateInput) { $dateInput } else { $defaultDate }
 
 $episodeTitle = Read-Host "Episode title"
 if (-not $episodeTitle) { Write-Host "Title is required." -ForegroundColor Red; return }
+$episodeTopics = @(Read-EpisodeTopics)
 
 # ── Hosts ────────────────────────────────────────────────────────────
 Write-Host ""
@@ -947,6 +973,9 @@ $newEpisode = [PSCustomObject]@{
     date        = $episodeDate
     title       = $episodeTitle
     contentHtml = $contentHtml
+}
+if ($episodeTopics.Count) {
+    $newEpisode | Add-Member -NotePropertyName topics -NotePropertyValue $episodeTopics
 }
 if ($guests.Count) {
     $newEpisode | Add-Member -NotePropertyName guests -NotePropertyValue $guests

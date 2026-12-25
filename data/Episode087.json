@@ -14,5 +14,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1222106/azsecpodcast/2023_11_14_19_26_24_6237b632-cf71-4f17-a141-451fb13f8fc1.mp3",
   "duration": 1267,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography"
+  ]
 }

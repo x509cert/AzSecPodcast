@@ -6,5 +6,9 @@
   "hosts": "Michael Howard, Sarah Young and Mark Simos",
   "audioUrl": "https://content.rss.com/episodes/8411/2391313/azsecpodcast/2025_12_15_15_19_27_53e4098e-441a-4f28-a8e7-010e362275b6.mp3",
   "duration": 1974,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI",
+    "Cryptography"
+  ]
 }

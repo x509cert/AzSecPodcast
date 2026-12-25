@@ -14,5 +14,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1196146/azsecpodcast/2023_10_31_01_01_43_bd14c590-073d-480e-b579-98a5f8c23d55.mp3",
   "duration": 2060,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Zero Trust"
+  ]
 }

@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1991677/azsecpodcast/2025_04_17_19_39_08_7201fb22-323a-4fe0-a25d-5e3237442dd8.mp3",
   "duration": 1406,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI"
+  ]
 }

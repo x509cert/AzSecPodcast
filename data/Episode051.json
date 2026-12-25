@@ -11,5 +11,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/459322/azsecpodcast/20220418_060403_ef5d14ebf2f737c4935958b256b5c0b3.mp3",
   "duration": 2596,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography",
+    "Identity"
+  ]
 }

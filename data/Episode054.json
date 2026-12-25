@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/519825/azsecpodcast/20220614_020638_51c57bf4f2c270b7d8f5dc38804a95e5.mp3",
   "duration": 1668,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Identity"
+  ]
 }

@@ -15,5 +15,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/2879528/azsecpodcast/2026_06_02_15_12_51_fc47b782-e9fb-4e31-b2af-234c505d0a62.mp3",
   "duration": 3321,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cryptography"
+  ]
 }

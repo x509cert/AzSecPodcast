@@ -11,5 +11,9 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/1968211/azsecpodcast/2025_04_01_17_47_19_a73b9340-3ba0-4ac7-a407-4f02082e5606.mp3",
   "duration": 2414,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "AI",
+    "Identity"
+  ]
 }
