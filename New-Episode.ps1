@@ -10,8 +10,8 @@
     files used by the site for lazy-loading episode content.
 
     Pass the optional edit argument to add one news link to an existing
-    episode in data\episodes.json, or sync to regenerate episode data and
-    share-link pages.
+    episode in data\episodes.json, or sync to regenerate episode data,
+    episode pages, the all-episodes page and sitemap.xml.
 
 .EXAMPLE
     .\New-Episode.ps1
@@ -39,6 +39,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+# Public address used for canonical URLs, social metadata and sitemap.xml.
+# index.html, bios.html and robots.txt carry the same address by hand.
+$siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
+$feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
 
 function Read-RequiredValue {
     param(
@@ -148,6 +153,15 @@ function Get-EpisodeFileName {
     return "Episode$pad.json"
 }
 
+function Get-EpisodePageName {
+    param(
+        [Parameter(Mandatory = $true)]
+        [int]$EpisodeNumber
+    )
+
+    return [System.IO.Path]::ChangeExtension((Get-EpisodeFileName -EpisodeNumber $EpisodeNumber), ".html")
+}
+
 function Publish-EpisodeToGitHub {
     param(
         [Parameter(Mandatory = $true)]
@@ -177,13 +191,25 @@ function Publish-EpisodeToGitHub {
     }
 
     $episodeFileName = Get-EpisodeFileName -EpisodeNumber $EpisodeNumber
-    $episodePageName = [System.IO.Path]::ChangeExtension($episodeFileName, ".html")
+    $episodePageName = Get-EpisodePageName -EpisodeNumber $EpisodeNumber
     $episodePaths = @(
         "data\episodes.json"
         "data\episodes-index.json"
         "data\$episodeFileName"
         "episodes\$episodePageName"
+        "episodes\index.html"
+        "sitemap.xml"
     )
+
+    # The neighbouring pages link to this episode, so they change with it.
+    $indexJson = Get-Content (Join-Path $repoRoot "data\episodes-index.json") -Raw -Encoding utf8 | ConvertFrom-Json
+    $numbers = @($indexJson.episodes | ForEach-Object { [int]$_.number })
+    $position = [array]::IndexOf($numbers, $EpisodeNumber)
+    foreach ($neighbour in @(($position - 1), ($position + 1))) {
+        if ($position -ge 0 -and $neighbour -ge 0 -and $neighbour -lt $numbers.Count) {
+            $episodePaths += "episodes\$(Get-EpisodePageName -EpisodeNumber $numbers[$neighbour])"
+        }
+    }
 
     $gitArguments = @("-C", $repoRoot, "add", "--") + $episodePaths
     & git @gitArguments
@@ -224,29 +250,72 @@ function Publish-EpisodeToGitHub {
     Write-Host "✓ Committed and pushed: $commitTitle" -ForegroundColor Green
 }
 
-function Write-EpisodeLinkPage {
+function Get-EpisodeSummary {
+    # Plain-text summary for meta descriptions: the prose before the player/links.
     param(
         [Parameter(Mandatory = $true)]
-        [object]$Episode
+        [string]$ContentHtml,
+
+        [int]$MaxLength = 190
     )
 
-    $episodeNumber = [int]$Episode.number
-    $episodeFileName = Get-EpisodeFileName -EpisodeNumber $episodeNumber
-    $pageFileName = [System.IO.Path]::ChangeExtension($episodeFileName, ".html")
-    $pageDirectory = Join-Path $repoRoot "episodes"
-    $pagePath = Join-Path $pageDirectory $pageFileName
-    $pad = if ($episodeNumber -ge 100) { '{0:D4}' -f $episodeNumber } else { '{0:D3}' -f $episodeNumber }
-    $anchorId = "ep$pad"
-    $episodeTitle = [System.Net.WebUtility]::HtmlEncode([string]$Episode.title)
-    $episodeDate = [System.Net.WebUtility]::HtmlEncode([string]$Episode.date)
-    $episodeContent = [string]$Episode.contentHtml
-    $pageTitle = "The Azure Security Podcast - Episode $episodeNumber - $episodeTitle"
-    $episodeUrl = "https://azsecuritypodcast.net/episodes/$pageFileName"
-    $homepageUrl = "../#$anchorId"
+    $intro = [regex]::Split($ContentHtml, '(?i)<span class="podcast-player-wrap"|<iframe|<h5')[0]
+    $text = [System.Net.WebUtility]::HtmlDecode(($intro -replace '<[^>]+>', ' '))
+    $text = $text -replace '\(\s*\)', ' '              # parens left behind by icon-only links
+    $text = $text -replace ',?\s+https?://\S+?(?=[.!?]?(?:\s|$))', ''
+    $text = ($text -replace '\s+', ' ') -replace '\s+([.,;:!?)])', '$1'
+    $text = $text.Trim() -creplace '^In this episode (?=[A-Z])', ''
 
+    if ($text.Length -le $MaxLength) { return $text }
+
+    # Prefer a complete sentence to a clipped fragment of the next news item.
+    $sentence = [regex]::Match($text.Substring(0, $MaxLength), '^.{65,}[.!?](?=\s)')
+    if ($sentence.Success) { return $sentence.Value }
+
+    $cut = $text.LastIndexOf(' ', $MaxLength - 3)
+    if ($cut -lt 1) { $cut = $MaxLength - 3 }
+    return $text.Substring(0, $cut).TrimEnd(' ', ',', ';', ':', '-', '.') + '...'
+}
+
+function Get-EpisodeIsoDate {
+    # Returns yyyy-MM-dd, or $null when the display date cannot be parsed.
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$DisplayDate
+    )
+
+    $parsed = [datetime]::MinValue
+    $normalized = $DisplayDate -replace '(\d+)(st|nd|rd|th)\b', '$1'
+    $culture = [System.Globalization.CultureInfo]::InvariantCulture
+    if ([datetime]::TryParse($normalized, $culture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed)) {
+        return $parsed.ToString("yyyy-MM-dd", $culture)
+    }
+
+    Write-Warning "Could not parse episode date '$DisplayDate'; it is omitted from structured data."
+    return $null
+}
+
+function Write-SitePage {
+    # Shared shell (metadata, header) for the generated pages under episodes\.
+    param(
+        [Parameter(Mandatory = $true)] [string]$FileName,
+        [Parameter(Mandatory = $true)] [string]$Url,
+        [Parameter(Mandatory = $true)] [string]$Title,
+        [Parameter(Mandatory = $true)] [string]$Description,
+        [Parameter(Mandatory = $true)] [string]$OpenGraphType,
+        [Parameter(Mandatory = $true)] [object]$StructuredData,
+        [Parameter(Mandatory = $true)] [string]$BodyHtml
+    )
+
+    $pageDirectory = Join-Path $repoRoot "episodes"
     if (-not (Test-Path $pageDirectory)) {
         New-Item -ItemType Directory -Path $pageDirectory | Out-Null
     }
+
+    $encodedTitle = [System.Net.WebUtility]::HtmlEncode($Title)
+    $encodedDescription = [System.Net.WebUtility]::HtmlEncode($Description)
+    # Escape "<" so episode text can never close the script element.
+    $jsonLd = ($StructuredData | ConvertTo-Json -Depth 10 -Compress).Replace('<', '\u003c')
 
     $pageHtml = @"
 <!DOCTYPE html>
@@ -254,57 +323,191 @@ function Write-EpisodeLinkPage {
 <head>
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <title>$pageTitle</title>
-   <meta name="description" content="Episode $episodeNumber of The Azure Security Podcast: $episodeTitle">
-   <meta property="og:title" content="$pageTitle">
-   <meta property="og:description" content="Episode $episodeNumber of The Azure Security Podcast.">
-   <meta property="og:type" content="website">
-   <meta property="og:url" content="$episodeUrl">
-   <meta property="og:image" content="https://azsecuritypodcast.net/images/logo2.png">
+   <title>$encodedTitle</title>
+   <meta name="description" content="$encodedDescription">
+   <meta property="og:site_name" content="The Azure Security Podcast">
+   <meta property="og:title" content="$encodedTitle">
+   <meta property="og:description" content="$encodedDescription">
+   <meta property="og:type" content="$OpenGraphType">
+   <meta property="og:url" content="$Url">
+   <meta property="og:image" content="$siteUrl/images/Logo2.png">
+   <meta property="og:image:alt" content="The Azure Security Podcast logo">
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
-   <meta name="twitter:title" content="$pageTitle">
-   <meta name="twitter:description" content="Episode $episodeNumber of The Azure Security Podcast.">
-   <meta name="twitter:image" content="https://azsecuritypodcast.net/images/logo2.png">
-   <link rel="canonical" href="$episodeUrl">
+   <meta name="twitter:title" content="$encodedTitle">
+   <meta name="twitter:description" content="$encodedDescription">
+   <meta name="twitter:image" content="$siteUrl/images/Logo2.png">
+   <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
+   <link rel="canonical" href="$Url">
+   <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="$feedUrl">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
    <link rel="preconnect" href="https://player.rss.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=6">
+   <link rel="stylesheet" href="../css/styles.css?v=8">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
+   <script type="application/ld+json">$jsonLd</script>
 </head>
 <body>
    <section id="hero">
       <div class="row">
          <div class="twelve columns">
             <div class="hero-text">
-               <h1><a href="../">The Azure Security Podcast</a></h1>
+               <p class="site-title"><a href="../">The Azure Security Podcast</a></p>
             </div>
          </div>
       </div>
    </section>
    <main>
       <section id="features">
-         <article>
-            <div class="row add-bottom">
-               <div class="nine columns offset-2">
-                  <h3 class="Heading">
-                     <span style="font-weight:bold">Episode $episodeNumber</span> - $episodeDate - [$episodeTitle]
-                     <a href="$homepageUrl" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
-                  </h3>
-                  <div class="EpisodeContent">
-$episodeContent
-                  </div>
-               </div>
-            </div>
-         </article>
+$BodyHtml
       </section>
    </main>
 </body>
 </html>
 "@
 
-    Set-Content $pagePath -Value $pageHtml -Encoding utf8
+    Set-Content (Join-Path $pageDirectory $FileName) -Value $pageHtml -Encoding utf8
+}
+
+function Write-EpisodeLinkPage {
+    param(
+        [Parameter(Mandatory = $true)]
+        [object]$Episode,
+
+        [object]$OlderEpisode,
+
+        [object]$NewerEpisode
+    )
+
+    $episodeNumber = [int]$Episode.number
+    $pageFileName = Get-EpisodePageName -EpisodeNumber $episodeNumber
+    $pad = if ($episodeNumber -ge 100) { '{0:D4}' -f $episodeNumber } else { '{0:D3}' -f $episodeNumber }
+    $anchorId = "ep$pad"
+    $episodeTitle = [System.Net.WebUtility]::HtmlEncode([string]$Episode.title)
+    $episodeDate = [System.Net.WebUtility]::HtmlEncode([string]$Episode.date)
+    $episodeUrl = "$siteUrl/episodes/$pageFileName"
+    $homepageUrl = "../#$anchorId"
+    $summary = Get-EpisodeSummary -ContentHtml ([string]$Episode.contentHtml)
+    if (-not $summary) { $summary = "Episode ${episodeNumber} of The Azure Security Podcast: $($Episode.title)" }
+
+    # contentHtml is written relative to the home page; these pages live one level down.
+    $episodeContent = [string]$Episode.contentHtml -replace '(?i)\b(src|href)=(["''])(?=(?:images|misc)/)', '$1=$2../'
+
+    $structuredData = [ordered]@{
+        "@context"    = "https://schema.org"
+        "@type"       = "PodcastEpisode"
+        name          = [string]$Episode.title
+        url           = $episodeUrl
+        episodeNumber = $episodeNumber
+        description   = $summary
+        image         = "$siteUrl/images/Logo2.png"
+        inLanguage    = "en"
+    }
+    $isoDate = Get-EpisodeIsoDate -DisplayDate ([string]$Episode.date)
+    if ($isoDate) {
+        $structuredData.datePublished = $isoDate
+        $episodeDate = "<time datetime=""$isoDate"">$episodeDate</time>"
+    }
+    $player = [regex]::Match($episodeContent, 'https://player\.rss\.com/azsecpodcast/(\d+)')
+    if ($player.Success) {
+        $structuredData.associatedMedia = [ordered]@{ "@type" = "AudioObject"; embedUrl = $player.Value }
+        $structuredData.sameAs = "https://rss.com/podcasts/azsecpodcast/$($player.Groups[1].Value)/"
+    } elseif ($episodeContent -match 'https://rss\.com/podcasts/azsecpodcast/\d+') {
+        # Early episodes link directly to the recording instead of embedding a player.
+        $structuredData.sameAs = "$($Matches[0])/"
+    }
+    $structuredData.partOfSeries = [ordered]@{
+        "@type" = "PodcastSeries"
+        "@id"   = "$siteUrl/#series"
+        name    = "The Azure Security Podcast"
+        url     = "$siteUrl/"
+        webFeed = $feedUrl
+    }
+
+    $navLinks = @()
+    if ($OlderEpisode) {
+        $navLinks += "<a rel=""prev"" href=""$(Get-EpisodePageName -EpisodeNumber $OlderEpisode.number)"">&larr; Episode $($OlderEpisode.number): $([System.Net.WebUtility]::HtmlEncode([string]$OlderEpisode.title))</a>"
+    }
+    $navLinks += '<a href="./">All episodes</a>'
+    if ($NewerEpisode) {
+        $navLinks += "<a rel=""next"" href=""$(Get-EpisodePageName -EpisodeNumber $NewerEpisode.number)"">Episode $($NewerEpisode.number): $([System.Net.WebUtility]::HtmlEncode([string]$NewerEpisode.title)) &rarr;</a>"
+    }
+    $navHtml = $navLinks -join "$([Environment]::NewLine)                     "
+
+    $bodyHtml = @"
+         <article>
+            <div class="row add-bottom">
+               <div class="nine columns offset-2">
+                  <h1 class="Heading">
+                     <span style="font-weight:bold">Episode $episodeNumber</span> - $episodeDate - [$episodeTitle]
+                     <a href="$homepageUrl" aria-label="View episode $episodeNumber on the podcast homepage" title="View this episode on the podcast homepage"><i class="fa-solid fa-link" style="font-size: 0.8em; color: #666;"></i></a>
+                  </h1>
+                  <div class="EpisodeContent">
+$episodeContent
+                  </div>
+                  <nav class="episode-nav" aria-label="More episodes">
+                     $navHtml
+                  </nav>
+               </div>
+            </div>
+         </article>
+"@
+
+    Write-SitePage -FileName $pageFileName -Url $episodeUrl -OpenGraphType "article" -Title "Episode ${episodeNumber}: $($Episode.title) - The Azure Security Podcast" -Description $summary -StructuredData $structuredData -BodyHtml $bodyHtml
+}
+
+function Write-EpisodeListPage {
+    # Static, crawlable list of every episode (the home page list is rendered by ui.js).
+    param(
+        [Parameter(Mandatory = $true)]
+        [object[]]$Episodes
+    )
+
+    $items = foreach ($episode in $Episodes) {
+        $title = [System.Net.WebUtility]::HtmlEncode([string]$episode.title)
+        $date = [System.Net.WebUtility]::HtmlEncode([string]$episode.date)
+        "                     <li><a href=""$(Get-EpisodePageName -EpisodeNumber $episode.number)"">Episode $($episode.number): $title</a> - $date</li>"
+    }
+    $itemsHtml = $items -join [Environment]::NewLine
+
+    $bodyHtml = @"
+         <div class="row add-bottom">
+            <div class="nine columns offset-2">
+               <h1 class="Heading">All Episodes</h1>
+               <ul>
+$itemsHtml
+               </ul>
+            </div>
+         </div>
+"@
+
+    $url = "$siteUrl/episodes/"
+    $description = "Every episode of The Azure Security Podcast: Microsoft Azure security news and interviews on identity, Zero Trust, Sentinel, Defender, AI, cryptography and more."
+    $structuredData = [ordered]@{
+        "@context"  = "https://schema.org"
+        "@type"     = "CollectionPage"
+        name        = "All Episodes - The Azure Security Podcast"
+        url         = $url
+        description = $description
+    }
+
+    Write-SitePage -FileName "index.html" -Url $url -OpenGraphType "website" -Title "All Episodes - The Azure Security Podcast" -Description $description -StructuredData $structuredData -BodyHtml $bodyHtml
+}
+
+function Write-Sitemap {
+    param(
+        [Parameter(Mandatory = $true)]
+        [object[]]$Episodes
+    )
+
+    $urls = @("$siteUrl/", "$siteUrl/bios.html", "$siteUrl/episodes/")
+    $urls += foreach ($episode in $Episodes) { "$siteUrl/episodes/$(Get-EpisodePageName -EpisodeNumber $episode.number)" }
+
+    $lines = @('<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    $lines += foreach ($url in $urls) { "  <url><loc>$url</loc></url>" }
+    $lines += '</urlset>'
+
+    Set-Content (Join-Path $repoRoot "sitemap.xml") -Value $lines -Encoding utf8
 }
 
 function Sync-EpisodeDataFiles {
@@ -314,11 +517,16 @@ function Sync-EpisodeDataFiles {
     $json = Get-Content $jsonPath -Raw -Encoding utf8 | ConvertFrom-Json
     $episodes = @($json.episodes)
 
-    $indexEpisodes = foreach ($episode in $episodes) {
+    $indexEpisodes = for ($i = 0; $i -lt $episodes.Count; $i++) {
+        $episode = $episodes[$i]
         $episodeNumber = [int]$episode.number
         $episodeFileName = Get-EpisodeFileName -EpisodeNumber $episodeNumber
         $episode | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $dataPath $episodeFileName) -Encoding utf8
-        Write-EpisodeLinkPage -Episode $episode
+
+        # episodes.json is newest-first
+        $newerEpisode = if ($i -gt 0) { $episodes[$i - 1] } else { $null }
+        $olderEpisode = if ($i -lt $episodes.Count - 1) { $episodes[$i + 1] } else { $null }
+        Write-EpisodeLinkPage -Episode $episode -OlderEpisode $olderEpisode -NewerEpisode $newerEpisode
 
         [PSCustomObject]@{
             number = $episodeNumber
@@ -329,6 +537,8 @@ function Sync-EpisodeDataFiles {
     }
 
     [PSCustomObject]@{ episodes = @($indexEpisodes) } | ConvertTo-Json -Depth 10 | Set-Content $indexPath -Encoding utf8
+    Write-EpisodeListPage -Episodes $episodes
+    Write-Sitemap -Episodes $episodes
 }
 
 function Add-NewsItemToEpisodesJson {
@@ -397,7 +607,7 @@ function Add-NewsItemToEpisodesJson {
 
 if ($Mode -eq "sync") {
     Sync-EpisodeDataFiles
-    Write-Host "Refreshed lazy-load data files and episode share-link pages." -ForegroundColor Green
+    Write-Host "Refreshed lazy-load data files, episode pages and sitemap.xml." -ForegroundColor Green
     return
 }
 
@@ -589,8 +799,8 @@ if ($newsDescription) {
 # Player embed
 $player = @"
                   <span class="podcast-player-wrap">
-                     <a class="podcast-home" href="https://azuresecuritypodcast.azurewebsites.net/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
-                     <a class="podcast-feed" href="https://media.rss.com/azsecpodcast/feed.xml" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
+                     <a class="podcast-home" href="$siteUrl/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
+                     <a class="podcast-feed" href="$feedUrl" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
                      <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/${rssId}?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/${rssId}/">${rssShortName}</a></iframe>
                   </span>
 "@

@@ -16,6 +16,8 @@
 - `data/episodes.json` is the episode source of truth. Episodes are stored newest-first, and each object has `number`, `date`, `title`, and raw HTML in `contentHtml`.
 - Episode anchors are generated in `ui.js`: numbers under 100 use 3 digits, numbers 100+ use 4 digits, producing IDs like `Ep099`/`ep099` and `Ep0126`/`ep0126`.
 - `New-Episode.ps1` creates `data\EpisodeNNN.json` and can prepend the episode into `data\episodes.json`, then deletes the temporary per-episode file.
+- `episodes\EpisodeNNN.html`, `episodes\index.html` (the static all-episodes list) and `sitemap.xml` are generated from `data\episodes.json` by `.\New-Episode.ps1 sync`. Do not edit them by hand; change the generator and re-run it.
+- The canonical host is `https://azuresecuritypodcast.azurewebsites.net`. It is set in `$siteUrl` in `New-Episode.ps1` and written by hand in `index.html`, `bios.html` and `robots.txt`; change all of them together. Do not use `azsecuritypodcast.net`: it serves an old, separate copy of the site.
 - `bios.html` is a separate static page for host bios that shares the same stylesheet and image assets.
 - `css\styles.css` is a combined stylesheet for layout, responsive behavior, and podcast-specific rules such as `.podcast-player` and `h3.Heading`.
 - `web.config` configures Azure App Service/IIS static serving: JSON MIME type, Markdown MIME type, compression, security headers, CSP, and cache rules for `css`, `images`, `ui.js`, and `data`.

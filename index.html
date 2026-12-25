@@ -2,27 +2,28 @@
 <html lang="en"> 
 
 <head>
+   <meta charset="utf-8">
    <title>The Azure Security Podcast</title>
    <meta name="copyright" content="©2020-2026 Michael Howard, Sarah Young, Gladys Rodriguez, and Mark Simos." />
-   <meta name="description" 
-         content="The Microsoft Azure Security Podcast. Topics include Security, Privacy, Compliance and Reliability on the Microsoft Cloud Platform. Hosted by Microsoft security experts Michael Howard, Sarah Young, Gladys Rodriguez and Mark Simos.">
-   
-   <meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+   <meta name="description" content="Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
 
    <!-- Open Graph -->
+   <meta property="og:site_name" content="The Azure Security Podcast">
    <meta property="og:title" content="The Azure Security Podcast">
-   <meta property="og:description" content="A twice-monthly podcast dedicated to Security, Privacy, Compliance, Governance and Reliability on the Microsoft Cloud Platform.">
+   <meta property="og:description" content="Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.">
    <meta property="og:type" content="website">
    <meta property="og:url" content="https://azuresecuritypodcast.azurewebsites.net/">
-   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/logo2.png">
+   <meta property="og:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta property="og:image:alt" content="The Azure Security Podcast logo">
 
    <!-- Twitter Card -->
    <meta name="twitter:card" content="summary">
    <meta name="twitter:site" content="@AzureSecPod">
    <meta name="twitter:title" content="The Azure Security Podcast">
-   <meta name="twitter:description" content="A twice-monthly podcast dedicated to Security, Privacy, Compliance, Governance and Reliability on the Microsoft Cloud Platform.">
-   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/logo2.png">
+   <meta name="twitter:description" content="Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.">
+   <meta name="twitter:image" content="https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png">
+   <meta name="twitter:image:alt" content="The Azure Security Podcast logo">
 
    <link rel="canonical" href="https://azuresecuritypodcast.azurewebsites.net/">
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="https://media.rss.com/azsecpodcast/feed.xml">
@@ -32,26 +33,37 @@
    <link rel="preload" href="css/img/hero-bg.png" as="image">
 
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="css/styles.css?v=6">
+   <link rel="stylesheet" href="css/styles.css?v=8">
 
    <link rel="shortcut icon" href="images/favicon-aznew.ico" >
    
-   <script src="ui.js?v=8" defer></script>
+   <script src="ui.js?v=9" defer></script>
 
    <!-- Structured Data -->
    <script type="application/ld+json">
    {
       "@context": "https://schema.org",
       "@type": "PodcastSeries",
+      "@id": "https://azuresecuritypodcast.azurewebsites.net/#series",
       "name": "The Azure Security Podcast",
-      "description": "A twice-monthly podcast dedicated to Security, Privacy, Compliance, Governance and Reliability on the Microsoft Cloud Platform.",
-      "url": "https://azsecuritypodcast.net/",
+      "description": "Listen to Michael Howard and Mark Simos interview Microsoft experts about Azure security, identity, privacy and compliance. Browse episodes and show notes.",
+      "url": "https://azuresecuritypodcast.azurewebsites.net/",
+      "image": "https://azuresecuritypodcast.azurewebsites.net/images/Logo2.png",
+      "inLanguage": "en",
+      "sameAs": [
+         "https://podcasts.apple.com/us/podcast/the-azure-security-podcast/id1512476835",
+         "https://open.spotify.com/show/6AZVRZWttZdYkvlSAXjiGK",
+         "https://music.amazon.com/podcasts/a526c965-4e12-4482-8527-7a8de7b7d7c2/The-Azure-Security-Podcast",
+         "https://rss.com/podcasts/azsecpodcast/",
+         "https://twitter.com/AzureSecPod",
+         "https://github.com/x509cert/AzSecPodcast"
+      ],
       "webFeed": "https://media.rss.com/azsecpodcast/feed.xml",
       "author": [
-         {"@type": "Person", "name": "Michael Howard"},
-         {"@type": "Person", "name": "Sarah Young"},
-         {"@type": "Person", "name": "Gladys Rodriguez"},
-         {"@type": "Person", "name": "Mark Simos"}
+         {"@type": "Person", "name": "Michael Howard", "@id": "https://azuresecuritypodcast.azurewebsites.net/bios.html#michael-howard"},
+         {"@type": "Person", "name": "Sarah Young", "@id": "https://azuresecuritypodcast.azurewebsites.net/bios.html#sarah-young"},
+         {"@type": "Person", "name": "Gladys Rodriguez", "@id": "https://azuresecuritypodcast.azurewebsites.net/bios.html#gladys-rodriguez"},
+         {"@type": "Person", "name": "Mark Simos", "@id": "https://azuresecuritypodcast.azurewebsites.net/bios.html#mark-simos"}
       ]
    }
    </script>
@@ -96,7 +108,7 @@
       <noscript>
          <div class='row add-bottom'>
             <div class='nine columns offset-2'>
-               <p>Please enable JavaScript to view episodes.</p>
+               <p>Please enable JavaScript to view episodes here, or browse the <a href="episodes/">list of all episodes</a>.</p>
             </div>
          </div>
       </noscript>
@@ -106,6 +118,7 @@
 <footer>
       <div class="row">         
          <div class="twelve columns info">
+            <p><a href="episodes/">Browse all episodes</a></p>
             <p>©2020-2026 Michael Howard, Sarah Young, Gladys Rodriguez, and Mark Simos.
                <br>
                This web site is derived from the work of <a href=http://www.Styleshout.com>http://www.Styleshout.com</a>. Thank you!
