@@ -273,7 +273,7 @@ async function loadLibrary(container) {
          ep.summary = ep.title;
          const id = ep.contentHtml.match(/rss\.com\/(?:podcasts\/)?azsecpodcast\/(\d+)/)?.[1];
          ep.recording = id ? `https://rss.com/podcasts/azsecpodcast/${id}/` : "episodes/";
-         if (id && ep.hasTranscript) ep.transcript = ep.recording + "#transcript";
+         if (id && ep.hasTranscript) ep.transcript = ep.recording + "?tab=transcript";
       }
    }
    const rows = episodes.map((ep, i) => createRow(ep, i === 0));

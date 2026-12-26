@@ -49,6 +49,7 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 # index.html, bios.html and robots.txt carry the same address by hand.
 $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
+$transcriptQuery = '?tab=transcript'
 $availableTopics = @('AI', 'Cryptography', 'Identity', 'Zero Trust')
 
 function Read-EpisodeTopics {
@@ -403,7 +404,7 @@ function Get-LibraryEntry($Episode) {
     } else {
         $Episode.contentHtml -match '>Transcript\b'
     }
-    if ($hasTranscript) { $entry.transcript = "${recording}#transcript" }
+    if ($hasTranscript) { $entry.transcript = "$recording$transcriptQuery" }
     return $entry
 }
 
@@ -955,7 +956,7 @@ $player = @"
 # Links section
 [void]$sb.Append("                  <h5>Links</h5>`n")
 [void]$sb.Append("                  <ul>`n")
-[void]$sb.Append("                     <li><a target=`"_blank`" rel=`"noreferrer`" href='https://rss.com/podcasts/azsecpodcast/${rssId}/#transcript'>Transcript <i class=`"fa-solid fa-book`"></i></a></li>`n")
+[void]$sb.Append("                     <li><a target=`"_blank`" rel=`"noreferrer`" href='https://rss.com/podcasts/azsecpodcast/${rssId}/$transcriptQuery'>Transcript <i class=`"fa-solid fa-book`"></i></a></li>`n")
 
 foreach ($link in $links) {
     $encodedUrl = ConvertTo-HtmlAttributeValue -Value $link.url
