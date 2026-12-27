@@ -1,13 +1,11 @@
 <#
 .SYNOPSIS
-    Adds a new episode to the Azure Security Podcast.
+    Creates and edits Azure Security Podcast episodes.
 
 .DESCRIPTION
-    Prompts for episode details (number, date, title, topics, guest, description,
-    RSS ID, and links), then can prepend the episode to data\episodes.json
-    and optionally commit and push the generated episode files to GitHub.
-    The script also refreshes data\episodes-index.json and data\EpisodeNNN.json
-    files and includes audio metadata from the RSS feed for new episodes.
+    Opens the desktop editor on Windows in PowerShell 7. Save locally with
+    Ctrl+S. Publish is a separate, confirmed Git commit and push.
+    Use -Console for the original prompts (the default outside Windows).
 
     Pass the optional edit argument to add one news link to an existing
     episode in data\episodes.json, or sync to regenerate episode data,
@@ -15,6 +13,9 @@
 
 .EXAMPLE
     .\New-Episode.ps1
+
+.EXAMPLE
+    .\New-Episode.ps1 -Console
 
 .EXAMPLE
     .\New-Episode.ps1 edit
@@ -30,6 +31,7 @@ param(
     [ValidateSet("edit", "sync")]
     [string]$Mode,
 
+    [switch]$Console,
     [switch]$Help,
     [switch]$RefreshAudio
 )
@@ -51,6 +53,28 @@ $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
 $transcriptQuery = '?tab=transcript'
 $availableTopics = @('AI', 'Cryptography', 'Identity', 'Zero Trust')
+
+function Get-EpisodeDisplayDate([datetime]$Date) {
+    $suffix = switch ($Date.Day) {
+        {$_ -in 1,21,31} { "st" }
+        {$_ -in 2,22}    { "nd" }
+        {$_ -in 3,23}    { "rd" }
+        default           { "th" }
+    }
+    return $Date.ToString("MMMM d'$suffix', yyyy", [cultureinfo]::InvariantCulture)
+}
+
+function Get-EpisodeShortName([string]$Title, [int]$Number) {
+    $short = ($Title -split '\s+' | Where-Object { $_.Length -gt 2 } | ForEach-Object { $_ -replace '[^a-zA-Z0-9]','' } | Select-Object -First 3) -join ''
+    if ($short) { return $short }
+    return "Ep$Number"
+}
+
+function New-EpisodeLink([string]$Url, [string]$Text) {
+    $encodedUrl = ConvertTo-HtmlAttributeValue $Url
+    $encodedText = [Net.WebUtility]::HtmlEncode($Text)
+    return "<li><a target=`"_blank`" rel=`"noreferrer`" href=`"$encodedUrl`">$encodedText</a></li>"
+}
 
 function Read-EpisodeTopics {
     $choices = $availableTopics -join ', '
@@ -193,24 +217,23 @@ function Publish-EpisodeToGitHub {
         [Parameter(Mandatory = $true)]
         [string]$EpisodeTitle,
 
-        [string]$GuestNames
+        [string]$GuestNames,
+
+        [switch]$Confirmed
     )
 
-    $publish = Read-Host "Commit and push this episode to GitHub? (y/N)"
-    if ($publish -ne 'y' -and $publish -ne 'Y') {
+    if (-not $Confirmed -and (Read-Host "Commit and push this episode to GitHub? (y/N)") -ne 'y') {
         Write-Host "Changes were not committed or pushed." -ForegroundColor Yellow
         return
     }
 
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-        Write-Host "Git is required to commit and push the episode." -ForegroundColor Red
-        return
+        throw "Git is required to commit and push the episode."
     }
 
     & git -C $repoRoot rev-parse --is-inside-work-tree *> $null
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "$repoRoot is not a Git repository." -ForegroundColor Red
-        return
+        throw "$repoRoot is not a Git repository."
     }
 
     $episodeFileName = Get-EpisodeFileName -EpisodeNumber $EpisodeNumber
@@ -234,22 +257,31 @@ function Publish-EpisodeToGitHub {
         }
     }
 
+    if ($Confirmed) {
+        # A second local save may have changed other episodes in the shared JSON.
+        $changed = & git -C $repoRoot status --porcelain --untracked-files=all -- data episodes sitemap.xml
+        if ($LASTEXITCODE -ne 0) { throw 'Unable to check the episode files.' }
+        foreach ($line in $changed) {
+            if ($line.Substring(3).Replace('/', '\') -notin $episodePaths) {
+                throw 'Other episode files have changes. Review and publish them together using Git.'
+            }
+        }
+    }
     $gitArguments = @("-C", $repoRoot, "add", "--") + $episodePaths
     & git @gitArguments
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Unable to stage the episode files." -ForegroundColor Red
-        return
+        throw "Unable to stage the episode files."
     }
 
     $diffArguments = @("-C", $repoRoot, "diff", "--cached", "--quiet", "--") + $episodePaths
     & git @diffArguments
     if ($LASTEXITCODE -eq 0) {
+        if ($Confirmed) { throw "There are no episode changes to commit or push." }
         Write-Host "There are no episode changes to commit or push." -ForegroundColor Yellow
         return
     }
     if ($LASTEXITCODE -ne 1) {
-        Write-Host "Unable to inspect the staged episode files." -ForegroundColor Red
-        return
+        throw "Unable to inspect the staged episode files."
     }
 
     $commitTitle = "Episode $EpisodeNumber - $EpisodeTitle"
@@ -260,14 +292,12 @@ function Publish-EpisodeToGitHub {
     $commitArguments = @("-C", $repoRoot, "commit", "-m", $commitTitle, "--") + $episodePaths
     & git @commitArguments
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Unable to commit the episode files." -ForegroundColor Red
-        return
+        throw "Unable to commit the episode files."
     }
 
     & git -C $repoRoot push
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "The episode was committed, but the push failed. Run 'git push' after resolving the error." -ForegroundColor Red
-        return
+        throw "The episode was committed, but the push failed. Run 'git push' after resolving the error."
     }
 
     Write-Host "✓ Committed and pushed: $commitTitle" -ForegroundColor Green
@@ -727,9 +757,7 @@ function Add-NewsItemToEpisodesJson {
     $url = Read-RequiredHttpUrl -Prompt "News item URL"
     $title = Read-RequiredLinkTitle -Prompt "News item title"
 
-    $encodedUrl = ConvertTo-HtmlAttributeValue -Value $url
-    $encodedTitle = [System.Net.WebUtility]::HtmlEncode($title)
-    $newListItem = "                     <li><a target=`"_blank`" rel=`"noreferrer`" href=`"$encodedUrl`">$encodedTitle</a></li>"
+    $newListItem = "                     $(New-EpisodeLink $url $title)"
 
     $contentHtml = [string]$episode.contentHtml
     $closingListMatches = [System.Text.RegularExpressions.Regex]::Matches($contentHtml, "(?im)^[ \t]*</ul>")
@@ -750,6 +778,96 @@ function Add-NewsItemToEpisodesJson {
     Write-Host "✓ Added news item to data\episodes.json and refreshed the episode library" -ForegroundColor Green
 }
 
+function Get-EpisodeIntro([string]$HostString, [object[]]$Guests) {
+    $sb = [System.Text.StringBuilder]::new()
+    $hostsHtml = [Net.WebUtility]::HtmlEncode($HostString)
+    if ($Guests.Count) {
+        $guestLabel = if ($Guests.Count -eq 1) { "guest" } else { "guests" }
+        [void]$sb.Append("In this episode $hostsHtml talk with $guestLabel ")
+        for ($i = 0; $i -lt $Guests.Count; $i++) {
+            $g = $Guests[$i]
+            [void]$sb.Append([Net.WebUtility]::HtmlEncode($g.name))
+            $socials = @()
+            if ($g.PSObject.Properties['linkedin']?.Value) {
+                $url = ConvertTo-HtmlAttributeValue $g.linkedin
+                $socials += "<a target=`"_blank`" rel=`"noreferrer`" href='$url'><i class=`"fa-brands fa-linkedin`"></i></a>"
+            }
+            if ($g.PSObject.Properties['twitter']?.Value) {
+                $handle = ConvertTo-HtmlAttributeValue $g.twitter
+                $socials += "<a target=`"_blank`" rel=`"noreferrer`" href='https://twitter.com/$handle'><i class=`"fa-brands fa-x-twitter`"></i></a>"
+            }
+            if ($socials.Count) { [void]$sb.Append("&nbsp;(" + ($socials -join " ") + ")") }
+            if ($i -lt $Guests.Count - 2) {
+                [void]$sb.Append(", ")
+            } elseif ($i -eq $Guests.Count - 2) {
+                [void]$sb.Append(" and ")
+            }
+        }
+        [void]$sb.Append("`n                  about ")
+    } else {
+        [void]$sb.Append("In this episode $hostsHtml talk about ")
+    }
+    return $sb.ToString()
+}
+
+$newsIntro = "`n`n                  <br>`n                  We also discuss Azure Security news about "
+
+function New-EpisodeRecord {
+    param(
+        [int]$EpisodeNumber, [string]$EpisodeDate, [string]$EpisodeTitle,
+        [string[]]$EpisodeTopics, [string]$HostString, [object[]]$Guests,
+        [string]$DescriptionRest, [string]$NewsDescription,
+        [string]$RssId, [string]$RssShortName, [object[]]$Links
+    )
+
+    $sb = [System.Text.StringBuilder]::new()
+    [void]$sb.Append((Get-EpisodeIntro $HostString $Guests)).Append($DescriptionRest)
+    if ($NewsDescription) { [void]$sb.Append($newsIntro).Append($NewsDescription) }
+    [void]$sb.Append("`n`n                  <br><br>`n`n")
+    $shortHtml = [Net.WebUtility]::HtmlEncode($RssShortName)
+    $player = @"
+                  <span class="podcast-player-wrap">
+                     <a class="podcast-home" href="$siteUrl/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
+                     <a class="podcast-feed" href="$feedUrl" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
+                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/${RssId}?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/${RssId}/">$shortHtml</a></iframe>
+                  </span>
+"@
+    [void]$sb.Append("$player`n`n")
+    [void]$sb.Append("                  <h5>Links</h5>`n")
+    [void]$sb.Append("                  <ul>`n")
+    [void]$sb.Append("                     <li><a target=`"_blank`" rel=`"noreferrer`" href='https://rss.com/podcasts/azsecpodcast/${RssId}/$transcriptQuery'>Transcript <i class=`"fa-solid fa-book`"></i></a></li>`n")
+    foreach ($link in $Links) {
+        [void]$sb.Append("                     $(New-EpisodeLink $link.url $link.text)`n")
+    }
+    [void]$sb.Append("                  </ul>")
+
+    $record = [PSCustomObject]@{
+        number      = $EpisodeNumber
+        date        = $EpisodeDate
+        title       = $EpisodeTitle
+        contentHtml = $sb.ToString()
+    }
+    if ($EpisodeTopics.Count) {
+        $record | Add-Member -NotePropertyName topics -NotePropertyValue $EpisodeTopics
+    }
+    if ($Guests.Count) {
+        $record | Add-Member -NotePropertyName guests -NotePropertyValue $Guests
+    } else {
+        $record | Add-Member -NotePropertyName hosts -NotePropertyValue $HostString
+    }
+    return $record
+}
+
+function Set-NewEpisodeAudio {
+    [CmdletBinding()]
+    param($Episode)
+    try {
+        Update-EpisodeAudio @($Episode)
+    } catch [System.Net.Http.HttpRequestException], [System.Threading.Tasks.TaskCanceledException] {
+        Write-Warning "RSS feed unavailable: $_ Using the embedded player. Retry with sync -RefreshAudio."
+    }
+}
+
 if ($Mode -eq "sync") {
     Sync-EpisodeDataFiles
     Write-Host "Refreshed the episode library, episode pages and sitemap.xml." -ForegroundColor Green
@@ -758,6 +876,14 @@ if ($Mode -eq "sync") {
 
 if ($Mode -eq "edit") {
     Add-NewsItemToEpisodesJson
+    return
+}
+
+if (-not $Console -and $IsWindows) {
+    if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
+        throw 'The desktop editor requires STA. Run pwsh -STA -File .\New-Episode.ps1 or use -Console.'
+    }
+    & (Join-Path $repoRoot 'EpisodeEditor.ps1')
     return
 }
 
@@ -773,16 +899,7 @@ $numberInput = Read-Host "Episode number"
 if (-not $numberInput) { Write-Host "Episode number is required." -ForegroundColor Red; return }
 $episodeNumber = [int]$numberInput
 
-$defaultDate = (Get-Date).ToString("MMMM d, yyyy", [System.Globalization.CultureInfo]::InvariantCulture)
-# Add ordinal suffix
-$day = (Get-Date).Day
-$suffix = switch ($day) {
-    {$_ -in 1,21,31} { "st" }
-    {$_ -in 2,22}    { "nd" }
-    {$_ -in 3,23}    { "rd" }
-    default           { "th" }
-}
-$defaultDate = (Get-Date).ToString("MMMM ", [System.Globalization.CultureInfo]::InvariantCulture) + "$day$suffix, " + (Get-Date).ToString("yyyy")
+$defaultDate = Get-EpisodeDisplayDate (Get-Date)
 $dateInput = Read-Host "Date [$defaultDate]"
 $episodeDate = if ($dateInput) { $dateInput } else { $defaultDate }
 
@@ -837,7 +954,7 @@ while ($true) {
     # If they just hit enter on the default, skip it (empty means no LinkedIn)
     if ($gLinkedIn -eq "https://linkedin.com/in/") { $gLinkedIn = "" }
     $gTwitter  = Read-Host "  Twitter/X handle for $gName (without @, or blank)"
-    $guests += @{ name = $gName; linkedin = $gLinkedIn; twitter = $gTwitter }
+    $guests += [pscustomobject]@{ name = $gName; linkedin = $gLinkedIn; twitter = $gTwitter }
     Write-Host "  ✓ Added guest: $gName" -ForegroundColor Green
 }
 
@@ -864,8 +981,7 @@ Write-Host "── RSS.com details ──" -ForegroundColor Yellow
 $rssId = Read-Host "RSS.com episode ID (the number from the URL)"
 if ($rssId -notmatch '^\d+$') { throw 'A numeric RSS.com episode ID is required.' }
 # Default short name: first word of each significant title word, no spaces
-$defaultShortName = ($episodeTitle -split '\s+' | Where-Object { $_.Length -gt 2 } | ForEach-Object { $_ -replace '[^a-zA-Z0-9]','' } | Select-Object -First 3) -join ''
-if (-not $defaultShortName) { $defaultShortName = "Ep$episodeNumber" }
+$defaultShortName = Get-EpisodeShortName $episodeTitle $episodeNumber
 $rssShortNameInput = Read-Host "RSS.com short name [$defaultShortName]"
 $rssShortName = if ($rssShortNameInput) { $rssShortNameInput } else { $defaultShortName }
 
@@ -902,87 +1018,10 @@ while ($true) {
     Write-Host "  ✓ Added: $text" -ForegroundColor Green
 }
 
-# ── Build contentHtml ───────────────────────────────────────────────
-$sb = [System.Text.StringBuilder]::new()
-
-# Opening sentence with hosts + guests, social links inline after each name
-if ($guests.Count -gt 0) {
-    $guestLabel = if ($guests.Count -eq 1) { "guest" } else { "guests" }
-    [void]$sb.Append("In this episode $hostString talk with $guestLabel ")
-
-    for ($i = 0; $i -lt $guests.Count; $i++) {
-        $g = $guests[$i]
-        # Name
-        [void]$sb.Append($g.name)
-        # Social links in parens right after name
-        $socials = @()
-        if ($g.linkedin) {
-            $socials += "<a target=`"_blank`" rel=`"noreferrer`" href='$($g.linkedin)'><i class=`"fa-brands fa-linkedin`"></i></a>"
-        }
-        if ($g.twitter) {
-            $socials += "<a target=`"_blank`" rel=`"noreferrer`" href='https://twitter.com/$($g.twitter)'><i class=`"fa-brands fa-x-twitter`"></i></a>"
-        }
-        if ($socials.Count -gt 0) {
-            [void]$sb.Append("&nbsp;(" + ($socials -join " ") + ")")
-        }
-        # Separator between guests
-        if ($i -lt $guests.Count - 2) {
-            [void]$sb.Append(", ")
-        } elseif ($i -eq $guests.Count - 2) {
-            [void]$sb.Append(" and ")
-        }
-    }
-    [void]$sb.Append("`n                  about $descriptionRest")
-} else {
-    [void]$sb.Append("In this episode $hostString talk about $descriptionRest")
-}
-
-if ($newsDescription) {
-    [void]$sb.Append("`n`n                  <br>`n                  We also discuss Azure Security news about $newsDescription")
-}
-
-[void]$sb.Append("`n`n                  <br><br>`n`n")
-
-# Player embed
-$player = @"
-                  <span class="podcast-player-wrap">
-                     <a class="podcast-home" href="$siteUrl/" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast homepage"></a>
-                     <a class="podcast-feed" href="$feedUrl" target="_blank" rel="noreferrer" aria-label="The Azure Security Podcast RSS feed"></a>
-                     <iframe loading="lazy" src="https://player.rss.com/azsecpodcast/${rssId}?theme=light" class="podcast-player" title="The Azure Security Podcast" frameborder="0"><a href="https://rss.com/podcasts/azsecpodcast/${rssId}/">${rssShortName}</a></iframe>
-                  </span>
-"@
-[void]$sb.Append("$player`n`n")
-
-# Links section
-[void]$sb.Append("                  <h5>Links</h5>`n")
-[void]$sb.Append("                  <ul>`n")
-[void]$sb.Append("                     <li><a target=`"_blank`" rel=`"noreferrer`" href='https://rss.com/podcasts/azsecpodcast/${rssId}/$transcriptQuery'>Transcript <i class=`"fa-solid fa-book`"></i></a></li>`n")
-
-foreach ($link in $links) {
-    $encodedUrl = ConvertTo-HtmlAttributeValue -Value $link.url
-    $encodedText = [System.Net.WebUtility]::HtmlEncode([string]$link.text)
-    [void]$sb.Append("                     <li><a target=`"_blank`" rel=`"noreferrer`" href=`"$encodedUrl`">$encodedText</a></li>`n")
-}
-
-[void]$sb.Append("                  </ul>")
-
-$contentHtml = $sb.ToString()
-
-# ── Write single-episode JSON file ──────────────────────────────────
-$newEpisode = [PSCustomObject]@{
-    number      = $episodeNumber
-    date        = $episodeDate
-    title       = $episodeTitle
-    contentHtml = $contentHtml
-}
-if ($episodeTopics.Count) {
-    $newEpisode | Add-Member -NotePropertyName topics -NotePropertyValue $episodeTopics
-}
-if ($guests.Count) {
-    $newEpisode | Add-Member -NotePropertyName guests -NotePropertyValue $guests
-} else {
-    $newEpisode | Add-Member -NotePropertyName hosts -NotePropertyValue $hostString
-}
+$newEpisode = New-EpisodeRecord -EpisodeNumber $episodeNumber -EpisodeDate $episodeDate `
+    -EpisodeTitle $episodeTitle -EpisodeTopics $episodeTopics -HostString $hostString `
+    -Guests $guests -DescriptionRest $descriptionRest -NewsDescription $newsDescription `
+    -RssId $rssId -RssShortName $rssShortName -Links $links
 
 $outputFile = Join-Path $repoRoot ("data\" + (Get-EpisodeFileName -EpisodeNumber $episodeNumber))
 
@@ -992,11 +1031,7 @@ if (Test-Path -LiteralPath $outputFile) {
     return
 }
 
-try {
-    Update-EpisodeAudio @($newEpisode)
-} catch [System.Net.Http.HttpRequestException], [System.Threading.Tasks.TaskCanceledException] {
-    Write-Warning "RSS feed unavailable: $_ Using the embedded player. Retry with sync -RefreshAudio."
-}
+Set-NewEpisodeAudio $newEpisode
 $newEpisode | ConvertTo-Json -Depth 10 | Set-Content $outputFile -Encoding utf8
 
 Write-Host ""
