@@ -381,7 +381,8 @@ if (Test-Path -LiteralPath $mark) { $ui.Mark.Source = [Windows.Media.Imaging.Bit
 $topicBoxes = foreach ($topic in $availableTopics) {
     $box = [Windows.Controls.CheckBox]::new()
     $box.Content = $topic
-    $box.Add_Click({ Update-Dirty })
+    $box.Add_Checked({ Update-Dirty })
+    $box.Add_Unchecked({ Update-Dirty })
     [void]$ui.Topics.Children.Add($box)
     $box
 }

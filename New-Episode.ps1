@@ -52,7 +52,12 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
 $transcriptQuery = '?tab=transcript'
-$availableTopics = @('AI', 'Cryptography', 'Identity', 'Zero Trust')
+$availableTopics = @(
+    'AI', 'Cryptography', 'Identity', 'Zero Trust',
+    'Data Security', 'Network Security', 'Cloud Security Posture',
+    'Governance & Compliance', 'Secure Development', 'Security Operations',
+    'Threat Intelligence', 'Threat Hunting', 'Incident Response', 'Red Teaming'
+)
 
 function Get-EpisodeDisplayDate([datetime]$Date) {
     $suffix = switch ($Date.Day) {

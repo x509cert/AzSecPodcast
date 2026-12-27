@@ -133,9 +133,8 @@
                         <CheckBox x:Name="Fetch" Grid.Column="3" Content="Fetch audio on save" VerticalAlignment="Bottom"
                                   Margin="0,0,0,8" ToolTip="Look up audio, duration and transcript availability in the RSS feed"/>
                     </Grid>
-                    <WrapPanel Margin="0,15,0,0" x:Name="Topics">
-                        <TextBlock Text="Main topics" FontWeight="SemiBold" Margin="0,0,20,0"/>
-                    </WrapPanel>
+                    <Label Content="Main topics"/>
+                    <WrapPanel x:Name="Topics" ItemHeight="28" AutomationProperties.Name="Main topics"/>
                     <Label Content="Library teaser (optional)" Target="{Binding ElementName=Teaser}"/>
                     <TextBox x:Name="Teaser" ToolTip="Overrides the automatic summary in the library"/>
                     <Grid Margin="0,6,0,0">

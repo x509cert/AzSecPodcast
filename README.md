@@ -20,7 +20,13 @@ For the original prompts, run `.\New-Episode.ps1 -Console` (the default outside 
 
 `data\episodes.json` is the source of truth. Keep it newest-first. `guests` contains names and optional LinkedIn links; `hosts` supplies the byline for episodes without guests. An optional `teaser` overrides the summary in the expanded library row. After editing the data or the shared header and sidebar in `index.html`, run `.\New-Episode.ps1 sync` from the repository root. This does not need network access.
 
-Select **Main topics** the episode covers in depth: `AI`, `Cryptography`, `Identity`, and `Zero Trust`. Leave them unchecked if none apply. In the console, separate topics with commas. The library builds its topic buttons from these tags. **All** includes untagged episodes, and text search works within the selected topic.
+Select **Main topics** the episode covers in depth. Leave them unchecked if none apply. In the console, separate topics with commas.
+
+- AI, Cryptography, Identity, Zero Trust
+- Data Security, Network Security, Cloud Security Posture, Governance & Compliance
+- Secure Development, Security Operations, Threat Intelligence, Threat Hunting, Incident Response, Red Teaming
+
+The library shows a filter only after a saved episode uses that topic. **All** includes untagged episodes, and text search works within the selected topic.
 
 Episode 22 (`Never Recorded`) is a read-only placeholder with `"placeholder": true` and an empty date. It counts toward the library total but has no recording and is skipped during audio refresh.
 
