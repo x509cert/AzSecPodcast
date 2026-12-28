@@ -196,8 +196,10 @@ function Show-Status([string]$Message, [switch]$Problem) {
 
 function Update-Dirty {
     if ($state.Loading) { return }
-    $dirty = ($ui.Fetch.IsChecked -ne $state.Before.Fetch) -or
-        (($topicBoxes | Where-Object IsChecked | ForEach-Object Content) -join ',') -cne $state.Before.Topics
+    $selected = @($topicBoxes | Where-Object IsChecked | ForEach-Object Content)
+    $ui.TopicCount.Text = "$($selected.Count) of $($topicBoxes.Count) selected"
+    $ui.TopicSummary.Text = $selected -join ', '
+    $dirty = ($ui.Fetch.IsChecked -ne $state.Before.Fetch) -or ($selected -join ',') -cne $state.Before.Topics
     foreach ($field in $textFields) {
         if ($ui[$field].Text -cne $state.Before[$field]) { $dirty = $true; break }
     }
@@ -378,6 +380,9 @@ foreach ($match in [regex]::Matches($xaml, 'x:Name="(\w+)"')) {
 }
 $mark = Join-Path $repoRoot 'images\podcast-mark.png'
 if (Test-Path -LiteralPath $mark) { $ui.Mark.Source = [Windows.Media.Imaging.BitmapImage]::new([uri]$mark) }
+$ui.Topics.Add_SizeChanged({
+    $ui.Topics.Columns = [math]::Max(1.0, [math]::Floor($ui.Topics.ActualWidth / 198))
+})
 $topicBoxes = foreach ($topic in $availableTopics) {
     $box = [Windows.Controls.CheckBox]::new()
     $box.Content = $topic

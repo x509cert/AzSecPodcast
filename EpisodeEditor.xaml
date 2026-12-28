@@ -133,8 +133,35 @@
                         <CheckBox x:Name="Fetch" Grid.Column="3" Content="Fetch audio on save" VerticalAlignment="Bottom"
                                   Margin="0,0,0,8" ToolTip="Look up audio, duration and transcript availability in the RSS feed"/>
                     </Grid>
-                    <Label Content="Main topics"/>
-                    <WrapPanel x:Name="Topics" ItemHeight="28" AutomationProperties.Name="Main topics"/>
+                    <Expander x:Name="TopicGroup" IsExpanded="True" Margin="0,12,0,0" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Main topics" FontWeight="SemiBold" Foreground="#203B57"/>
+                                <TextBlock x:Name="TopicCount" Style="{StaticResource Hint}" Margin="12,1,0,0"/>
+                            </StackPanel>
+                        </Expander.Header>
+                        <UniformGrid x:Name="Topics" Margin="0,4,0,0" AutomationProperties.Name="Main topics">
+                            <UniformGrid.Resources>
+                                <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                    <Setter Property="Margin" Value="0,4,4,4"/>
+                                </Style>
+                            </UniformGrid.Resources>
+                        </UniformGrid>
+                    </Expander>
+                    <TextBlock x:Name="TopicSummary" Margin="24,3,0,0" Foreground="#065EAB" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsExpanded, ElementName=TopicGroup}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                     <Label Content="Library teaser (optional)" Target="{Binding ElementName=Teaser}"/>
                     <TextBox x:Name="Teaser" ToolTip="Overrides the automatic summary in the library"/>
                     <Grid Margin="0,6,0,0">

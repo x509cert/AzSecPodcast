@@ -20,11 +20,9 @@ For the original prompts, run `.\New-Episode.ps1 -Console` (the default outside 
 
 `data\episodes.json` is the source of truth. Keep it newest-first. `guests` contains names and optional LinkedIn links; `hosts` supplies the byline for episodes without guests. An optional `teaser` overrides the summary in the expanded library row. After editing the data or the shared header and sidebar in `index.html`, run `.\New-Episode.ps1 sync` from the repository root. This does not need network access.
 
-Select **Main topics** the episode covers in depth. Leave them unchecked if none apply. In the console, separate topics with commas.
+Select **Main topics** the episode covers in depth. Collapse the alphabetical list to see just your selections. Leave everything unchecked if none apply.
 
-- AI, Cryptography, Identity, Zero Trust
-- Data Security, Network Security, Cloud Security Posture, Governance & Compliance
-- Secure Development, Security Operations, Threat Intelligence, Threat Hunting, Incident Response, Red Teaming
+In the console, separate topics with commas. Names are case-insensitive and aliases are combined: `artificial intelligence, AI, database, SQL, pqc, quantum` saves `AI`, `Databases & SQL` and `Quantum & PQC` once each. Use the displayed names, not aliases, when editing JSON directly.
 
 The library shows a filter only after a saved episode uses that topic. **All** includes untagged episodes, and text search works within the selected topic.
 

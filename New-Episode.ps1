@@ -52,12 +52,40 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
 $transcriptQuery = '?tab=transcript'
-$availableTopics = @(
-    'AI', 'Cryptography', 'Identity', 'Zero Trust',
-    'Data Security', 'Network Security', 'Cloud Security Posture',
-    'Governance & Compliance', 'Secure Development', 'Security Operations',
-    'Threat Intelligence', 'Threat Hunting', 'Incident Response', 'Red Teaming'
-)
+# Keys are the stored labels. Alternate names are accepted only at the console.
+$topicAliases = @{
+    'AI'                        = @('artificial intelligence')
+    'Azure'                     = @()
+    'Blue Team & Defense'       = @('blueteam', 'blue team', 'defense')
+    'Cloud Security Posture'    = @()
+    'Confidential Computing'    = @()
+    'Cryptography'              = @()
+    'Cybersecurity'             = @('security')
+    'Data Security'             = @()
+    'Databases & SQL'           = @('database', 'databases', 'sql')
+    'Education & Certification' = @('education', 'certification', 'learning')
+    'Governance & Compliance'   = @()
+    'Government & Federal'      = @('government', 'federal')
+    'Hacking'                   = @()
+    'Identity'                  = @()
+    'Incident Response'         = @()
+    'IoT'                       = @()
+    'Kerberos'                  = @()
+    'Machine Learning'          = @()
+    'Malware & Ransomware'      = @('malware', 'ransomware')
+    'Microsoft Graph'           = @('graph')
+    'Network Security'          = @()
+    'Permissions'               = @()
+    'Quantum & PQC'             = @('quantum', 'pqc')
+    'Red Teaming'               = @('redteam', 'red team')
+    'Rust'                      = @()
+    'Secure Development'        = @()
+    'Security Operations'       = @()
+    'Threat Hunting'            = @()
+    'Threat Intelligence'       = @()
+    'Zero Trust'                = @()
+}
+$availableTopics = @($topicAliases.Keys | Sort-Object)
 
 function Get-EpisodeDisplayDate([datetime]$Date) {
     $suffix = switch ($Date.Day) {
@@ -82,18 +110,23 @@ function New-EpisodeLink([string]$Url, [string]$Text) {
 }
 
 function Read-EpisodeTopics {
-    $choices = $availableTopics -join ', '
+    $lookup = @{}
+    foreach ($topic in $availableTopics) {
+        $lookup[$topic] = $topic
+        foreach ($alias in $topicAliases[$topic]) { $lookup[$alias] = $topic }
+    }
+    Write-Host "Main topics: $($availableTopics -join ', ')"
     while ($true) {
-        $answer = Read-Host "Main topics ($choices; comma-separated, blank for none)"
+        $answer = Read-Host "Main topics (comma-separated, blank for none)"
         if ([string]::IsNullOrWhiteSpace($answer)) { return }
 
-        $selected = $answer.Trim() -split '\s*,\s*'
-        $invalid = @($selected | Where-Object { $_ -notin $availableTopics })
+        $names = $answer.Trim() -split '\s*,\s*'
+        $invalid = @($names | Where-Object { -not $lookup.ContainsKey($_) })
         if ($invalid.Count) {
-            Write-Host "Choose topics from: $choices." -ForegroundColor Red
+            Write-Host "Unknown or empty topic: $($invalid -join ', '). Choose from the list above." -ForegroundColor Red
             continue
         }
-        return $availableTopics | Where-Object { $_ -in $selected }
+        return $availableTopics | Where-Object { $_ -in $lookup[$names] }
     }
 }
 
@@ -688,8 +721,9 @@ function Sync-EpisodeDataFiles {
 
     foreach ($episode in $episodes) {
         if (-not $episode.PSObject.Properties['topics']) { continue }
-        if ($episode.topics -isnot [array] -or @($episode.topics | Where-Object { $_ -cnotin $availableTopics }).Count) {
-            throw "Episode $($episode.number): topics must be an array of names from: $($availableTopics -join ', ')."
+        if ($episode.topics -isnot [array] -or @($episode.topics | Where-Object { $_ -cnotin $availableTopics }).Count -or
+            @($episode.topics | Select-Object -Unique).Count -ne $episode.topics.Count) {
+            throw "Episode $($episode.number): topics must be an array of unique names from: $($availableTopics -join ', ')."
         }
     }
 
