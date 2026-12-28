@@ -9,7 +9,8 @@
       "summary": "Michael and Mark talk with guests Jack Richins and Sahar Manusevich about the recent 2027 PQC timelines announced by Microsoft as well as a background on what is new in the world of PQC.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3458281/",
       "topics": [
-        "Cryptography"
+        "Cryptography",
+        "Quantum & PQC"
       ],
       "teaser": "What does Microsoft’s 2027 timeline mean for the move to post-quantum cryptography?",
       "audioUrl": "https://content.rss.com/episodes/8411/3458281/azsecpodcast/2026_12_22_15_14_43_0aae6c17-6b78-4878-8ad0-e60676150b7e.mp3",
@@ -25,7 +26,10 @@
       "summary": "Michael and Mark talk with guest Ron Arestia about threat actors increasingly using AI to accelerate reconnaissance, intrusion, and post-compromise activity.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3444868/",
       "topics": [
-        "AI"
+        "AI",
+        "Hacking",
+        "Incident Response",
+        "Network Security"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3444868/azsecpodcast/2026_12_18_16_30_15_c5213dea-a4fe-4b97-b320-e447be9aa4c1.mp3",
       "duration": 2183,
