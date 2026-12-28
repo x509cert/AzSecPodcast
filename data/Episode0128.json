@@ -17,6 +17,7 @@
   "duration": 3321,
   "hasTranscript": true,
   "topics": [
-    "Cryptography"
+    "Cryptography",
+    "Quantum & PQC"
   ]
 }

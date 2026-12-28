@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/2975502/azsecpodcast/2026_07_10_03_12_31_002c9559-be9a-44b9-ae8b-116c93a1c3f7.mp3",
   "duration": 2180,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Cloud Security Posture"
+  ]
 }
