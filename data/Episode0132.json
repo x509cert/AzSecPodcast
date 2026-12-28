@@ -11,5 +11,8 @@
   ],
   "audioUrl": "https://content.rss.com/episodes/8411/3098075/azsecpodcast/2026_08_26_16_25_02_8ebf3efc-0f4a-4c7e-bfff-4e5b881f8274.mp3",
   "duration": 2430,
-  "hasTranscript": true
+  "hasTranscript": true,
+  "topics": [
+    "Windows"
+  ]
 }

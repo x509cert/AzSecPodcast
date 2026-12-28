@@ -9,8 +9,7 @@
       "summary": "Michael and Mark talk with guests Jack Richins and Sahar Manusevich about the recent 2027 PQC timelines announced by Microsoft as well as a background on what is new in the world of PQC.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3458281/",
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ],
       "teaser": "What does Microsoft’s 2027 timeline mean for the move to post-quantum cryptography?",
       "audioUrl": "https://content.rss.com/episodes/8411/3458281/azsecpodcast/2026_12_22_15_14_43_0aae6c17-6b78-4878-8ad0-e60676150b7e.mp3",
@@ -27,9 +26,9 @@
       "recording": "https://rss.com/podcasts/azsecpodcast/3444868/",
       "topics": [
         "AI",
-        "Hacking",
-        "Incident Response",
-        "Network Security"
+        "Attacks & Threats",
+        "Network Security",
+        "Security Operations"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3444868/azsecpodcast/2026_12_18_16_30_15_c5213dea-a4fe-4b97-b320-e447be9aa4c1.mp3",
       "duration": 2183,
@@ -56,9 +55,8 @@
       "summary": "Michael and Mark talk with guests Vlad Polyakov and Kunal Samant about Post Quantum Cryptography TLS 1.3 support in Azure Front Door.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3299478/",
       "topics": [
-        "Cryptography",
         "Network Security",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3299478/azsecpodcast/2026_11_06_14_55_07_648a230f-7612-49a9-9a78-37a2813c9bc2.mp3",
       "duration": 1238,
@@ -73,9 +71,8 @@
       "summary": "Michael and Mark talk with guest Keith Prunella about the latest news out of the Azure Key Vault family of services.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3174540/",
       "topics": [
-        "Cryptography",
         "Data Security",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3174540/azsecpodcast/2026_09_22_20_30_40_17b1515c-e510-4610-8c24-eedc8ebbf224.mp3",
       "duration": 2034,
@@ -89,6 +86,9 @@
       "byline": "With Orin Thomas",
       "summary": "Michael and Sarah talk with guest Orin Thomas about the latest security improvements in Windows Server 2025.",
       "recording": "https://rss.com/podcasts/azsecpodcast/3098075/",
+      "topics": [
+        "Windows"
+      ],
       "audioUrl": "https://content.rss.com/episodes/8411/3098075/azsecpodcast/2026_08_26_16_25_02_8ebf3efc-0f4a-4c7e-bfff-4e5b881f8274.mp3",
       "duration": 2430,
       "transcript": "https://rss.com/podcasts/azsecpodcast/3098075/?tab=transcript"
@@ -103,7 +103,7 @@
       "recording": "https://rss.com/podcasts/azsecpodcast/3026203/",
       "topics": [
         "AI",
-        "Cryptography",
+        "PQC and Cryptography",
         "Secure Development"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3026203/azsecpodcast/2026_07_27_21_28_49_073a1894-e0d9-46fc-ac77-7cc6c8986f7b.mp3",
@@ -119,7 +119,7 @@
       "summary": "Michael and Mark talk with guest Mark Simos about new updates to the Microsoft Security Adpoption Framework We also discuss Azure Security news about Secure Boot for Trusted Launch VMs...",
       "recording": "https://rss.com/podcasts/azsecpodcast/2975502/",
       "topics": [
-        "Cloud Security Posture"
+        "Cloud Security"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2975502/azsecpodcast/2026_07_10_03_12_31_002c9559-be9a-44b9-ae8b-116c93a1c3f7.mp3",
       "duration": 2180,
@@ -146,8 +146,7 @@
       "summary": "Mark talks with guest Jack Richins and co-host Michael Howard about post quantum cryptography and the looming Q-Day.",
       "recording": "https://rss.com/podcasts/azsecpodcast/2879528/",
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2879528/azsecpodcast/2026_06_02_15_12_51_fc47b782-e9fb-4e31-b2af-234c505d0a62.mp3",
       "duration": 3321,
@@ -233,7 +232,7 @@
       "recording": "https://rss.com/podcasts/azsecpodcast/2391313/",
       "topics": [
         "AI",
-        "Cryptography"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2391313/azsecpodcast/2025_12_15_15_19_27_53e4098e-441a-4f28-a8e7-010e362275b6.mp3",
       "duration": 1974,
@@ -288,7 +287,7 @@
       "summary": "Michael and Mark talk with guest Mark Russinovich Technical Fellow, Deputy CISO and Chief Technology Officer of Microsoft Azure about quantum computing and its implications for security...",
       "recording": "https://rss.com/podcasts/azsecpodcast/2223654/",
       "topics": [
-        "Cryptography"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/2223654/azsecpodcast/2025_09_19_18_00_23_6b7f0664-25a3-42c4-8da6-b17e17bce259.mp3",
       "duration": 2011,
@@ -705,8 +704,7 @@
       "summary": "Michael talk with colleagues Pieter Vanhove and Mirek Sztajno about recent updates to Always Encrypted and Transparent Data Encryption (TDE) in SQL Server 2022 and Azure SQL DB.",
       "recording": "https://rss.com/podcasts/azsecpodcast/1222106/",
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/1222106/azsecpodcast/2023_11_14_19_26_24_6237b632-cf71-4f17-a141-451fb13f8fc1.mp3",
       "duration": 1267,
@@ -910,8 +908,8 @@
       "summary": "Michael talks with guest Pieter Vanhove about a new addition to the Always Encrypted family: Always Encrypted with Virtualization-Based Security (VBS) Enclaves.",
       "recording": "https://rss.com/podcasts/azsecpodcast/827379/",
       "topics": [
-        "Cryptography",
-        "Databases & SQL"
+        "Data Security",
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/827379/azsecpodcast/2023_02_15_18_50_40_3a4bbd19-80d5-4350-ad31-95264f5bc710.mp3",
       "duration": 1693,
@@ -1148,7 +1146,7 @@
       "summary": "In this special episode Michael and Sarah talk with guest Pieter Vanhove about Azure SQL DB Ledger functionality that was released today at the Microsoft BUILD Conference.",
       "recording": "https://rss.com/podcasts/azsecpodcast/497207/",
       "topics": [
-        "Cryptography"
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/497207/azsecpodcast/20220524_010505_bb766ce092162a004de76a29295e14eb.mp3",
       "duration": 1491,
@@ -1175,8 +1173,8 @@
       "summary": "Michael, Gladys and Mark talk with guest Thomas Weiss about some of the new security capabilities in CosmosDB.",
       "recording": "https://rss.com/podcasts/azsecpodcast/459322/",
       "topics": [
-        "Cryptography",
-        "Identity"
+        "Identity",
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/459322/azsecpodcast/20220418_060403_ef5d14ebf2f737c4935958b256b5c0b3.mp3",
       "duration": 2596,
@@ -1746,8 +1744,8 @@
       "summary": "Michael Howard, Sarah Young and Mark Simos with guests Thomas Weiss and Tony Voellm from the CosmosDB Security team.",
       "recording": "https://rss.com/podcasts/azsecpodcast/49202/",
       "topics": [
-        "Cryptography",
-        "Identity"
+        "Identity",
+        "PQC and Cryptography"
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/49202/azsecpodcast/20200611_200429_0302b0b5d5389964b1ff373cb21ba6d9.mp3",
       "duration": 2771

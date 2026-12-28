@@ -20,8 +20,7 @@
       "duration": 1221,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -40,9 +39,9 @@
       "hasTranscript": true,
       "topics": [
         "AI",
-        "Hacking",
-        "Incident Response",
-        "Network Security"
+        "Attacks & Threats",
+        "Network Security",
+        "Security Operations"
       ]
     },
     {
@@ -74,9 +73,8 @@
       "duration": 1238,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
         "Network Security",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -94,9 +92,8 @@
       "duration": 2034,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
         "Data Security",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -112,7 +109,10 @@
       ],
       "audioUrl": "https://content.rss.com/episodes/8411/3098075/azsecpodcast/2026_08_26_16_25_02_8ebf3efc-0f4a-4c7e-bfff-4e5b881f8274.mp3",
       "duration": 2430,
-      "hasTranscript": true
+      "hasTranscript": true,
+      "topics": [
+        "Windows"
+      ]
     },
     {
       "number": 131,
@@ -130,7 +130,7 @@
       "hasTranscript": true,
       "topics": [
         "AI",
-        "Cryptography",
+        "PQC and Cryptography",
         "Secure Development"
       ]
     },
@@ -149,7 +149,7 @@
       "duration": 2180,
       "hasTranscript": true,
       "topics": [
-        "Cloud Security Posture"
+        "Cloud Security"
       ]
     },
     {
@@ -186,8 +186,7 @@
       "duration": 3321,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -290,7 +289,7 @@
       "hasTranscript": true,
       "topics": [
         "AI",
-        "Cryptography"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -357,7 +356,7 @@
       "duration": 2011,
       "hasTranscript": true,
       "topics": [
-        "Cryptography"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -876,8 +875,7 @@
       "duration": 1267,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
-        "Quantum & PQC"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -1135,8 +1133,8 @@
       "duration": 1693,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
-        "Databases & SQL"
+        "Data Security",
+        "PQC and Cryptography"
       ]
     },
     {
@@ -1434,7 +1432,7 @@
       "duration": 1491,
       "hasTranscript": true,
       "topics": [
-        "Cryptography"
+        "PQC and Cryptography"
       ]
     },
     {
@@ -1467,8 +1465,8 @@
       "duration": 2596,
       "hasTranscript": true,
       "topics": [
-        "Cryptography",
-        "Identity"
+        "Identity",
+        "PQC and Cryptography"
       ]
     },
     {
@@ -2176,8 +2174,8 @@
       "duration": 2771,
       "hasTranscript": false,
       "topics": [
-        "Cryptography",
-        "Identity"
+        "Identity",
+        "PQC and Cryptography"
       ]
     },
     {
