@@ -20,9 +20,9 @@ For the original prompts, run `.\New-Episode.ps1 -Console` (the default outside 
 
 `data\episodes.json` is the source of truth. Keep it newest-first. `guests` contains names and optional LinkedIn links; `hosts` supplies the byline for episodes without guests. An optional `teaser` overrides the summary in the expanded library row. After editing the data or the shared header and sidebar in `index.html`, run `.\New-Episode.ps1 sync` from the repository root. This does not need network access.
 
-Select **Main topics** the episode covers in depth. Collapse the alphabetical list to see just your selections. Leave everything unchecked if none apply.
+Select **Main topics** for subjects the episode covers in depth. Hover over a topic for examples. Use **Attacks & Threats** for what attackers do and **Security Operations** for how defenders detect and respond. Choose **PQC and Cryptography** for how encryption works and **Data Security** for protecting stored or shared data. Select both when the episode covers both. Leave everything unchecked if none apply.
 
-In the console, separate topics with commas. Names are case-insensitive and aliases are combined: `artificial intelligence, AI, database, SQL, pqc, quantum` saves `AI`, `Databases & SQL` and `Quantum & PQC` once each. Use the displayed names, not aliases, when editing JSON directly.
+In the console, separate topics with commas. Names, examples and previous labels are case-insensitive and aliases are combined: `machine learning, AI, database, SQL, pqc, quantum` saves `AI`, `Data Security` and `PQC and Cryptography` once each. Use the displayed names, not aliases, when editing JSON directly.
 
 The library shows a filter only after a saved episode uses that topic. **All** includes untagged episodes, and text search works within the selected topic.
 

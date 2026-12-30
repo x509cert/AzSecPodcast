@@ -386,6 +386,7 @@ $ui.Topics.Add_SizeChanged({
 $topicBoxes = foreach ($topic in $availableTopics) {
     $box = [Windows.Controls.CheckBox]::new()
     $box.Content = $topic
+    $box.ToolTip = $topicExamples[$topic] -join ', '
     $box.Add_Checked({ Update-Dirty })
     $box.Add_Unchecked({ Update-Dirty })
     [void]$ui.Topics.Children.Add($box)

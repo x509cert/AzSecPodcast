@@ -52,40 +52,35 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $siteUrl = "https://azuresecuritypodcast.azurewebsites.net"
 $feedUrl = "https://media.rss.com/azsecpodcast/feed.xml"
 $transcriptQuery = '?tab=transcript'
-# Keys are the stored labels. Alternate names are accepted only at the console.
-$topicAliases = @{
-    'AI'                        = @('artificial intelligence')
-    'Azure'                     = @()
-    'Blue Team & Defense'       = @('blueteam', 'blue team', 'defense')
-    'Cloud Security Posture'    = @()
-    'Confidential Computing'    = @()
-    'Cryptography'              = @()
-    'Cybersecurity'             = @('security')
-    'Data Security'             = @()
-    'Databases & SQL'           = @('database', 'databases', 'sql')
-    'Education & Certification' = @('education', 'certification', 'learning')
-    'Governance & Compliance'   = @()
-    'Government & Federal'      = @('government', 'federal')
-    'Hacking'                   = @()
-    'Identity'                  = @()
-    'Incident Response'         = @()
-    'IoT'                       = @()
-    'Kerberos'                  = @()
-    'Machine Learning'          = @()
-    'Malware & Ransomware'      = @('malware', 'ransomware')
-    'Microsoft Graph'           = @('graph')
-    'Network Security'          = @()
-    'Permissions'               = @()
-    'Quantum & PQC'             = @('quantum', 'pqc')
-    'Red Teaming'               = @('redteam', 'red team')
-    'Rust'                      = @()
-    'Secure Development'        = @()
-    'Security Operations'       = @()
-    'Threat Hunting'            = @()
-    'Threat Intelligence'       = @()
-    'Zero Trust'                = @()
+# Stored topics share their editor examples with the console lookup.
+$topicExamples = @{
+    'AI'                  = @('Machine Learning', 'AI agents', 'Copilots')
+    'Attacks & Threats'   = @('Hacking', 'Red Teaming', 'Malware & Ransomware', 'Threat Intelligence')
+    'Cloud Security'      = @('Azure', 'Cloud Security Posture', 'Containers')
+    'Data Security'       = @('Databases & SQL', 'Confidential Computing', 'Data protection')
+    'Device Security'     = @('Endpoints', 'IoT', 'Operational technology')
+    'Governance & Risk'   = @('Security strategy', 'Governance & Compliance', 'Government & Federal')
+    'Identity'            = @('Authentication', 'Permissions', 'Kerberos', 'Microsoft Graph')
+    'Linux'               = @('Ubuntu', 'Red Hat Enterprise Linux', 'Azure Linux')
+    'Network Security'    = @('Firewalls', 'Network isolation', 'VPNs')
+    'PQC and Cryptography' = @('Post-quantum cryptography', 'Encryption', 'Key management')
+    'Secure Development'  = @('Application security', 'Software supply chain', 'Rust')
+    'Security Operations' = @('Blue Team & Defense', 'Threat Hunting', 'Incident Response')
+    'Training & Careers'  = @('Education & Certification', 'Skills', 'Career paths')
+    'Windows'             = @('Windows 11', 'Windows Server', 'Windows Hello')
+    'Zero Trust'          = @('Least privilege', 'Explicit verification', 'Assume breach')
 }
-$availableTopics = @($topicAliases.Keys | Sort-Object)
+$availableTopics = @($topicExamples.Keys | Sort-Object)
+$topicAliases = @{
+    'AI'                  = @('artificial intelligence', 'ml')
+    'Attacks & Threats'   = @('malware', 'ransomware', 'redteam', 'red team')
+    'Data Security'       = @('database', 'databases', 'sql')
+    'Governance & Risk'   = @('governance', 'compliance', 'government', 'federal', 'cybersecurity', 'security')
+    'Identity'            = @('graph', 'access control')
+    'PQC and Cryptography' = @('Cryptography', 'Quantum & PQC', 'quantum', 'pqc')
+    'Security Operations' = @('blueteam', 'blue team', 'defense', 'soc')
+    'Training & Careers'  = @('education', 'certification', 'learning')
+}
 
 function Get-EpisodeDisplayDate([datetime]$Date) {
     $suffix = switch ($Date.Day) {
@@ -113,6 +108,7 @@ function Read-EpisodeTopics {
     $lookup = @{}
     foreach ($topic in $availableTopics) {
         $lookup[$topic] = $topic
+        foreach ($alias in $topicExamples[$topic]) { $lookup[$alias] = $topic }
         foreach ($alias in $topicAliases[$topic]) { $lookup[$alias] = $topic }
     }
     Write-Host "Main topics: $($availableTopics -join ', ')"
