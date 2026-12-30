@@ -519,9 +519,9 @@ function Write-SitePage {
    <link rel="alternate" type="application/rss+xml" title="The Azure Security Podcast RSS Feed" href="$feedUrl">
    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin>
-   <link rel="stylesheet" href="../css/styles.css?v=10">
+   <link rel="stylesheet" href="../css/styles.css?v=12">
    <link rel="shortcut icon" href="../images/favicon-aznew.ico">
-   <script src="../ui.js?v=10" defer></script>
+   <script src="../ui.js?v=14" defer></script>
    <script type="application/ld+json">$jsonLd</script>
 </head>
 <body>

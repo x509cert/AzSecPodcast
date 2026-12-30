@@ -6,6 +6,16 @@ menu.addEventListener("click", () => {
    menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
 });
 
+function closeMenu() {
+   if (menu.getAttribute("aria-expanded") !== "true") return;
+   menu.setAttribute("aria-expanded", "false");
+   if (menu.offsetWidth) menu.focus({ preventScroll: true });
+}
+
+document.addEventListener("keydown", event => {
+   if (event.key === "Escape") closeMenu();
+});
+
 const listen = document.querySelector("#listen");
 if (listen) {
    const dialog = document.createElement("dialog");
@@ -18,7 +28,7 @@ if (listen) {
    document.body.append(dialog);
    document.querySelector(".subscribe").addEventListener("click", event => {
       event.preventDefault();
-      menu.setAttribute("aria-expanded", "false");
+      closeMenu();
       dialog.showModal();
    });
 }
@@ -66,6 +76,7 @@ function setupPlayer(audio, play, recording) {
       <span class="elapsed"></span>
       <div class="timeline">
          <div class="wave" aria-hidden="true"></div>
+         <span class="buffering" role="status"></span>
          <input type="range" min="0" value="0" aria-label="Playback position">
       </div>
       <span class="total"></span>
@@ -82,6 +93,7 @@ function setupPlayer(audio, play, recording) {
    const total = controls.querySelector(".total");
    const seek = controls.querySelector("input");
    const wave = controls.querySelector(".wave");
+   const buffering = controls.querySelector(".buffering");
    const speed = controls.querySelector(".speed");
    const mute = controls.querySelector(".mute");
    const skips = controls.querySelectorAll(".skip");
@@ -113,7 +125,14 @@ function setupPlayer(audio, play, recording) {
       wave.style.setProperty("--played", `${100 * audio.currentTime / duration}%`);
    }
 
+   let bufferTimer;
+   function clearBuffering() {
+      clearTimeout(bufferTimer);
+      buffering.textContent = "";
+   }
+
    function failure() {
+      clearBuffering();
       status.textContent = "Audio unavailable. ";
       const link = document.createElement("a");
       link.href = recording;
@@ -129,7 +148,19 @@ function setupPlayer(audio, play, recording) {
       status.textContent = "";
       updatePlay();
    });
-   audio.addEventListener("pause", updatePlay);
+   audio.addEventListener("waiting", () => {
+      clearTimeout(bufferTimer);
+      bufferTimer = setTimeout(() => {
+         if (!audio.paused && !audio.error && audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+            buffering.textContent = "Buffering…";
+         }
+      }, 300);
+   });
+   audio.addEventListener("playing", clearBuffering);
+   audio.addEventListener("pause", () => {
+      clearBuffering();
+      updatePlay();
+   });
    audio.addEventListener("timeupdate", updateTime);
    audio.addEventListener("durationchange", updateTime);
    async function togglePlayback() {
@@ -221,6 +252,7 @@ function createRow(ep, latest) {
    let togglePlayback;
    function expand(open) {
       toggle.setAttribute("aria-expanded", open);
+      drawer.inert = !open;
       drawer.hidden = !open;
       if (!open) {
          audio?.pause();
